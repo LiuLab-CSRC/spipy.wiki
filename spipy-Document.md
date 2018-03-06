@@ -158,7 +158,7 @@ python test_classify.py   #some scripts need command line parameters
 --
 * **proc\_Hammer : transfer quaternions to Aitoff-Hammer projection coordinates**, return [ numpy.array( [ logitute[..], latitute[..], value[..] ] ), numpy.array( [ x[..], y[..], value[..] ] ) ]
 	* qlist : quaternion list, numpy.array( [ w[..], qx[..], qy[..], qz[..] ] ); or xyz coordinates, numpy.array( [ x[..], y[..], z[..] ] ). That is, shape=(Nq, 4) or (Nq,3)
-	* **[Notice] w = cos(the/2) , q? = q? * sin(theta/2). BE CAREFUL of the order!**
+	* **[Notice] w = cos(the/2) , q? = ? * sin(theta/2). BE CAREFUL of the order!**
 	* data : the corresponding value for every quaternion (orientation), this function do not care what these values really mean. shape=(Nq,1)
 
 --
