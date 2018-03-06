@@ -178,7 +178,7 @@ python test_classify.py   #some scripts need command line parameters
 + :numpy.1darray = sp_hamonics (data:{'volume':numpy.3darray, 'mask':numpy.3darray}, r:float, #L:int/10)
 ```
 --
-* **sp\_harmonics : spherical harmonics expansion of a 3D-intensity**, return Cl, shape=(L,)
+* **sp\_harmonics : spherical harmonics expansion of a 3D model**, return Cl, shape=(L,)
 	* data : { 'volume' : intensity voxel data, 'mask' : mask voxel data }, if no mask please set 'mask' : None
 	* r : radius of the shell you want to expand, unit=pixels
 	* #L : level of hamonics, recommended >=10
