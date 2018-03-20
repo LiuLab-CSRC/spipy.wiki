@@ -17,7 +17,7 @@
 	* [quat](#quat)
 	* [classify](#class)
 	* [preprocess](#pre)
-        * [io](#io)
+	* [io](#io)
 * [merge](#merge)
 	* [emc](#emc)
 * [phase](#phase)
