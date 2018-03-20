@@ -3,13 +3,13 @@
 ***
 ### 1. Architecture
 
-* [analyse](#analyse)
-	* [q](#q)
-	* [saxs](#saxs)
-	* [orientation](#ori)
-	* [SH_expan](#sh)
-	* [criterion](#crit)
-	* [rotate](#rot)
+* [analyse](https://github.com/LiuLab-CSRC/spipy/wiki/analyse)
+	* q ------------- tools for pixel transmission between reciprocal space and real space
+	* saxs ---------- tools for generating and analyzing averaged intensity profile (SAXS pattern)
+	* orientation --- tools for 3D orientation ssampling, analysis and visualization
+	* SH_expan ------ (spherical) harmonics analysis
+	* criterion ----- metrics for SPI reconstruction
+	* rotate -------- matrix 3D rotation and fitting
 * [image](#image)
 	* [radp](#radp)
 	* [quat](#quat)
