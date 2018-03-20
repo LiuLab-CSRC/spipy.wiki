@@ -1,0 +1,154 @@
+### (1) spipy.analyse.q
+
+```text
++ :numpy.1darray = cal_q (detd:float, lamda:float, det_r:int, pixsize:int)
+
++ :numpy.1darray = cal_r (qlist:numpy.1darray, detd:float, lamda:float, det_r:int, pixsize:int)
+```
+
+--
+* **cal_q : calculate frequency q values, also known as k'-k**
+	* detd : distance between detector and sample, unit=mm
+	* lamda : wave length, unit=Angstrom
+	* det_r : the highest resolution (radius on detector) that you want to calculate to, unit=pixels
+	* pixsize : physical length of a detector pixel, unit=mm
+
+--
+* **cal_r : calculate radius list on detector corresponding to a q-list**
+	* qlist : input q list, numpy.ndarray, shape=(Nq,)
+
+### (2) spipy.analyse.saxs
+
+```text
++ :(numpy.ndarray, ...) = grid (input_patt:numpy.ndarray)
+
++ :numpy.1darray = frediel_search (pattern:numpy.2darray, estimated_center:(int, int))
+
++ :numpy.1darray = inten_profile_vaccurate (dataset:numpy.3darray, *exp_param:[...])
+
++ :numpy.1darray = inten_profile_vfast (dataset:numpy.3darray, *exp_param:[...])
+
++ :numpy.2darray = cal_saxs (data:numpy.3darray)
+```
+
+--
+* **grid : return x and y indices of a pattern/volume**
+	* input_patt : input pattern or volume. If it is a pattern, then returned value consists two 2d-arrays, one is the x coordinates of every pixels, and the other is y coordinates. If input is a scattering volume, then returned value consists 3 3d-arrays.
+
+--
+* **frediel_search : return the center point (zero frequency) of a pattern,** numpy.array([Cx,Cy])
+	* pattern : input pattern. Check there is no nan or inf values.
+	* estimated_center : an estimated center, (Cx',Cy')
+
+--
+* **inten\_profile\_vaccurate : return the averaged intensity radial profile.** shape=(2,Nq), the first colum is q value while the second one is radial intensities. **This function processes every image so it is more accurate, but PRETTY SLOW**
+	* dataset : patterns, shape=(Nd,Nx,Ny)
+	* *exp\_param : for calculating q value, please give all experiment parameters required in spipy.analyse.q.cal_q
+
+--
+* **inten\_profile\_vfast : fast calculation of intensity profile, RECOMENDED**
+
+--
+* **cal_saxs : return averging pattern of a pattern set**
+	* data : input pattern set, shape=(Nd,Nx,Ny)
+
+### (3) spipy.analyse.orientation
+
+```text
++ :[numpy.2darray, numpy.2darray] = Sphere_randp (algo:str, radius:float, num:int)
+
++ :[numpy.2darray, numpy.2darray] = proc_Hammer (qlist:numpy.2darray, data:numpy.1darray)
+
++ :void = draw_Hammer (logi_lati:numpy.2darray, #save_dir:str/None) 
+
++ :void = draw_ori_Df (ori_bin:str, q_level:int)
+```
+--
+* **Sphere_randp : return random/uniform distributed points on a pherical surface**, shape=[np.numpy(Np,3), np.numpy(Np,2)]
+	* algo : algorithm, string "random" or "uniform"
+	* radius : radius of the sphere, unit=pixels
+	* num : numbers of points you want to generate
+
+--
+* **proc\_Hammer : transfer quaternions to Aitoff-Hammer projection coordinates**, return [ numpy.array( [ logitute[..], latitute[..], value[..] ] ), numpy.array( [ x[..], y[..], value[..] ] ) ]
+	* qlist : quaternion list, numpy.array( [ w[..], qx[..], qy[..], qz[..] ] ); or xyz coordinates, numpy.array( [ x[..], y[..], z[..] ] ). That is, shape=(Nq, 4) or (Nq,3)
+	* **[Notice] w = cos(the/2) , q? = ? * sin(theta/2). BE CAREFUL of the order!**
+	* data : the corresponding value for every quaternion (orientation), this function do not care what these values really mean. shape=(Nq,1)
+
+--
+* **draw\_Hammer : draw figure to show distribution of quaternions with corresponding values**
+	* logi\_lati : Logitute, latitute and value, shape=(Nq,3) ( The first output of *proc\_Hammer* )
+	* #save_dir : string, the path if you want to save figure. default is None
+
+--
+* **draw\_ori\_Df : draw figure to show orientation distribution of DragonFly output**
+	* ori\_bin : string, path of output *'orientation_xxx.bin'* file from spipy.merge.emc
+	* q\_level : the *'num_div'* parameter used in spipy.merge.emc
+
+### (4) spipy.analyse.SH_expan
+
+```text
++ :numpy.1darray = sp_hamonics (data:{'volume':numpy.3darray, 'mask':numpy.3darray}, r:float, #L:int/10)
+```
+--
+* **sp\_harmonics : spherical harmonics expansion of a 3D model**, return Cl, shape=(L,)
+	* data : { 'volume' : intensity voxel data, 'mask' : mask voxel data }, if no mask please set 'mask' : None
+	* r : radius of the shell you want to expand, unit=pixels
+	* #L : level of hamonics, recommended >=10
+
+### (5) spipy.analyse.criterion
+
+```text
++ :float = r_factor (F_cal:numpy.3darray, F_obs:numpy.3darray)
+
++ :numpy.1darray = r_factor_shell (F_cal:numpy.3darray, F_obs:numpy.3darray, rlist:list/np.1darray)
+
++ :numpy.1darray = fsc (F1:numpy.3darray, F2:numpy.3darray, rlist:list/np.1darray)
+```
+--
+* **r\_factor : overall r-factor of two models**, return a float~[0,1]
+	* F_cal : voxel models from calculation
+	* F_obs : voxel models from observation
+
+--
+* **r\_factor\_shell : r-factor of shells with different radius between two models**, return an array containing r-factors of all shells
+	* F_cal : voxel models from calculation
+	* F_obs : voxel models from observation
+	* rlist : radius list of shells
+
+--
+* **fsc : Fourier Shell Correlation between two models** (in frequency space), return an array containing correlations of all shells
+	* F1 : the first voxel model
+	* F2 : the second voxel model
+	* rlist : radius list of shells
+
+### (6) spipy.analyse.rotate
+
+```text
++ :numpy.2darray = eul2rotm (ea:list/np.1darray, order:str)
+
++ :numpy.3darray = rot_ext (ea:list/nump.1darray, order:str, matrix:numpy.3darray, #ref:numpy.3darray/None)
+
++ :(float, list, numpy.3darray) = align (fix:numpy.3darray, mov:numpy.3darray, #grid_unit:list/[0.3,0.1], #nproc:int/2, #resize:int/40, #order:str/'zxz')
+```
+--
+* **eul2rotm : transfer euler angles to rotation matrix in intrinsic order**, return 3x3 rotation matrix
+	* ea : euler angles, **intrinsic rotation**, unit = rad
+	* order : rotation order, such as 'zxz', 'zyz' or 'xyz'
+
+--
+* **rot\_ext : do an extrinsic rotation to a 3D voxel model**, return rotated model
+	* ea : euler angles, **extrinsic rotation**, unit = rad
+	* order : rotation order, such as 'zxz', 'zyz', 'xyz'
+	* matrix : input voxel model in 3d matrix
+	* #ref : reference model in 3d matrix, if given, program will compare rotated model with reference by ploting their x/y/z slices. default is None
+
+--
+* **align : Using grid search (euler angles) to align two models**, return (r\_factor : overall r-factor between fixed and best aligned mov model , ea : best aligned euler angle , new\_mov : mov model after aligned)
+	* fix : fixed model
+	* mov : rotated model while aligning
+	* #grid\_unit : grid size (**in rad**) of alpha,beta,gamma euler angles. This is a **list**, default=[0.3, 0.1], which means the program will firstly search with grid\_size = 0.3 rad, then fine-tune around the euler angles it just gets that best align two models with smaller grid\_size (= 0.1 rad). Of course you can use more loops such as [0.3, 0.1, 0.02, ...]
+	* #nproc : number of processes to run in parallel, **NOTE** that the program parallels in **alpha** angles, default=2
+	* #resize : resize your input models to a smaller size to accelerate, default=40 pixels
+	* #order : rotation order while aligning, default='zxz'
+	* [NOTICE] range of three euler angles : alpha [0, 2pi); beta [0, pi); gamma [0, 2pi)
