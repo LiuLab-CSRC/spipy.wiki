@@ -74,7 +74,7 @@
 * **All parameters**
 	* 'input|shape' : default='120,120,120'
 	* 'phasing\_parameters|support\_size' : default=2000
-	* **Others the same with [phase2d parameters](#1-phasephase2d)**
+	* **Others the same with [phase2d parameters](#1-spipyphasephase2d)**
 
 --
 * **new_project : create a new project at your given path**, NO return
