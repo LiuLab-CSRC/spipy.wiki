@@ -1,0 +1,156 @@
+#### 4.2.1 spipy.image.radp
+
+```text
++ :numpy.1darray = radial_profile_2d (data:numpy.2darray, center:(float, float))
+
++ :numpy.1darray = radial_profile_3d (data:numpy.3darray, center:(float, float, float))
+
++ :numpy.2darray = shells_2d (rads:[float, ...], data_shape:(int, int), center:(float, float))
+
++ :numpy.2darray = shells_3d (rads:[float, ...], data_shape:(int, int, int), center:(float, float, float))
+
++ :numpy.2darray = radp_norm_2d (ref_Iq:numpy.1darray, data:numpy.2darray, center:(float, float))
+
++ :numpy.3darray = radp_norm_3d (ref_Iq:numpy.1darray, data:numpy.3darray, center:(float, float, float))
+```
+
+--
+* **radial\_profile\_2d : return intensity radial profile of a 2d pattern**, shape=(Nr,), where Nr is the pixel length at the pattern corner
+	* data : input pattern, shape=(Nx,Ny)
+	* center : zero frequency point of the pattern, unit=pixels
+
+--
+* **radial\_profile\_3d : return intensity radial profile of a 3d field**, shape=(Nr,), where Nr is the pixel length at the volume corner
+	* data : input pattern, shape=(Nx,Ny,Nz)
+	* center : zero frequency point of the scattering volume, unit=pixels
+
+--
+* **shells\_2d : return xy indices of a pattern which forms a shell/circle at radius=rads**, shape=[ shell1( numpy.array( x[..], y[..] ), shape=(N1,2) ) , shell2 , ... , shelln ]
+	* rads : radius of output shell, list, [ r1, r2, ..., rn ], unit=pixels
+	* data_shape : size of your pattern, (size\_x, size\_y), unit=pixels
+	* center : zero frequency point of the pattern, unit=pixels
+
+--
+* **shells\_3d : return xyz indices of a field which forms a spherical shell/surface at radius=rads**, shape=[ shell1( numpy.array( x[..], y[..], z[..] ), shape=(N1,3) ) , shell2 , ... , shelln ]
+	* rads : radius of output shells, list, [ r1, r2, ..., rn ], unit=pixels
+	* data_shape : size of your volume, (size\_x, size\_y, size\_z), unit=pixels
+	* center : zero frequency point of the scattering volume, unit=pixels
+
+--
+* **radp\_norm\_2d : normalize pattern intensities by comparing intensity radial profile**, return normalized pattern
+	* ref\_Iq : reference intensity radial profile, shape=(Nr,)
+	* data : pattern that need to be normalized, shape=(Nx,Ny)
+	* center : zero frequency point of the pattern, unit=pixels
+	* **[Notice] The program do not require accurate match of shapes between 'ref\_Iq' and 'data' , but the start point of 'ref\_Iq' should be exactly the center of 'data'**
+
+--
+* **radp\_norm\_3d : normalize volume intensities by comparing intensity radial profile**, return normalized pattern
+	* ref\_Iq : reference intensity radial profile, shape=(Nr,)
+	* data : volume that need to be normalized, shape=(Nx,Ny,Nz)
+	* center : zero frequency point of the scattering volume, unit=pixels
+	* **[Notice] The program do not require accurate match of sizes between 'ref\_Iq' and 'data' , but the start point of 'ref\_Iq' should be exactly the center of 'data'**
+
+<span id='quat'></span>
+#### 4.2.2 spipy.image.quat
+
+* In this modules, quaternion's format is numpy.array( [w, qx, qy, qz] ), where w = cos(theta/2) , q? = ? * sin(theta/2).
+
+```text
++ :numpy.1darray = invq (q:numpy.1darray)
+
++ :numpy.1darray = quat_mul (q1:numpy.1darray, q2:numpy.1darray)
+
++ :numpy.1darray = conj (q:numpy.1darray)
+
++ :numpy.2darray = quat2rot (q:numpy.1darray)
+
++ :numpy.1darray = rot2quat (rot:numpy.2darray)
+
++ :numpy.1darray = rotv (vector:np.1darray, q:np.1darray)
+
++ :numpy.1darray = Slerp (q1:numpy.1darray, q2:numpy.1darray, t=float)
+```
+
+--
+* **invq : calculate the inverse/reciprocal of a quaternion**, return q<sup>-1</sup>
+	* q : input quaterion (w, qx, qy, qz)
+
+--
+* **quat_mul : multiply two quaternions**, return q1 * q2
+
+--
+* **conj : conjugate quaternion**, return q*
+
+--
+* **quat2rot : transfer quaternion to 3D rotation matrix**, return 3x3 matrix
+
+--
+* **rot2quat : transfer 3D rotation matrix to quaternion**, return quaternion
+
+--
+* **rotv : rotate a 3D vector using a quaternion**, return new vector nump.array( [x', y', z'] )
+	* vector : input vector to rotate, numpy.array( [x, y, z] )
+	* q : quaternion
+
+--
+* **Slerp : linear interpolation on spherical surface between two quaternions**, return new quaternion
+	* q1 & q2 : two input quaternions
+	* t : interpolation weight from q1 to q2, 0~1
+
+<span id='class'></span>
+#### 4.2.3 spipy.image.classify
+
+```text
++ :[numpy.2darray, numpy.1darray] = cluster_fSpec (dataset:numpy.3darray, #low_filter:float/0.3, #decomposition:str/'SVD', #ncomponent:int/2, #nneighbors:int/10, #LLEmethod:str/'Standard')
+
++ :cluster_fTSNE (dataset:numpy.3darray, #low_filter:float/0.3, #no_dims:int/2, #perplexity:int/50, #use_pca:bool/True, #initial_dims:int/50, #max_iter:int/500, #theta:float:0.5, #randseed:int/-1, #verbose:bool/False)
+```
+--
+* **cluster\_fSpec ： single-nonsingle hits clustering using linear/non-linear decomposition and spectural clustering**, return [ data_decomp{ numpy.array, shape=(Nd, ncomponent) }, label{ numpy.array, shape=(Nd, ) }], where 'data\_decomp' is the data after decomposition and 'label' is predicted label of clustering methods.
+	* dataset : raw dataset, int/float, shape=(Nd, Nx, Ny)
+	* #low_filter : float 0~1, the percent of area at the center part of fft intensity pattern that is used for clustering, default=0.3
+	* #decomposition : decoposition method, choosen from 'LLE' (Locally Linear Embedding), 'SVD' (Truncated Singular Value Decomposition) and 'SpecEM' (Spectral Embedding), default='SVD'
+	* #ncomponent : number of components left after decomposition, default=2
+	* #nneighbors : number of neighbors to consider for each point, considered only when decomposition method is 'LLE', default=10
+	* #LLEmethod : LLE method, choosen from 'standard' (standard locally linear embedding algorithm), 'modified' (modified locally linear embedding algorithm), 'hessian' (Hessian eigenmap method) and 'ltsa' (local tangent space alignment algorithm), default='standard'
+	* **[NOTICE] The input dataset is not recommended to contain more than 5k patterns, but it's also neccessary to have more than 500 ones.
+You can split the original dataset into several parts and use multi-processors to deal with them.**
+	
+--
+* **cluster\_fTSNE : single-nonsingle hits clustering using t-SNE decomposition and KNN clustering**, return [ data_decomp{ numpy.array, shape=(Nd, ncomponent) }, label{ numpy.array, shape=(Nd, ) }], where 'data\_decomp' is the data after decomposition and 'label' is predicted label of clustering methods.
+	* dataset : raw dataset, int/float, shape=(Nd, Nx, Ny)
+	* #low_filter : float 0~1, the percent of area at the center part of fft intensity pattern that is used for clustering, default=0.3
+	* #no_dims : number of components left after decomposition, default=2
+	* #perplexity : perlexity value to evaluate P(i|j) in t-SNE, POSITIVE,  default=50
+	* #use_pca : whether to use PCA to generate initiate features, default=True
+	* #initial_dims : output dimensions of inititate PCA, POSITIVE, ignored if use_pca=False, default=50
+	* #max_iter : max times of iterations, default=1000, suggested >500
+	* #theta : the speed vs accuracy trade-off parameter, theta=1 means highest speed with lowest accuracy, default=0.5
+	* #randseed : 1) if it is >=0, then use it as initiate value's generating seed; 2) else <0 then use current time as random seed, default=-1
+	* #verbose : print details while running ? default=True
+	* **[NOTICE] The input dataset is not recommended to contain more than 5k patterns, but it's also neccessary to have more than 500 ones.
+You can split the original dataset into several parts and use multi-processors to deal with them.**
+
+<span id='pre'></span>
+#### 4.2.4 spipy.image.preprocess
+
+```text
++ :void = fix_artifact (dataset:numpy.3darray, estimated_center:(int, int), artifacts:numpy.2darray, #mask:numpy.2darray/None)
+
++ :float or [float, numpy.3darray] = adu2photon (dataset:numpy.3darray, #photon_percent:float/0.9, #nproc:int/2, #transfer:bool/True, #force_poisson:bool/False)
+```
+--
+* **fix\_artifact : reduces artifacts of dataset (adu values), patterns in the dataset should share the same artifacts**, NO RETURN, to save RAM, your input dataset is modified directly
+	* dataset : FLOAT adu patterns, shape=(Nd,Nx,Ny)
+	* estimated_center : estimated pattern center, (Cx,Cy)
+	* artifacts : where artifacts locate in pattern (indices), shape=(Na,2), the first colum is x coordinates of artifacts and second colum is y coordinates
+	* #mask : mask area of patterns, a 0/1 binary array where 1 means masked, shape=(Nx,Ny), default=None
+	* **[NOTICE] This function cannot reduce backgroud noise, try preprocess.adu2photon instead**
+
+--
+* **adu2photon : evaluate adu value per photon and transfer adu patterns to photon patterns**, return adu : float **or** [adu : float, data_photonCount : numpy.ndarray, shape=(Nd,Nx,Ny)]
+	* dataset : patterns of adu values, shape=(Nd, Nx, Ny)
+	* #photon_percent : estimated percent of pixels that has photons, default=0.1
+	* #nproc : number of processes running in parallel, default=2
+	* #transfer : Ture -> evaluate adu unit and transfer to photon, False -> just evaluate, default=True
+	* #force_poisson : whether to determine photon numbers at each pixel according to poisson distribution, default=False, ignored if transfer=False
