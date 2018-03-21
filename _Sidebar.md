@@ -2,7 +2,7 @@
 * Package
   * [analyse](https://github.com/LiuLab-CSRC/spipy/wiki/analyse)
   * [image](https://github.com/LiuLab-CSRC/spipy/wiki/image)
-  * [merge](#merge)
+  * [merge](https://github.com/LiuLab-CSRC/spipy/wiki/merge)
   * [phase](#phase)
   * [simulate](#simulate)
 * [Examples]()
