@@ -1,0 +1,102 @@
+### (1) spipy.phase.phase2d
+
+*--> " 2d pattern phase retrieval using projection-support methods "*
+
+```text
++ :void = new_project (data_mask_path:str, #path:str/None, #name:str/None)
+
++ :void = config (params:dict)
+
++ :void = run (#num_proc:int/1, #nohup:bool/False)
+
++ :void = use_project (project_path:str)
+```
+
+* **All parameters**, a dict :
+	* **important** : 
+		* 'input|shape' : input pattern shape, default='123,123'
+		* 'input|padd\_to\_pow2' : add padding to make the size of pattern to be a 2<sup>n</sup> number, default=True
+		* 'input|inner\_mask' : pixels whose radius<inner\_mask are allowed to float while phasing, default=5
+		* 'input|outer\_mask' : pixels whose radius>outer\_mask are set to zero,
+	default=64
+		* 'input|outer\_outer\_mask' : pixels whose radius are between outer\_mask and outer\_outer\_mask are allowed to float, default=None
+		* 'input|mask_edges' : a switch, whether allow pixels between outer\_mask and outer\_outer\_mask to float, default=True
+		* 'phasing|repeats' : how many times of independent phasing, default=40
+		* 'phasing|iters' : schedual iterations for 1 phasing loop, default='300ERA 200DM 300ERA' which means '300 times error reduction algorithm -> 200 times different map algorithm -> 300 times error reduction algorithm'
+		* 'phasing\_parameters|support\_size' : set restriction to the number of pixels inside final support of shrinkwrap process, default=200 (pixels)
+	* **optional** (for most time you don't need to change them):
+		* 'input|subtract\_percentile' : subtract the ? th percentile value for all pixels, default=None
+		* 'input|spherical\_support' : radius of spherical support that added at the initiation, default=None
+		* 'phasing\_parameters|background' : evaluate background while phasing, default=True 
+
+	
+--
+* **new\_project : create a new project at your given path**, NO return
+	* data\_mask\_path : [data\_path, user\_mask\_path] , *data\_path* is the path of pattern while *user\_mask\_path* is the path of mask file
+	* #path : create work directory at your give path, set None to use current dir, default=None
+	* #name : give a name to your project, set None to let program choose one for you, default=None
+	* **[Notice] Your original intensity file should be 2D array '.npy' or '.mat' or '.bin', mask file must be 'npy'. Leave data\_mask\_path[1] to None if you don't have user mask**
+
+--
+* **config : edit configure file**, NO return
+	* params : dict, parameters that you want to modified. refer to [example code](#example)
+
+--
+* **run : start phasing**, NO return
+	* no_hup : whether run in background, default=False
+
+--
+* **show\_result : show pahsing result**, calling 'show\_result.py' in your work_dir, NO return
+	* #outpath : IF you move output.h5 to another folder (not your project folder), please give me its path, default is None
+	* #exp\_param : list detd, lambda, det\_r, pix\_size in a string. Used to calculate q value. e.g. '200,2.5,128,0.3', default=None
+
+--
+* **use_project : switch to an existing project**, NO return
+	* project_path : path of the project directory that you want to use
+
+
+### (2) spipy.phase.phase3d
+
+*--> " 3d voxel model phase retrieval using projection-support methods "*
+
+```text
++ :void = new_project (data_path:str, #path:str/None, #name:str/None)
+
++ :void = config (params:dict)
+
++ :void = run (#num_proc:int/1, #nohup:bool/False, #cluster:bool/True)
+
++ :void = use_project (project_path:str)
+
++ :void = show_result (#outpath:str/None, #exp_param:str/None)
+```
+--
+* **All parameters**
+	* 'input|shape' : default='120,120,120'
+	* 'phasing\_parameters|support\_size' : default=2000
+	* **Others the same with [phase2d parameters](#phase2d)**
+
+--
+* **new_project : create a new project at your given path**, NO return
+	* data_path : path of your original 3d scattering intensity data, file that contains 3D voxel data should be **'.npy'** or **'.mat'**, or Dragonfly output **'.bin'**
+	* #path : create work directory at your give path, set None to use current dir, default=None
+	* #name : give a name to your project, set None to let program choose one for you, default=None
+
+--
+* **config : edit configure file**, NO return
+	* params : dict, parameters that you want to modified. refer to [example code](#example)
+
+--
+* **run : start phasing**, NO return
+	* #num_proc : this function maps multi-processes automatically, so you need to figure out how many processes to run in parallel, default=1
+	* #nohup : whether run in background, default=False
+	* #cluster : bool, whether you will submit jobs using job scheduling system, if True, the function will only generate a command file at your work path without submitting it, and ignore nohup value; if False, the program will run directly. default=True
+
+--
+* **show\_result : show pahsing result**, calling 'show\_result.py' in your work_dir, NO return
+	* #outpath : IF you move output.h5 to another folder (not your project folder), please give me its path, default is None
+	* #exp\_param : list detd, lambda, det\_r, pix\_size in a string. Used to calculate q value. e.g. '200,2.5,128,0.3', default=None
+
+--
+* **use_project : switch to an existing project**, NO return
+	* project_path : path of the project directory that you want to use
