@@ -1,4 +1,4 @@
-#### 4.2.1 spipy.image.radp
+### (1) spipy.image.radp
 
 ```text
 + :numpy.1darray = radial_profile_2d (data:numpy.2darray, center:(float, float))
@@ -50,8 +50,8 @@
 	* center : zero frequency point of the scattering volume, unit=pixels
 	* **[Notice] The program do not require accurate match of sizes between 'ref\_Iq' and 'data' , but the start point of 'ref\_Iq' should be exactly the center of 'data'**
 
-<span id='quat'></span>
-#### 4.2.2 spipy.image.quat
+
+### (2) spipy.image.quat
 
 * In this modules, quaternion's format is numpy.array( [w, qx, qy, qz] ), where w = cos(theta/2) , q? = ? * sin(theta/2).
 
@@ -97,8 +97,7 @@
 	* q1 & q2 : two input quaternions
 	* t : interpolation weight from q1 to q2, 0~1
 
-<span id='class'></span>
-#### 4.2.3 spipy.image.classify
+### (3) spipy.image.classify
 
 ```text
 + :[numpy.2darray, numpy.1darray] = cluster_fSpec (dataset:numpy.3darray, #low_filter:float/0.3, #decomposition:str/'SVD', #ncomponent:int/2, #nneighbors:int/10, #LLEmethod:str/'Standard')
@@ -131,8 +130,7 @@ You can split the original dataset into several parts and use multi-processors t
 	* **[NOTICE] The input dataset is not recommended to contain more than 5k patterns, but it's also neccessary to have more than 500 ones.
 You can split the original dataset into several parts and use multi-processors to deal with them.**
 
-<span id='pre'></span>
-#### 4.2.4 spipy.image.preprocess
+### (4) spipy.image.preprocess
 
 ```text
 + :void = fix_artifact (dataset:numpy.3darray, estimated_center:(int, int), artifacts:numpy.2darray, #mask:numpy.2darray/None)
