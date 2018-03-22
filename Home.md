@@ -10,18 +10,18 @@
 	* SH_expan ------ (spherical) harmonics analysis
 	* criterion ----- metrics for SPI reconstruction
 	* rotate -------- matrix 3D rotation and fitting
-* [image](#image)
+* [image](https://github.com/LiuLab-CSRC/spipy/wiki/image)
 	* radp ---------- radial profile tools and shell generation
 	* quat ---------- quaternion calculation
 	* classify ------ single particle diffraction classification
 	* preprocess ---- pretreatment tools for raw data
 	* io ------------ read/write numpy array data from/to other data formats
-* [merge](#merge)
+* [merge](https://github.com/LiuLab-CSRC/spipy/wiki/merge)
 	* emc ----------- orientation recovery and merging using EMC algorithm
-* [phase](#phase)
+* [phase](https://github.com/LiuLab-CSRC/spipy/wiki/phase)
 	* phase2d ------- 2d phasing algorithms : difference map and error reduction
 	* phase3d ------- 3d phasing algorithms : difference map and error reduction
-* [simulate](#simulate)
+* [simulate](https://github.com/LiuLab-CSRC/spipy/wiki/simulate)
 	* sim ----------- simulate photon patterns from pdb files
 
 **Example** : 
