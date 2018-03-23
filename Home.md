@@ -22,7 +22,7 @@
 	* phase2d ------- 2d phasing algorithms : difference map and error reduction
 	* phase3d ------- 3d phasing algorithms : difference map and error reduction
 * [simulate](https://github.com/LiuLab-CSRC/spipy/wiki/simulate)
-	* sim ----------- simulate photon patterns from pdb files
+	* sim ----------- simulate photon patterns from pdb files, by direct Fourier transformation of density map
 
 **Example** : 
 
