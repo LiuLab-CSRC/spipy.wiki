@@ -51,19 +51,27 @@
 --
 * **frediel_search : return the center point (zero frequency) of a pattern,** numpy.array([Cx,Cy])
 	* pattern : input pattern. Check there is no nan or inf values.
+	* mask : 0/1 binary pattern, shape=(Nx, Ny), 1 means masked area, 0 means useful area, set None to ignore
 	* estimated_center : an estimated center, (Cx',Cy')
 
 --
 * **inten\_profile\_vaccurate : return the averaged intensity radial profile.** shape=(2,Nq), the first colum is q value while the second one is radial intensities. **This function processes every image so it is more accurate, but PRETTY SLOW**
 	* dataset : patterns, shape=(Nd,Nx,Ny)
-	* *exp\_param : for calculating q value, please give all experiment parameters required in spipy.analyse.q.cal_q
+	* mask : 0/1 binary pattern, shape=(Nx, Ny), 1 means masked area, 0 means useful area, set None to ignore
+	* *exp\_param : for calculating q value, please give all experiment parameters required in spipy.analyse.q.cal\_q
 
 --
 * **inten\_profile\_vfast : fast calculation of intensity profile, RECOMENDED**
+	* **[The same parameters with inten\_profile\_vaccurate]**
 
 --
 * **cal_saxs : return averging pattern of a pattern set**
 	* data : input pattern set, shape=(Nd,Nx,Ny)
+
+--
+* **centering : shift the input pattern to its center**, output pattern is **a part of** original one.
+	* pat : input pattern, shape=(Nx,Ny)
+	* estimated_center : the estimated center of original pattern, see its [requirements]()
 
 ### (3) spipy.analyse.orientation
 
