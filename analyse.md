@@ -51,8 +51,8 @@
 --
 * **frediel_search : return the center point (zero frequency) of a pattern,** numpy.array([Cx,Cy])
 	* pattern : input pattern. Check there is no nan or inf values.
-	* mask : 0/1 binary pattern, shape=(Nx, Ny), 1 means masked area, 0 means useful area, set None to ignore
-	* estimated_center : an estimated center, (Cx',Cy')
+	* estimated_center : an estimated center, (Cx',Cy'), the max deviation between estimated and real center should be **less than 20 pixels**
+	* #mask : 0/1 binary pattern, shape=(Nx, Ny), 1 means masked area, 0 means useful area, default=None
 
 --
 * **inten\_profile\_vaccurate : return the averaged intensity radial profile.** shape=(2,Nq), the first colum is q value while the second one is radial intensities. **This function processes every image so it is more accurate, but PRETTY SLOW**
@@ -69,9 +69,19 @@
 	* data : input pattern set, shape=(Nd,Nx,Ny)
 
 --
-* **centering : shift the input pattern to its center**, output pattern is **a part of** original one.
+* **centering : shift the input pattern to its center**, output pattern is **a part of** original one. The output is a list [newpat : a numpy.2darray with shape=(Nx',Ny'), newmask : output mask with shape=(Nx'Ny')]
 	* pat : input pattern, shape=(Nx,Ny)
-	* estimated_center : the estimated center of original pattern, see its [requirements]()
+	* estimated_center : the estimated center of original pattern, see its requirements in **frediel_search** function
+	* #mask : 0/1 binary pattern, shape=(Nx, Ny), 1 means masked area, 0 means useful area, default=None
+
+--
+* **particle_size : estimate particle size through saxs pattern**, this function uses self-correlation transformation method to estimate particle size
+	* saxs : input saxs pattern, 2darray shape=(Nx,Ny)
+	* estimated_center : estimated center of saxs pattern, list or array (Cx,Cy)
+	* #exparam : experimental parameters, str, 'detector-sample distance(mm),lambda(A),pixel length(mm)', such as '578,7.9,0.3', default=None
+	* #high_filter_cut : float between (0,1), which determine the FWHM of high pass filter, larger value means smaller filter width, default=0.3
+	* #power : positive float 0~1, a power conducted on pattern to enhance the contribution of high q data, default=0.7
+	* #mask : 0/1 binary pattern, shape=(Nx, Ny), 1 means masked area, 0 means useful area, default=None
 
 ### (3) spipy.analyse.orientation
 
@@ -124,7 +134,9 @@
 
 + :numpy.1darray = r_factor_shell (F_cal:numpy.3darray, F_obs:numpy.3darray, rlist:list/np.1darray)
 
-+ :numpy.1darray = fsc (F1:numpy.3darray, F2:numpy.3darray, rlist:list/np.1darray)
++ :numpy.1darray = fsc (F1:numpy.3darray, F2:numpy.3darray, rlist:list or array)
+
++ :numpy.1darray = r_split (F1:numpy.3darray, F2:numpy.3darray, rlist:list or array)
 ```
 --
 * **r\_factor : overall r-factor of two models**, return a float~[0,1]
@@ -139,6 +151,12 @@
 
 --
 * **fsc : Fourier Shell Correlation between two models** (in frequency space), return an array containing correlations of all shells
+	* F1 : the first voxel model
+	* F2 : the second voxel model
+	* rlist : radius list of shells
+
+--
+* **r_split : r-split factors between two models (in frequency space)**, return r-split ,an numpy array, the same shape with rlist
 	* F1 : the first voxel model
 	* F2 : the second voxel model
 	* rlist : radius list of shells
