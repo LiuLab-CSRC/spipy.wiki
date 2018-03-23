@@ -4,6 +4,8 @@
 + :numpy.1darray = cal_q (detd:float, lamda:float, det_r:int, pixsize:int)
 
 + :numpy.1darray = cal_r (qlist:numpy.1darray, detd:float, lamda:float, det_r:int, pixsize:int)
+
++ :float = oversamp_rate (sample_size:float, detd:float, lamda:float, det_r:int, pixsize:int)
 ```
 
 --
@@ -17,18 +19,29 @@
 * **cal_r : calculate radius list on detector corresponding to a q-list**
 	* qlist : input q list, numpy.ndarray, shape=(Nq,)
 
+--
+* **oversamp_rate : calculate oversampling rate**
+	* sample_size : diameter of your experiment sample， unit=nm
+	* detd : distance between detector and sample, unit=mm
+	* det_r : the highest resolution (radius on detector) that you want to calculate to, unit=pixels
+	* pixsize : physical length of a detector pixel, unit=mm
+
 ### (2) spipy.analyse.saxs
 
 ```text
 + :(numpy.ndarray, ...) = grid (input_patt:numpy.ndarray)
 
-+ :numpy.1darray = frediel_search (pattern:numpy.2darray, estimated_center:(int, int))
++ :numpy.1darray = frediel_search (pattern:numpy.2darray, estimated_center:(int, int), #mask:numpy.2darray/None)
 
-+ :numpy.1darray = inten_profile_vaccurate (dataset:numpy.3darray, *exp_param:[...])
++ :numpy.1darray = inten_profile_vaccurate (dataset:numpy.3darray, mask:numpy.2darray, *exp_param:[...])
 
-+ :numpy.1darray = inten_profile_vfast (dataset:numpy.3darray, *exp_param:[...])
++ :numpy.1darray = inten_profile_vfast (dataset:numpy.3darray, mask:numpy.2darray, *exp_param:[...])
 
 + :numpy.2darray = cal_saxs (data:numpy.3darray)
+
++ :[numpy.2darray, numpy.2darray] = centering (pat:numpy.2darray, estimated_center:list or array, #mask:numpy.2darray/None)
+
++ :[float, numpy.1darray] = particle_size (saxs:numpy.2darray, estimated_center:list or array, #exparam:str/None, #high_filter_cut:float/0.3, #power:float/0.7, #mask:numpy.2darray/None)
 ```
 
 --
