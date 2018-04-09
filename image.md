@@ -152,3 +152,12 @@ You can split the original dataset into several parts and use multi-processors t
 	* #nproc : number of processes running in parallel, default=2
 	* #transfer : Ture -> evaluate adu unit and transfer to photon, False -> just evaluate, default=True
 	* #force_poisson : whether to determine photon numbers at each pixel according to poisson distribution, default=False, ignored if transfer=False
+
+--
+* **hit_find : hit finding based on chi-square score**, high score means hit. Return label : 0/1 numpy.array, the same order with input dataset and 1 means it is a hit.
+	* dataset : raw patterns for intput, numpy.ndarray, shape=(Nd,Nx,Ny)
+	* background : dark pattern for calibration, numpy.ndarray, shape=(Nx,Ny)
+	* radii_range : radii of annular area used for hit-finding, list/array, [inner_r, outer_r], unit=pixel
+	* #mask : mask area of patterns, 0/1 numpy.ndarray where 1 means masked, shape=(Nx,Ny), default=None
+	* #cut_off : chi-square cut-off, positve int/float, default=None and a mix-gaussian analysis is used for clustering. Usually a number > 10 is good.
+	* **[NOTICE]** : if use cut_off=None, it's better for input dataset to contain over 100 patterns
