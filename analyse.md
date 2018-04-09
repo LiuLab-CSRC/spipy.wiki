@@ -125,7 +125,7 @@
 * **sp\_harmonics : spherical harmonics expansion of a 3D model**, return Cl, shape=(L,)
 	* data : { 'volume' : intensity voxel data, 'mask' : mask voxel data }, if no mask please set 'mask' : None
 	* r : radius of the shell you want to expand, unit=pixels
-	* #L : level of hamonics, recommended >=10
+	* #L : level of hamonics, recommended >=10, default=10
 
 ### (5) spipy.analyse.criterion
 
