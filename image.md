@@ -100,14 +100,14 @@
 ### (3) spipy.image.classify
 
 ```text
-+ :[numpy.2darray, numpy.1darray] = cluster_fSpec (dataset:numpy.3darray, #low_filter:float/0.3, #decomposition:str/'SVD', #ncomponent:int/2, #nneighbors:int/10, #LLEmethod:str/'Standard')
++ :[numpy.2darray, numpy.1darray] = cluster\_fSpec (dataset:numpy.3darray, #low\_filter:float/0.3, #decomposition:str/'SVD', #ncomponent:int/2, #nneighbors:int/10, #LLEmethod:str/'Standard')
 
-+ :[numpy.2darray, numpy.1darray] = cluster_fTSNE (dataset:numpy.3darray, #low_filter:float/0.3, #no_dims:int/2, #perplexity:int/50, #use_pca:bool/True, #initial_dims:int/50, #max_iter:int/500, #theta:float:0.5, #randseed:int/-1, #verbose:bool/False)
++ :[numpy.2darray, numpy.1darray] = cluster\_fTSNE (dataset:numpy.3darray, #low_filter:float/0.3, #no_dims:int/2, #perplexity:int/50, #use_pca:bool/True, #initial\_dims:int/50, #max\_iter:int/500, #theta:float:0.5, #randseed:int/-1, #verbose:bool/False)
 ```
 --
 * **cluster\_fSpec ： single-nonsingle hits clustering using linear/non-linear decomposition and spectural clustering**, return [ data_decomp{ numpy.array, shape=(Nd, ncomponent) }, label{ numpy.array, shape=(Nd, ) }], where 'data\_decomp' is the data after decomposition and 'label' is predicted label of clustering methods.
 	* dataset : raw dataset, int/float, shape=(Nd, Nx, Ny)
-	* #low_filter : float 0~1, the percent of area at the center part of fft intensity pattern that is used for clustering, default=0.3
+	* #low\_filter : float 0~1, the percent of area at the center part of fft intensity pattern that is used for clustering, default=0.3
 	* #decomposition : decoposition method, choosen from 'LLE' (Locally Linear Embedding), 'SVD' (Truncated Singular Value Decomposition) and 'SpecEM' (Spectral Embedding), default='SVD'
 	* #ncomponent : number of components left after decomposition, default=2
 	* #nneighbors : number of neighbors to consider for each point, considered only when decomposition method is 'LLE', default=10
@@ -118,12 +118,12 @@ You can split the original dataset into several parts and use multi-processors t
 --
 * **cluster\_fTSNE : single-nonsingle hits clustering using t-SNE decomposition and KNN clustering**, return [ data_decomp{ numpy.array, shape=(Nd, ncomponent) }, label{ numpy.array, shape=(Nd, ) }], where 'data\_decomp' is the data after decomposition and 'label' is predicted label of clustering methods.
 	* dataset : raw dataset, int/float, shape=(Nd, Nx, Ny)
-	* #low_filter : float 0~1, the percent of area at the center part of fft intensity pattern that is used for clustering, default=0.3
-	* #no_dims : number of components left after decomposition, default=2
+	* #low\_filter : float 0~1, the percent of area at the center part of fft intensity pattern that is used for clustering, default=0.3
+	* #no\_dims : number of components left after decomposition, default=2
 	* #perplexity : perlexity value to evaluate P(i|j) in t-SNE, POSITIVE,  default=50
-	* #use_pca : whether to use PCA to generate initiate features, default=True
-	* #initial_dims : output dimensions of inititate PCA, POSITIVE, ignored if use_pca=False, default=50
-	* #max_iter : max times of iterations, default=1000, suggested >500
+	* #use\_pca : whether to use PCA to generate initiate features, default=True
+	* #initial\_dims : output dimensions of inititate PCA, POSITIVE, ignored if use_pca=False, default=50
+	* #max\_iter : max times of iterations, default=1000, suggested >500
 	* #theta : the speed vs accuracy trade-off parameter, theta=1 means highest speed with lowest accuracy, default=0.5
 	* #randseed : 1) if it is >=0, then use it as initiate value's generating seed; 2) else <0 then use current time as random seed, default=-1
 	* #verbose : print details while running ? default=True
@@ -133,33 +133,42 @@ You can split the original dataset into several parts and use multi-processors t
 ### (4) spipy.image.preprocess
 
 ```text
-+ :void = fix_artifact (dataset:numpy.3darray, estimated_center:(int, int), artifacts:numpy.2darray, #mask:numpy.2darray/None)
++ :void = fix\_artifact (dataset:numpy.3darray, estimated_center:(int, int), artifacts:numpy.2darray, #mask:numpy.2darray/None)
 
-+ :float or [float, numpy.3darray] = adu2photon (dataset:numpy.3darray, #photon_percent:float/0.9, #nproc:int/2, #transfer:bool/True, #force_poisson:bool/False)
++ :float or [float, numpy.3darray] = adu2photon (dataset:numpy.3darray, #photon_percent:float/0.9, #nproc:int/2, #transfer:bool/True, #force\_poisson:bool/False)
 
-+ :numpy.1darray = hit_find (dataset:numpy.3darray, background:numpy.2darray, radii_range:[float,float], #mask:numpy.2darray/None, #cut_off:float/None)
++ :numpy.1darray = hit\_find (dataset:numpy.3darray, background:numpy.2darray, radii_range:[float,float], #mask:numpy.2darray/None, #cut_off:float/None)
 ```
 --
-* **fix\_artifact : reduces artifacts of dataset (adu values), patterns in the dataset should share the same artifacts**, NO RETURN, to save RAM, your input dataset is modified directly
+* **fix\_artifact : reduces artifacts of dataset (adu values), patterns in the dataset should share the same artifacts**, to save RAM, your input dataset is **modified directly and return**
 	* dataset : FLOAT adu patterns, shape=(Nd,Nx,Ny)
-	* estimated_center : estimated pattern center, (Cx,Cy)
+	* estimated\_center : estimated pattern center, (Cx,Cy)
 	* artifacts : where artifacts locate in pattern (indices), shape=(Na,2), the first colum is x coordinates of artifacts and second colum is y coordinates
 	* #mask : mask area of patterns, a 0/1 binary array where 1 means masked, shape=(Nx,Ny), default=None
 	* **[NOTICE] This function cannot reduce backgroud noise, try preprocess.adu2photon instead**
 
 --
-* **adu2photon : evaluate adu value per photon and transfer adu patterns to photon patterns**, return adu : float **or** [adu : float, data_photonCount : numpy.ndarray, shape=(Nd,Nx,Ny)]
+* **fix\_artifact\_auto : fix artifacts without providing the position of artifacts**, patterns with similar intensity will be put into one group and use averaged radial profile to analysis artifacts at every pixel. To save RAM, your input dataset is **modified directly and return**
+	* dataset : FLOAT adu patterns, shape=(Nd,Nx,Ny)
+	* estimated\_center : estimated pattern center, (Cx,Cy)
+	* #njobs : number of processes to run in parallel, default=1
+	* #mask : mask area of patterns, a 0/1 binary array where 1 means masked, shape=(Nx,Ny), default=None
+	* vol\_of\_bins : the number of similar patterns that will be processed together in a group, default=100
+	* **[NOTICE]** vol\_of\_bins is suggested to be 100~200 and the whole dataset is suggested to contain >1k patterns
+
+--
+* **adu2photon : evaluate adu value per photon and transfer adu patterns to photon patterns**, return adu : float **or** [adu : float, data\_photonCount : numpy.ndarray, shape=(Nd,Nx,Ny)]
 	* dataset : patterns of adu values, shape=(Nd, Nx, Ny)
-	* #photon_percent : estimated percent of pixels that has photons, default=0.1
+	* #photon\_percent : estimated percent of pixels that has photons, default=0.1
 	* #nproc : number of processes running in parallel, default=2
 	* #transfer : Ture -> evaluate adu unit and transfer to photon, False -> just evaluate, default=True
-	* #force_poisson : whether to determine photon numbers at each pixel according to poisson distribution, default=False, ignored if transfer=False
+	* #force\_poisson : whether to determine photon numbers at each pixel according to poisson distribution, default=False, ignored if transfer=False
 
 --
 * **hit_find : hit finding based on chi-square score**, high score means hit. Return label : 0/1 numpy.array, the same order with input dataset and 1 means it is a hit.
 	* dataset : raw patterns for intput, numpy.ndarray, shape=(Nd,Nx,Ny)
 	* background : dark pattern for calibration, numpy.ndarray, shape=(Nx,Ny)
-	* radii_range : radii of annular area used for hit-finding, list/array, [inner_r, outer_r], unit=pixel
+	* radii\_range : radii of annular area used for hit-finding, list/array, [inner\_r, outer\_r], unit=pixel
 	* #mask : mask area of patterns, 0/1 numpy.ndarray where 1 means masked, shape=(Nx,Ny), default=None
-	* #cut_off : chi-square cut-off, positve int/float, default=None and a mix-gaussian analysis is used for clustering. Usually a number > 10 is good.
-	* **[NOTICE]** : if use cut_off=None, it's better for input dataset to contain over 100 patterns
+	* #cut\_off : chi-square cut-off, positve int/float, default=None and a mix-gaussian analysis is used for clustering. Usually a number > 10 is good.
+	* **[NOTICE]** : if use cut\_off=None, it's better for input dataset to contain over 100 patterns
