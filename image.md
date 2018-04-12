@@ -12,6 +12,8 @@
 + :numpy.2darray = radp_norm_2d (ref_Iq:numpy.1darray, data:numpy.2darray, center:(float, float))
 
 + :numpy.3darray = radp_norm_3d (ref_Iq:numpy.1darray, data:numpy.3darray, center:(float, float, float))
+
++ :numpy.2darray = circle (data_shape:int, rad:float)
 ```
 
 --
@@ -50,6 +52,10 @@
 	* center : zero frequency point of the scattering volume, unit=pixels
 	* **[Notice] The program do not require accurate match of sizes between 'ref\_Iq' and 'data' , but the start point of 'ref\_Iq' should be exactly the center of 'data'**
 
+--
+* **circle : generate a circle/sphere solid area with given radius**, centered by the origin of coordinates. Return points' index inside this area, shape=(Np,data_shape)
+	* data\_shape : output dimension, int, 2 (circle) or 3 (sphere)
+	* rad : float, radius of generated area
 
 ### (2) spipy.image.quat
 
