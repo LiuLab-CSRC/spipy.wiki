@@ -156,7 +156,7 @@ You can split the original dataset into several parts and use multi-processors t
 	* **[NOTICE] This function cannot reduce backgroud noise, try preprocess.adu2photon instead**
 
 --
-* **fix\_artifact\_auto : fix artifacts without providing the position of artifacts**, patterns with similar intensity will be put into one group and use averaged radial profile to analysis artifacts at every pixel. To save RAM, your input dataset is **modified directly and return**
+* **fix\_artifact\_auto : fix artifacts without providing the position of artifacts**, data with similar intensity and pattern will be grouped together and use averaged radial profile to analysis artifacts at every pixel. To save RAM, your input dataset is **modified directly and return**
 	* dataset : FLOAT adu patterns, shape=(Nd,Nx,Ny)
 	* estimated\_center : estimated pattern center in pixels, (Cx,Cy)
 	* #njobs : number of processes to run in parallel, default=1
