@@ -33,7 +33,7 @@
 	
 --
 * **new\_project : create a new project at your given path**, NO return
-	* data\_mask\_path : [data\_path, user\_mask\_path] , *data\_path* is the path of pattern while *user\_mask\_path* is the path of mask file, inside the file there should be an 0/1 2d array and 1 means masked point
+	* data\_mask\_path : [data\_path, user\_mask\_path] , *data\_path* is the path of pattern while *user\_mask\_path* is the path of mask file, inside the mask file there should be a 0/1 2d array and 1 means masked point
 	* #path : create work directory at your give path, set None to use current dir, default=None
 	* #name : give a name to your project, set None to let program choose one for you, default=None
 	* **[Notice] Your original intensity file should be 2D array '.npy' or '.mat' or '.bin', mask file must be 'npy'. Leave data\_mask\_path[1] to None if you don't have user mask**
