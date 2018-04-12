@@ -15,7 +15,7 @@
 * **All parameters**, a dict :
 	* **important** : 
 		* 'input|shape' : input pattern shape, default='123,123'
-		* 'input|padd\_to\_pow2' : add padding to make the size of pattern to be a 2<sup>n</sup> number, default=True
+		* 'input|padd\_to\_pow2' : zero padding to make the size of pattern to be a 2<sup>n</sup> number, default=True
 		* 'input|inner\_mask' : pixels whose radius<inner\_mask are allowed to float while phasing, default=5
 		* 'input|outer\_mask' : pixels whose radius>outer\_mask are set to zero,
 	default=64
@@ -62,7 +62,7 @@
 *--> " 3d voxel model phase retrieval using projection-support methods "*
 
 ```text
-+ :void = new_project (data_path:str, #path:str/None, #name:str/None)
++ :void = new_project (data_path:str, #mask_path/None, #path:str/None, #name:str/None)
 
 + :void = config (params:dict)
 
@@ -81,6 +81,7 @@
 --
 * **new_project : create a new project at your given path**, NO return
 	* data_path : path of your original 3d scattering intensity data, file that contains 3D voxel data should be **'.npy'** or **'.mat'**, or Dragonfly output **'.bin'**
+	* mask_path : path of user-defined mask file, a 0/1 numpy.2darray where 1 means masked point
 	* #path : create work directory at your give path, set None to use current dir, default=None
 	* #name : give a name to your project, set None to let program choose one for you, default=None
 
