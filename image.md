@@ -139,7 +139,9 @@ You can split the original dataset into several parts and use multi-processors t
 ### (4) spipy.image.preprocess
 
 ```text
-+ :void = fix_artifact (dataset:numpy.3darray, estimated_center:(int, int), artifacts:numpy.2darray, #mask:numpy.2darray/None)
++ :numpy.3darray = fix_artifact (dataset:numpy.3darray, estimated_center:(int, int), artifacts:numpy.2darray, #mask:numpy.2darray/None)
+
++ :numpy.3darray = fix_artifact_auto (dataset:numpy.3darray, estimated_center:(int, int), #njobs:int/1, #mask:numpy.2darray/None, #vol_of_bins:int/100)
 
 + :float or [float, numpy.3darray] = adu2photon (dataset:numpy.3darray, #photon_percent:float/0.9, #nproc:int/2, #transfer:bool/True, #force_poisson:bool/False)
 
@@ -148,7 +150,7 @@ You can split the original dataset into several parts and use multi-processors t
 --
 * **fix\_artifact : reduces artifacts of dataset (adu values), patterns in the dataset should share the same artifacts**, to save RAM, your input dataset is **modified directly and return**
 	* dataset : FLOAT adu patterns, shape=(Nd,Nx,Ny)
-	* estimated\_center : estimated pattern center, (Cx,Cy)
+	* estimated\_center : estimated pattern center in pixels, (Cx,Cy)
 	* artifacts : where artifacts locate in pattern (indices), shape=(Na,2), the first colum is x coordinates of artifacts and second colum is y coordinates
 	* #mask : mask area of patterns, a 0/1 binary array where 1 means masked, shape=(Nx,Ny), default=None
 	* **[NOTICE] This function cannot reduce backgroud noise, try preprocess.adu2photon instead**
@@ -156,7 +158,7 @@ You can split the original dataset into several parts and use multi-processors t
 --
 * **fix\_artifact\_auto : fix artifacts without providing the position of artifacts**, patterns with similar intensity will be put into one group and use averaged radial profile to analysis artifacts at every pixel. To save RAM, your input dataset is **modified directly and return**
 	* dataset : FLOAT adu patterns, shape=(Nd,Nx,Ny)
-	* estimated\_center : estimated pattern center, (Cx,Cy)
+	* estimated\_center : estimated pattern center in pixels, (Cx,Cy)
 	* #njobs : number of processes to run in parallel, default=1
 	* #mask : mask area of patterns, a 0/1 binary array where 1 means masked, shape=(Nx,Ny), default=None
 	* vol\_of\_bins : the number of similar patterns that will be processed together in a group, default=100
