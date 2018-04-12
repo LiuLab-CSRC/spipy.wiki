@@ -21,7 +21,6 @@
 	default=64
 		* 'input|outer\_outer\_mask' : pixels whose radius are between outer\_mask and outer\_outer\_mask are allowed to float, default=None
 		* 'input|mask_edges' : a switch, whether allow pixels between outer\_mask and outer\_outer\_mask to float, default=True
-		* 'input|user_mask' : filepath of user defined mask file, inside the file is a 0/1 2-dimensional array, where 1 means masked area. ONLY support **.npy** file ! default=None
 		* 'phasing|repeats' : how many times of independent phasing, default=40
 		* 'phasing|iters' : schedual iterations for 1 phasing loop, default='300ERA 200DM 300ERA' which means '300 times error reduction algorithm -> 200 times different map algorithm -> 300 times error reduction algorithm'
 		* 'phasing\_parameters|support\_size' : set restriction to the number of pixels inside final support of shrinkwrap process, default=200 (pixels)
