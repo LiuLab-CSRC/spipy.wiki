@@ -100,9 +100,9 @@
 ### (3) spipy.image.classify
 
 ```text
-+ :[numpy.2darray, numpy.1darray] = cluster\_fSpec (dataset:numpy.3darray, #low\_filter:float/0.3, #decomposition:str/'SVD', #ncomponent:int/2, #nneighbors:int/10, #LLEmethod:str/'Standard')
++ :[numpy.2darray, numpy.1darray] = cluster_fSpec (dataset:numpy.3darray, #low_filter:float/0.3, #decomposition:str/'SVD', #ncomponent:int/2, #nneighbors:int/10, #LLEmethod:str/'Standard')
 
-+ :[numpy.2darray, numpy.1darray] = cluster\_fTSNE (dataset:numpy.3darray, #low_filter:float/0.3, #no_dims:int/2, #perplexity:int/50, #use_pca:bool/True, #initial\_dims:int/50, #max\_iter:int/500, #theta:float:0.5, #randseed:int/-1, #verbose:bool/False)
++ :[numpy.2darray, numpy.1darray] = cluster_fTSNE (dataset:numpy.3darray, #low_filter:float/0.3, #no_dims:int/2, #perplexity:int/50, #use_pca:bool/True, #initial_dims:int/50, #max_iter:int/500, #theta:float:0.5, #randseed:int/-1, #verbose:bool/False)
 ```
 --
 * **cluster\_fSpec ： single-nonsingle hits clustering using linear/non-linear decomposition and spectural clustering**, return [ data_decomp{ numpy.array, shape=(Nd, ncomponent) }, label{ numpy.array, shape=(Nd, ) }], where 'data\_decomp' is the data after decomposition and 'label' is predicted label of clustering methods.
@@ -133,11 +133,11 @@ You can split the original dataset into several parts and use multi-processors t
 ### (4) spipy.image.preprocess
 
 ```text
-+ :void = fix\_artifact (dataset:numpy.3darray, estimated_center:(int, int), artifacts:numpy.2darray, #mask:numpy.2darray/None)
++ :void = fix_artifact (dataset:numpy.3darray, estimated_center:(int, int), artifacts:numpy.2darray, #mask:numpy.2darray/None)
 
-+ :float or [float, numpy.3darray] = adu2photon (dataset:numpy.3darray, #photon_percent:float/0.9, #nproc:int/2, #transfer:bool/True, #force\_poisson:bool/False)
++ :float or [float, numpy.3darray] = adu2photon (dataset:numpy.3darray, #photon_percent:float/0.9, #nproc:int/2, #transfer:bool/True, #force_poisson:bool/False)
 
-+ :numpy.1darray = hit\_find (dataset:numpy.3darray, background:numpy.2darray, radii_range:[float,float], #mask:numpy.2darray/None, #cut_off:float/None)
++ :numpy.1darray = hit_find (dataset:numpy.3darray, background:numpy.2darray, radii_range:[float,float], #mask:numpy.2darray/None, #cut_off:float/None)
 ```
 --
 * **fix\_artifact : reduces artifacts of dataset (adu values), patterns in the dataset should share the same artifacts**, to save RAM, your input dataset is **modified directly and return**
