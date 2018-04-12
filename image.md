@@ -162,7 +162,7 @@ You can split the original dataset into several parts and use multi-processors t
 	* #njobs : number of processes to run in parallel, default=1
 	* #mask : mask area of patterns, a 0/1 binary array where 1 means masked, shape=(Nx,Ny), default=None
 	* vol\_of\_bins : the number of similar patterns that will be processed together in a group, default=100
-	* **[NOTICE]** vol\_of\_bins is suggested to be 100~200 and the whole dataset is suggested to contain >1k patterns
+	* **[NOTICE]** vol\_of\_bins is suggested to be 100~200 and the whole dataset is suggested to contain >1k patterns. **This method needs classification of single-particle patterns in advance**
 
 --
 * **adu2photon : evaluate adu value per photon and transfer adu patterns to photon patterns**, return adu : float **or** [adu : float, data\_photonCount : numpy.ndarray, shape=(Nd,Nx,Ny)]
