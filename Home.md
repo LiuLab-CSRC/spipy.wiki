@@ -41,7 +41,7 @@ import spipy.image as spiimage
 **Download**
 
 ```shell
-git clone https://github.com/GeekGitman/spipy.git
+git clone https://github.com/LiuLab-CSRC/spipy.git
 ```
 
 **Make file**
@@ -49,7 +49,7 @@ git clone https://github.com/GeekGitman/spipy.git
 ```shell
 ./make_all.sh
 ```
-`Notice: As macos/OSX do not support openMP for its built-in clang, you are required to specify another gcc compiler with MPI and opemMP installed`
+**`[Notice]`** As macos/OSX do not support openMP for its built-in clang, you are required to specify another gcc compiler with MPI and opemMP installed
 
 </br>
 
@@ -67,7 +67,7 @@ git clone https://github.com/GeekGitman/spipy.git
 >> spipy.phase.phase2d.help("function_name")
 ```
 
-**In the *'test_spipy'* directory, you can find examples about how to use functions in every modules. For example :**
+**In the `test_spipy` directory, you can find examples about how to use functions in every modules. For example :**
 
 ```shell
 cd ./test_spipy/image
