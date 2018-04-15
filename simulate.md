@@ -22,7 +22,7 @@
 		* "parameters|stoprad" : radius of a circle region at the center of pattern that to be masked out [unit : pixel]
 		* "parameters|polarization" : correction due to incident beam polarization, value from 'x', 'y' or 'none'
 		* "make\_data|num\_data" : how many patterns do you want to generate
-		* "make\_data|fluence" : laser fluence [unit : photons/pulse], usually 1e10 ~ 1e14 is reasonable for most proteins
+		* "make\_data|fluence" : laser fluence [unit : photons/pulse], usually 1e10 ~ 1e14 is reasonable for most situations
 
 --
 * **generate\_config\_files : configure simulation parameters, make project dir and copy neccessary files to your work_dir**, NO return
