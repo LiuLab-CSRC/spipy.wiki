@@ -1,6 +1,6 @@
 ### (1) spipy.phase.phase2d
 
-*--> " 2d pattern phase retrieval using projection-support methods "*
+*--> " 2d pattern phase retrieval using iterative (projection-support) methods "*
 
 ```text
 + :void = new_project (data_mask_path:str, #path:str/None, #name:str/None)
@@ -22,8 +22,9 @@
 		* 'input|outer\_outer\_mask' : pixels whose radius are between outer\_mask and outer\_outer\_mask are allowed to float, default=None
 		* 'input|mask_edges' : a switch, whether allow pixels between outer\_mask and outer\_outer\_mask to float, default=True
 		* 'phasing|repeats' : how many times of independent phasing, default=40
-		* 'phasing|iters' : schedual iterations for 1 phasing loop, default='300ERA 200DM 300ERA' which means '300 times error reduction algorithm -> 200 times different map algorithm -> 300 times error reduction algorithm'
+		* 'phasing|iters' : schedual iterations for 1 phasing loop, default='100RAAR 200DM 200ERA' which means '100 times relaxed averaged alternating reflections algorithm -> 200 times different map algorithm -> 300 times error reduction algorithm'
 		* 'phasing\_parameters|support\_size' : set restriction to the number of pixels inside final support of shrinkwrap process, default=200 (pixels)
+		* 'phasing\_parameters|beta' : beta value for RAAR algorithm, float from 0 to 1, default=0.8
 	* **optional** (for most time you don't need to change them):
 		* 'input|subtract\_percentile' : subtract the ? th percentile value for all pixels, default=None
 		* 'input|spherical\_support' : radius of spherical support that added at the initiation, default=None
@@ -58,7 +59,7 @@
 
 ### (2) spipy.phase.phase3d
 
-*--> " 3d voxel model phase retrieval using projection-support methods "*
+*--> " 3d voxel model phase retrieval using iterative (projection-support) methods "*
 
 ```text
 + :void = new_project (data_path:str, #mask_path/None, #path:str/None, #name:str/None)
