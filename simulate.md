@@ -1,5 +1,5 @@
 ### (1) spipy.simulate.sim
-> Simulation by direct Fourier transform of electron density map
+> Simulation by direct Fourier transform of electron density map, and return photon-count patterns
 
 ```text
 + work_dir:str
@@ -43,7 +43,7 @@
 	* NO input
 
 ### (2) spipy.simulate.sim_adu
-> Simulation by atom scattering calculation, SLOWER but ACCURATE & FLEXIBLE
+> Simulation by atom scattering calculation, and return adu patterns. SLOWER but ACCURATE & FLEXIBLE
 
 > We are very sorry that since now the program takes 3~4 seconds to generate a pattern, please be patient and we are working on the acceleration strategies
 
@@ -55,9 +55,21 @@
 > * **parameters** : The parameters are totally the same with spipy.simulate.sim
 
 --
-* **multi_process : simulation in parallel**, use a powerful computer ;)
-	* save_dir : path to save simulation result, a directory path
-	* pdb_file : path of your input pdb file
+* **multi\_process : simulation in parallel**, use a powerful computer ;)
+	* save\_dir : path to save simulation result, a directory path
+	* pdb\_file : path of your input pdb file
 	* param : simulation parameters, the same with 'spipy.simulate.sim' module
-	* euler_mode : how to genreate euler angles, str, chosen from 'random', 'helix' and 'predefined', default='random'
-	* euler_order : rotation order, such as 'zxz' or 'zyz'..., default='zxz'
+	* euler\_mode : how to genreate euler angles, str, chosen from 'random', 'helix' and 'predefined', default='random'
+	* euler\_order : rotation order, such as 'zxz' or 'zyz'..., default='zxz'
+	* euler\_range : the range of euler angles to rotate object, numpy.array([ [alpha\_min,alpha\_max], [beta\_min,beta\_max], [gamma\_min,gamma\_max] ]), shape=(3,2)), default=None
+	* predefined : if euler\_mode is 'predefined', then you have to specify all euler angles used for object rotation, shape=(Ne,3), default=None
+	* njobs : number of jobs, int, default=2
+
+* **single_process : simulation entrance function, using a single process**, return simulated dataset, a dict containing all information and result of the simulation, **only if you set 'save\_dir=None'**
+	* pdb\_file : path of your input pdb file
+	* param : simulation parameters, the same with 'spipy.simulate.sim' module
+	* euler\_mode : how to genreate euler angles, str, chosen from 'random', 'helix' and 'predefined', default='random'
+	* euler\_order : rotation order, such as 'zxz' or 'zyz'..., default='zxz'
+	* euler\_range : the range of euler angles to rotate object, numpy.array([ [alpha\_min,alpha\_max], [beta\_min,beta\_max], [gamma\_min,gamma\_max] ]), shape=(3,2)), default=None
+	* predefined : if euler\_mode is 'predefined', then you have to specify all euler angles used for object rotation, shape=(Ne,3), default=None
+	* save\_dir : path to save simulation result, a directory path, default=None and the result will be returned
