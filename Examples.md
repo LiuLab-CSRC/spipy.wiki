@@ -178,7 +178,7 @@ from spipy.simulation import sim
 from spipy.simulation import sim_adu
 ```
 
-**(1) sim**
+**(1) simulate (photon count) patterns by Fourier transform**
 ```python
 # all parameters, change what you need
 config_default = {'parameters|detd' : 150, 'parameters|lambda' : 2.5, \
@@ -195,6 +195,29 @@ After finishing, a new directory named "simu_test" (as we specified) is created 
 
 ![simulation](https://user-images.githubusercontent.com/10257966/39128796-4cf8eae0-473b-11e8-9ae9-cda7699d0ca7.png)
 
-The program uses FFT algorithm to calculate Fourier transform, and we can get 100 simulated pattern within 30 seconds. We recommend to use this function as it is calculation-cost friendly.
+The program uses FFT algorithm to calculate Fourier transform, and we can get 100 simulated pattern within 30 seconds. **We recommend to use this function as it is calculation-cost friendly**.
 
-**(2) sim_adu**
+**(2) simulate adu patterns by calculating atom scattering**
+```python
+# parameters
+pdb="./1N0U1.pdb"
+config_param = {'parameters|detd' : 200, 'parameters|lambda' : 2.5, \
+	'parameters|detsize' : 128, 'parameters|pixsize' : 0.3, \
+	'parameters|stoprad' : 6, 'parameters|polarization' : 'x', \
+	'make_data|num_data' : 10, 'make_data|fluence' : 1e14, \
+	'make_data|scatter_factor' : True}
+euler_range = np.array([[0,np.pi/2.0],[0,np.pi/2.0],[0,np.pi/2.0]])
+
+# use single process
+sim_adu.single_process(pdb_file=pdb, param=config_param, \
+		euler_mode='helix', euler_order='zxz', euler_range=euler_range, predefined=None, save_dir='./')
+# use 2 processes (Note: n processes usually cost 1.5n\~2n cpu cores as there are thread parallel inside)
+sim_adu.multi_process(save_dir='./', pdb_file=pdb, param=config_param, \
+		euler_mode='random', euler_order='zxz', euler_range=euler_range, predefined=None, njobs=2)
+```
+
+After it finishes, a hdf5 file named 'spipy_adu_simulation.h5' is generated and all information about the simulation are inside it. Here show some simulation results:
+
+![sim_adu](https://user-images.githubusercontent.com/10257966/39130159-01234b70-473f-11e8-882b-a7193779f8a9.png)
+
+**NOTICE**: As we need exponential and dot calculation of very large complex matrix, the simulation is pretty slow. For this case, **a 6700 atoms protein with 128*128 detector, it costs 5s to generate a pattern**. You can disable 'make_data|scatter_factor' to save 25% of the time.
