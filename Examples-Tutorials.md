@@ -254,3 +254,31 @@ cir = radp.circle(data_shape=3, rad=20)
 Results are shown below:
 ![radp](https://user-images.githubusercontent.com/10257966/39133975-169f4586-4748-11e8-9bac-14ed4cf03afd.png)
 
+**(3) model comparison and model align**
+```python
+from spipy.analyse import rotate
+from spipy.analyse import criterion
+
+outer_cut = 50
+inner_cut = 10
+d1 = np.fromfile(fix).reshape((125,125,125))
+d2 = np.fromfile(mov).reshape((125,125,125))
+center = np.array(d1.shape, dtype=int)/2
+# we'd better cut it to a smaller one to save time
+d1_small = copy.deepcopy(d1[center[0]-outer_cut:center[0]+outer_cut, center[1]-outer_cut:center[1]+outer_cut, center[2]-outer_cut:center[2]+outer_cut])
+d2_small = copy.deepcopy(d2[center[0]-outer_cut:center[0]+outer_cut, center[1]-outer_cut:center[1]+outer_cut, center[2]-outer_cut:center[2]+outer_cut])
+d1_small[center[0]-inner_cut:center[0]+inner_cut, center[1]-inner_cut:center[1]+inner_cut, center[2]-inner_cut:center[2]+inner_cut] = 0
+d2_small[center[0]-inner_cut:center[0]+inner_cut, center[1]-inner_cut:center[1]+inner_cut, center[2]-inner_cut:center[2]+inner_cut] = 0
+# now align model d2 to model d1
+_,ea,_ = rotate.align(d1_small, d2_small, grid_unit, nproc)
+newd2 = rotate.rot_ext(ea, 'zxz', d2)
+# calculate (overall) r-factor
+rf = criterion.r_factor_shell(newd2, d1, np.arange(2, d2.shape[0]/2-1))
+rf_all = criterion.r_factor(newd2, d1)
+```
+
+After calculation, you can generate a hdf5 file and save the aligned model and other information together.
+Further more, You can also estimate the rotation euler angle using **SASTBX.superpose**, as it is much faster than this program.
+
+![align](https://user-images.githubusercontent.com/10257966/39138372-5ae10522-4752-11e8-88e9-bba80b82d9b7.jpg)
+
