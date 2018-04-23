@@ -5,4 +5,4 @@
   * [merge](https://github.com/LiuLab-CSRC/spipy/wiki/merge)
   * [phase](https://github.com/LiuLab-CSRC/spipy/wiki/phase)
   * [simulate](https://github.com/LiuLab-CSRC/spipy/wiki/simulate)
-* [Examples](https://github.com/LiuLab-CSRC/spipy/wiki/Examples)
+* [Examples & Tutorials](https://github.com/LiuLab-CSRC/spipy/wiki/Examples)
