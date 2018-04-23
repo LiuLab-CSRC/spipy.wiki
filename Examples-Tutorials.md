@@ -50,6 +50,8 @@ adu, newdata = preprocess.adu2photon(dataset=fix_data, mask=mask, photon_percent
 # make sure the the input dataset is large enough and thus pattern numbers in each bin are no less than 100
 newdata = preprocess.fix_artifact_auto(dataset=data, estimated_center=np.array(data[0].shape)/2, njobs=2, mask=mask, vol_of_bins=50)
 ```
+**NOTICE**: to use this function, you should **do classification first !**
+
 ![fix_art_auto_](https://user-images.githubusercontent.com/10257966/39118768-b4701a50-471c-11e8-82b3-3a5d1f31d0a0.png)
 
 ---
@@ -237,5 +239,18 @@ It's very convenient to calculate q values of each pixel on patterns, and get th
 
 **(2) radial profile calculation**
 ```python
-
+from spipy.image import radp
+# 2d/3d radial profile, here 3d for example
+# You should calculate pat_center using saxs.frediel_search() function (discuss below)
+radpro = radp.radial_profile_3d(data=volume, center=vol_center, mask=vmask)
+# generate shells on a circle/sphere surface, here 3d for example
+shell3d = radp.shells_3d(rads=[20,30], data_shape=(64,64,64), center=(32,32,32))
+# normalize pattern 'pat' by comparing reference radial profile 'this_ref_Iq'
+# You should calculate pat_center using saxs.frediel_search() function (discuss below)
+newpatt = radp.radp_norm_3d(ref_Iq=this_ref_Iq, data=pat, center=pat_center, mask=pmask)
+# generate solid cirle/sphere, 3d for example
+cir = radp.circle(data_shape=3, rad=20)
 ``` 
+Results are shown below:
+![radp](https://user-images.githubusercontent.com/10257966/39133975-169f4586-4748-11e8-9bac-14ed4cf03afd.png)
+
