@@ -15,9 +15,24 @@ spipy.image.io.writeccp4(volume=volume, save_file='1N0U1.ccp4')
 
 (3) read pdb (only atom coordinates, index and mass)
 ```python
-spipy.image.io._readpdb(pdb_file='$YOUR_PDB_FILE')
+atoms = spipy.image.io._readpdb(pdb_file='$YOUR_PDB_FILE')
 ```
 
 ### 2. pre-process example
 
-(1) 
+(1) hit find
+```python
+hits = spipy.preprocess.hit_find(dataset=data, background=background, radii_range=[10, 100], mask=mask, cut_off=10)
+```
+
+(2) fix artifact and transfer adu to photon counts
+```python
+data = np.load("test_adu.npy")
+artifact = np.load("artifacts.npy")
+artifact = np.where(artif==1)
+artifact = np.vstack((artif[0], artif[1])).T
+mask = np.load("mask.npy")
+fix_data = preprocess.fix_artifact(dataset=data, estimated_center=np.array(data[0].shape)/2, artifacts=artifact, mask=mask )
+adu, newdata = preprocess.adu2photon(dataset=fix_data, mask=mask, photon_percent=0.1, nproc=1, transfer=True, force_poisson=False)
+```
+![](https://user-images.githubusercontent.com/10257966/39118419-f762b71a-471b-11e8-8552-07acfcdbc3e4.png)
