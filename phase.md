@@ -1,3 +1,8 @@
+> **Supported algorithms :**
+> * ER (error reduction) 
+> * DM (difference map)
+> * RAAR (relaxed averaged alternating reflections)
+
 ### (1) spipy.phase.phase2d
 
 *--> " 2d pattern phase retrieval using iterative (projection-support) methods "*
@@ -12,24 +17,23 @@
 + :void = use_project (project_path:str)
 ```
 
-* **All parameters**, a dict :
-	* **important** : 
-		* 'input|shape' : input pattern shape, default='123,123'
-		* 'input|padd\_to\_pow2' : zero padding to make the size of pattern to be a 2<sup>n</sup> number, default=True
-		* 'input|inner\_mask' : pixels whose radius<inner\_mask are allowed to float while phasing, default=5
-		* 'input|outer\_mask' : pixels whose radius>outer\_mask are set to zero,
-	default=64
-		* 'input|outer\_outer\_mask' : pixels whose radius are between outer\_mask and outer\_outer\_mask are allowed to float, default=None
-		* 'input|mask_edges' : a switch, whether allow pixels between outer\_mask and outer\_outer\_mask to float, default=True
-		* 'phasing|repeats' : how many times of independent phasing, default=40
-		* 'phasing|iters' : schedual iterations for 1 phasing loop, default='100RAAR 200DM 200ERA' which means '100 times relaxed averaged alternating reflections algorithm -> 200 times different map algorithm -> 300 times error reduction algorithm'
-		* 'phasing\_parameters|support\_size' : set restriction to the number of pixels inside final support of shrinkwrap process, default=200 (pixels)
-		* 'phasing\_parameters|beta' : beta value for RAAR algorithm, float from 0 to 1, default=0.8
-	* **optional** (for most time you don't need to change them):
-		* 'input|subtract\_percentile' : subtract the ? th percentile value for all pixels, default=None
-		* 'input|spherical\_support' : radius of spherical support that added at the initiation, default=None
-		* 'input|init_model' : filepath of initial REAL space model. Support .npy, .bin and .mat file formats, default=None
-		* 'phasing\_parameters|background' : evaluate background while phasing, default=True
+> **All parameters**, a dict :
+>	* **important** : 
+>		* 'input|shape' : input pattern shape, default='123,123'
+>		* 'input|padd\_to\_pow2' : zero padding to make the size of pattern to be a 2<sup>n</sup> number, default=True
+>		* 'input|inner\_mask' : pixels whose radius<inner\_mask are allowed to float while phasing, default=5
+>		* 'input|outer\_mask' : pixels whose radius>outer\_mask are set to zero, default=64
+>		* 'input|outer\_outer\_mask' : pixels whose radius are between outer\_mask and outer\_outer\_mask are allowed to float, default=None
+>		* 'input|mask_edges' : a switch, whether allow pixels between outer\_mask and outer\_outer\_mask to float, default=True
+>		* 'phasing|repeats' : how many times of independent phasing, default=40
+>		* 'phasing|iters' : schedual iterations for 1 phasing loop, default='100RAAR 200DM 200ERA' which means '100 times relaxed averaged alternating reflections algorithm -> 200 times different map algorithm -> 300 times error reduction algorithm'
+>		* 'phasing\_parameters|support\_size' : set restriction to the number of pixels inside final support of shrinkwrap process, default=200 (pixels)
+>		* 'phasing\_parameters|beta' : beta value for RAAR algorithm, float from 0 to 1, default=0.8
+>	* **optional** (for most time you don't need to change them):
+>		* 'input|subtract\_percentile' : subtract the ? th percentile value for all pixels, default=None
+>		* 'input|spherical\_support' : radius of spherical support that added at the initiation, default=None
+>		* 'input|init\_model' : filepath of initial REAL space model. Support .npy, .bin and .mat file formats. The size of init model should agree with 'input|shape' and 'input|padd\_2\_pow', default=None
+>		* 'phasing\_parameters|background' : evaluate background while phasing, default=True
 
 	
 --
@@ -72,11 +76,11 @@
 
 + :void = show_result (#outpath:str/None, #exp_param:str/None)
 ```
---
-* **All parameters**
-	* 'input|shape' : default='120,120,120'
-	* There is no 'phasing\_parameters|support\_size', for replacement, there are 'phasing\_parameters|voxel\_number', default=2000
-	* **Others the same with [phase2d parameters](#1-spipyphasephase2d)**
+
+>* **All parameters**
+>	* 'input|shape' : default='120,120,120'
+>	* There is no 'phasing\_parameters|support\_size', for replacement, there are 'phasing\_parameters|voxel\_number', default=2000
+>	* **Others the same with [phase2d parameters](#1-spipyphasephase2d)**
 
 --
 * **new_project : create a new project at your given path**, NO return
