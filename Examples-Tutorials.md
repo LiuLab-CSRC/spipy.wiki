@@ -309,5 +309,5 @@ inten_prof = saxs.inten_profile_vfast(dataset=dataset, mask=mask, 581, 7.9, 64, 
 2. *saxs.inten_profile_vfast* runs faster but less accurate, you can use saxs.inten_profile_vaccurate to calculate saxs profile too (but it's really slow)
 3. The output value *'estimated'* of *saxs.particle_size* is only valid when analyzing saxs patterns. **You can use *'radial_intensity'* to handle normal scattering patterns**. Actually the last "hill" of *'radial_intensity'* correspond to Dmax value of the particle.
 
-![saxs](https://user-images.githubusercontent.com/10257966/39140682-ec33ba92-4757-11e8-9716-bbde709d1890.jpg)
+![saxs](https://user-images.githubusercontent.com/10257966/39140916-a10816de-4758-11e8-9299-d86fd9ea2e26.png)
 
