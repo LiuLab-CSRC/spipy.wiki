@@ -55,7 +55,8 @@
 --
 * **circle : generate a circle/sphere solid area with given radius**, centered by the origin of coordinates. Return points' index inside this area, shape=(Np,data_shape)
 	* data\_shape : output dimension, int, 2 (circle) or 3 (sphere)
-	* rad : float, radius of generated area
+	* rad : float, radius of generated area, in pixels
+	* **[NOTICE] : The diameter of output circle is rad*2+1, set rad<0 if you want None output**
 
 ### (2) spipy.image.quat
 
