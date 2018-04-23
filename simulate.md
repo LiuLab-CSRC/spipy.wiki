@@ -1,4 +1,5 @@
 ### (1) spipy.simulate.sim
+> Simulation by direct Fourier transform of electron density map
 
 ```text
 + work_dir:str
@@ -40,3 +41,23 @@
 --
 * **run\_simulation : start simulation after configuing**, NO return
 	* NO input
+
+### (2) spipy.simulate.sim_adu
+> Simulation by atom scattering calculation, SLOWER but ACCURATE & FLEXIBLE
+
+> We are very sorry that since now the program takes 3~4 seconds to generate a pattern, please be patient and we are working on the acceleration strategies
+
+```text
++:void = multi_process (save_dir:str, pdb_file:str, param:dict, #euler_mode:str/'random', #euler_order:str/'zxz', #euler_range:numpy.2darray/None, #predefined:numpy.2darray/None, #njobs:int/2)
+
++:dict = single_process (pdb_file:str, param:dict, #euler_mode:str/'random', #euler_order:str/'zxz', #euler_range:numpy.2darray/None, #predefined:numpy.2darray/None, #save_dir:str/None)
+```
+> * **parameters** : The parameters are totally the same with spipy.simulate.sim
+
+--
+* **multi_process : simulation in parallel**, use a powerful computer ;)
+	* save_dir : path to save simulation result, a directory path
+	* pdb_file : path of your input pdb file
+	* param : simulation parameters, the same with 'spipy.simulate.sim' module
+	* euler_mode : how to genreate euler angles, str, chosen from 'random', 'helix' and 'predefined', default='random'
+	* euler_order : rotation order, such as 'zxz' or 'zyz'..., default='zxz'
