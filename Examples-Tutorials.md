@@ -172,6 +172,7 @@ Similar to phase2d, a new directory named "mytest" (as we specify it in program!
 
 ![intersection_030](https://user-images.githubusercontent.com/10257966/39127698-5b84a58e-4738-11e8-9f85-d4181e1cfabe.png)
 
+---
 ### 6. simulation
 ```python
 from spipy.simulation import sim
@@ -221,3 +222,20 @@ After it finishes, a hdf5 file named 'spipy_adu_simulation.h5' is generated and 
 ![sim_adu](https://user-images.githubusercontent.com/10257966/39130159-01234b70-473f-11e8-882b-a7193779f8a9.png)
 
 **NOTICE**: As we need exponential and dot calculation of very large complex matrix, the simulation is pretty slow. For this case, **a 6700 atoms protein with 128*128 detector, it costs 5s to generate a pattern**. You can disable 'make_data|scatter_factor' to save 25% of the time.
+
+---
+### 7. Useful tools for analysis
+
+**(1) reciprocal unit q (shannon pixel) with real pixel**
+```python
+from spipy.analyse import q
+qinfo = q.cal_q(detd=581, lamda=7.9, det_r=128, pixsize=0.3)
+oversampling_rate = q.oversamp_rate(sample_size=75, detd=581, lamda=7.9, pixsize=0.3)
+```
+
+It's very convenient to calculate q values of each pixel on patterns, and get the oversampling rate of experiment.
+
+**(2) radial profile calculation**
+```python
+
+``` 
