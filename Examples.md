@@ -1,5 +1,6 @@
 > All test codes can be found in $SPIPY_HOME/test_spipy/*
 
+---
 ### 1. io example
 ```python
 from spipy.image import io
@@ -21,6 +22,7 @@ io.writeccp4(volume=volume, save_file='1N0U1.ccp4')
 atoms = io._readpdb(pdb_file='$YOUR_PDB_FILE')
 ```
 
+---
 ### 2. pre-process example
 ```python
 from spipy.image import preprocess
@@ -49,3 +51,32 @@ adu, newdata = preprocess.adu2photon(dataset=fix_data, mask=mask, photon_percent
 newdata = preprocess.fix_artifact_auto(dataset=data, estimated_center=np.array(data[0].shape)/2, njobs=2, mask=mask, vol_of_bins=50)
 ```
 ![fix_art_auto_](https://user-images.githubusercontent.com/10257966/39118768-b4701a50-471c-11e8-82b3-3a5d1f31d0a0.png)
+
+---
+### 3. classification example
+```python
+from spipy.image import classify
+```
+*One thing to mention : the input dataset should have both single-hit patterns and non-single-hit patterns*
+
+**(1) high dimensional embedding and spectral clustering**
+```python
+# return d_comp (data after embedding) and predict (label prediction)
+# (a) local linear embedding (LLE)
+d_comp, predict = classify.cluster_fSpec(data, mask=mask, low_filter=0.3, decomposition='LLE', ncomponent=2, nneighbors=5, LLEmethod='standard')
+# (b) singular-value decomposition (SVD)
+d_comp, predict = classify.cluster_fSpec(data, mask=mask, low_filter=0.3, decomposition='SVD', ncomponent=2)
+# (c) spectral embedding (SpecEM)
+d_comp, predict = classify.cluster_fSpec(data, mask=mask, low_filter=0.3, decomposition='SpecEM', ncomponent=2)
+```
+You can get test outputs from a small dataset (50 patterns) given in the package:
+![embed](https://user-images.githubusercontent.com/10257966/39124902-b5a4e8de-472f-11e8-875f-9f8062c28455.png)
+Usually, SVD method can have a precision of 70\~90%, and the other two reach 70\~100%
+
+**(2) t-SNE embedding with k-means**
+```python
+d_comp, predict = classify.cluster_fTSNE(data, mask=mask, low_filter=0.3, no_dims=2, perplexity=5, use_pca=True, initial_dims=20, max_iter=500, theta=0.5, randseed=-1, verbose=True)
+```
+
+![t-sne](https://user-images.githubusercontent.com/10257966/39125395-638ee57a-4731-11e8-9d85-3f502b592d04.png)
+In most cases, t-SNE embedding is more stable than the other three, and the accuracy is about 80~100%
