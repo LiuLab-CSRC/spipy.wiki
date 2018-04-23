@@ -183,3 +183,26 @@ You can split the original dataset into several parts and use multi-processors t
 	* #mask : mask area of patterns, 0/1 numpy.ndarray where 1 means masked, shape=(Nx,Ny), default=None
 	* #cut\_off : chi-square cut-off, positve int/float, default=None and a mix-gaussian analysis is used for clustering. Usually a number > 10 is good.
 	* **[NOTICE]** : if use cut\_off=None, it's better for input dataset to contain over 100 patterns
+
+### (5) spipy.image.io
+
+```text
++ :{'volume':numpy.3darray, 'header':object} = readccp4 (file_path:str)
+
++ :void = writeccp4 (volume:numpy.3darray, save_file:str)
+
++ :numpy.3darray = pdb2density (pdb_file:str, resolution:float)
+```
+--
+* **readccp4 : read ccp4/mrc files and return information**, return a dict, {'volume':indensity matrix, 'header':header information}
+	* file_path : path of ccp4/mrc file to read
+
+--
+* **writeccp4 : write given intensity volume into a ccp4/mrc file**, NO RETURN
+	* volume : the 3D intensity volume, a numpy array
+	* save_file : specify the path+name of ccp4/mrc file that you want to save to, for example save_file='./test.ccp4'
+
+--
+* **pdb2density : read pdb file and transfer it to electron density map**, return the electron density map, a numpy 3D-array
+	* pdb_file : path of pdb file to read
+	* resolution : the resolution of density map, in angstrom
