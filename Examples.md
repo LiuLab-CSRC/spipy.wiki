@@ -147,7 +147,7 @@ After finishing, a 'output.h5' file will be generated. Run:
 ```shell
 python show_result.py output.h5
 ```
-to see phasing results.
+to see phasing results (in the fifth PRTF_rav figure, as we do not supply experiment parameters, the q values are actually in pixels).
 
 ![phase2d](https://user-images.githubusercontent.com/10257966/39127024-6aead234-4736-11e8-953b-17a4169ef164.png)
 
@@ -173,3 +173,28 @@ Similar to phase2d, a new directory named "mytest" (as we specify it in program!
 ![intersection_030](https://user-images.githubusercontent.com/10257966/39127698-5b84a58e-4738-11e8-9f85-d4181e1cfabe.png)
 
 ### 6. simulation
+```python
+from spipy.simulation import sim
+from spipy.simulation import sim_adu
+```
+
+**(1) sim**
+```python
+# all parameters, change what you need
+config_default = {'parameters|detd' : 150, 'parameters|lambda' : 2.5, \
+                  'parameters|detsize' : 128, 'parameters|pixsize' : 0.3, \
+                  'parameters|stoprad' : 5, 'parameters|polarization' : 'x', \
+                  'make_data|num_data' : 100, 'make_data|fluence' : 1e14}
+
+# create project and start simulation !
+sim.generate_config_files(pdb_file='./1N0U1.pdb', workpath=None, name='simu_test', params=config_default)
+sim.run_simulation()
+```
+
+After finishing, a new directory named "simu_test" (as we specified) is created in local path, and inside it in path './simu_test/data' there is output data file '1N0U1.h5'. Show some simulation results here:
+
+![simulation](https://user-images.githubusercontent.com/10257966/39128796-4cf8eae0-473b-11e8-9ae9-cda7699d0ca7.png)
+
+The program uses FFT algorithm to calculate Fourier transform, and we can get 100 simulated pattern within 30 seconds. We recommend to use this function as it is calculation-cost friendly.
+
+**(2) sim_adu**
