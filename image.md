@@ -72,6 +72,10 @@
 
 + :numpy.1darray = rot2quat (rot:numpy.2darray)
 
++ :numpy.1darray = quat2azi (q:numpy.1darray)
+
++ :numpy.1darray = azi2quat (azi:numpy.1darray)
+
 + :numpy.1darray = rotv (vector:np.1darray, q:np.1darray)
 
 + :numpy.1darray = Slerp (q1:numpy.1darray, q2:numpy.1darray, t=float)
@@ -81,17 +85,19 @@
 * **invq : calculate the inverse/reciprocal of a quaternion**, return q<sup>-1</sup>
 	* q : input quaterion (w, qx, qy, qz)
 
---
 * **quat_mul : multiply two quaternions**, return q1 * q2
 
---
 * **conj : conjugate quaternion**, return q*
 
 --
 * **quat2rot : transfer quaternion to 3D rotation matrix**, return 3x3 matrix
 
---
 * **rot2quat : transfer 3D rotation matrix to quaternion**, return quaternion
+
+--
+* **quat2azi : transfer quaternion to azimuth angle**, return numpy.array([theta,x,y,z])
+
+* **azi2quat : transfer azimuth angle to quaternion**, return numpy.array([w,qx,qy,qz])
 
 --
 * **rotv : rotate a 3D vector using a quaternion**, return new vector nump.array( [x', y', z'] )
