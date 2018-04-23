@@ -36,3 +36,10 @@ fix_data = preprocess.fix_artifact(dataset=data, estimated_center=np.array(data[
 adu, newdata = preprocess.adu2photon(dataset=fix_data, mask=mask, photon_percent=0.1, nproc=1, transfer=True, force_poisson=False)
 ```
 ![](https://user-images.githubusercontent.com/10257966/39118419-f762b71a-471b-11e8-8552-07acfcdbc3e4.png)
+
+(3) fix artifact without any artifacts location provided
+```python
+# make sure the the input dataset is large enough and thus pattern numbers in each bin are no less than 100
+newdata = preprocess.fix_artifact_auto(dataset=data, estimated_center=np.array(data[0].shape)/2, njobs=2, mask=mask, vol_of_bins=50)
+```
+![fix_art_auto_](https://user-images.githubusercontent.com/10257966/39118768-b4701a50-471c-11e8-82b3-3a5d1f31d0a0.png)
