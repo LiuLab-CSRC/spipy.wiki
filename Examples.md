@@ -6,7 +6,7 @@
 from spipy.image import io
 ```
 
-**(1) pdb to density map transfer**
+**(1) transfer pdb to electron density map**
 ```python
 density = io.pdb2density(pdb_file='1N0U1.pdb', resolution=1.5)
 ```
@@ -79,4 +79,97 @@ d_comp, predict = classify.cluster_fTSNE(data, mask=mask, low_filter=0.3, no_dim
 ```
 
 ![t-sne](https://user-images.githubusercontent.com/10257966/39125395-638ee57a-4731-11e8-9d85-3f502b592d04.png)
+
 In most cases, t-SNE embedding is more stable than the other three, and the accuracy is about 80~100%
+
+---
+### 4. merge
+```python
+from spipy.merge import emc
+```
+
+**(1) merge patterns using emc algorithm**
+```python
+# set up project work dir
+fpath = '../test_pattern.h5'    # input dataset of patterns (hdf5 file)
+emc.new_project(data_path = fpath, inh5 = "patterns", path = "./", name = None)
+# configure parameters
+config_essential = {'parameters|detd' : 581, 'parameters|lambda' : 7.9, \
+					'parameters|detsize' : '260 257', 'parameters|pixsize' : 0.3, \
+					'parameters|stoprad' : 40, 'parameters|polarization' : 'x', \
+					'emc|num_div' : 10, 'emc|need_scaling' : 1, \
+					'emc|beta' : 0.006, 'emc|beta_schedule' : '1.414 10' }
+config_optional = {'parameters|ewald_rad' : '650.', 'make_detector|in_mask_file' : 'sample_mask.byt', \
+					'emc|sym_icosahedral' : 0, 'emc|selection' : 'None', \
+					'emc|start_model_file' : 'None'}
+params = dict(config_essential, **config_optional)
+emc.config(params)
+# run, generate a job-submission script (cluster=True)
+emc.run(num_proc=8, num_thread=12, iters=5, nohup=False, resume=False, cluster=True)
+```
+**NOTICE** : For explanation, here I list all the parameters, you don't need to do this (just change parameters whose default values are not proper to your problem), or copy this codes to your program directly
+
+Then you can find a directory named "emc_01" is generated in present path. Inside there is a file named **submit_job.sh**, which you can modify and submit to your job arrangement system (such as PBS using 'qsub') :
+
+![merge](https://user-images.githubusercontent.com/10257966/39126057-adbedb30-4733-11e8-9ed2-4a16637c754a.png)
+
+---
+### 5. phase retrieval
+```python
+from spipy.phase import phase2d
+from spipy.phase import phase3d
+```
+
+**(1) phasing patterns**
+```python
+# configure parameters 
+# Again, you don't need to list all parameters in your program,
+# just change parameters whose default values are not proper to your problem,
+# or copy this codes to your program directly
+params_essential = {'input|shape' : '123,123', 'input|padd_to_pow2' : True, \
+		'input|inner_mask' : 6, 'input|outer_mask' : 64, \
+		'input|outer_outer_mask' : None, 'input|mask_edges' : True, \
+		'phasing|repeats' : 20, 'phasing|iters' : '100RAAR 200DM 200ERA', \
+		'phasing_parameters|support_size' : 200, 'phasing_parameters|beta' : 0.8}
+params_optional = {'input|subtract_percentile' : None, 'input|spherical_support' : None, \
+		'phasing_parameters|background' : 'True', 'input|init_model' : None}
+
+# create project, configure and run
+phase2d.new_project(data_mask_path=['pattern.bin','pat_mask.npy'], path='./', name=None)
+parameters = dict(params_essential, **params_optional)
+phase2d.config(params = parameters)
+phase2d.run(nohup=True)   # run in the background, change nohup=False if you want it to print log in terminal
+```
+
+Then you will find a new directory named "phase2d_1" is created in local path, and inside it 'phase.log' file records real-time log of this phasing procedure.
+
+After finishing, a 'output.h5' file will be generated. Run:
+```shell
+python show_result.py output.h5
+```
+to see phasing results.
+
+![phase2d](https://user-images.githubusercontent.com/10257966/39127024-6aead234-4736-11e8-953b-17a4169ef164.png)
+
+**(2) phasing merged scattering volume**
+```python
+# It is very similar to phase2d
+params_essential = {'input|shape' : '125,125,125', 'input|padd_to_pow2' : True, \
+		'input|inner_mask' : 4, 'input|outer_mask' : 55, \
+		'input|outer_outer_mask' : 64, 'input|mask_edges' : True, \
+		'phasing|repeats' : 20, 'phasing|iters' : '100RAAR 200DM 200ERA', \
+		'phasing_parameters|voxel_number' : 2000, 'phasing_parameters|beta' : 0.8}
+params_optional = {'input|subtract_percentile' : None, 'input|spherical_support' : None, \
+		'phasing_parameters|background' : 'True', 'input|init_model' : None}
+
+phase3d.new_project(data_path='3dvolume.bin', mask_path=None, path='./', name='mytest')
+parameters = dict(params_essential, **params_optional)
+phase3d.config(params = parameters)
+phase3d.run(num_proc=2,nohup=False,cluster=True)
+```
+
+Similar to phase2d, a new directory named "mytest" (as we specify it in program!) is created, and run 'show_result.py' to show phasing results:
+
+![intersection_030](https://user-images.githubusercontent.com/10257966/39127698-5b84a58e-4738-11e8-9f85-d4181e1cfabe.png)
+
+### 6. simulation
