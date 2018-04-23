@@ -214,7 +214,7 @@ euler_range = np.array([[0,np.pi/2.0],[0,np.pi/2.0],[0,np.pi/2.0]])
 # use single process
 sim_adu.single_process(pdb_file=pdb, param=config_param, \
 		euler_mode='helix', euler_order='zxz', euler_range=euler_range, predefined=None, save_dir='./')
-# use 2 processes (Note: n processes usually cost 1.5n\~2n cpu cores as there are thread parallel inside)
+# use 2 processes (Note: n processes usually cost 1.5n~2n cpu cores as there are thread parallel inside)
 sim_adu.multi_process(save_dir='./', pdb_file=pdb, param=config_param, \
 		euler_mode='random', euler_order='zxz', euler_range=euler_range, predefined=None, njobs=2)
 ```
@@ -240,14 +240,18 @@ It's very convenient to calculate q values of each pixel on patterns, and get th
 **(2) radial profile calculation**
 ```python
 from spipy.image import radp
+
 # 2d/3d radial profile, here 3d for example
 # You should calculate pat_center using saxs.frediel_search() function (discuss below)
 radpro = radp.radial_profile_3d(data=volume, center=vol_center, mask=vmask)
+
 # generate shells on a circle/sphere surface, here 3d for example
 shell3d = radp.shells_3d(rads=[20,30], data_shape=(64,64,64), center=(32,32,32))
+
 # normalize pattern 'pat' by comparing reference radial profile 'this_ref_Iq'
 # You should calculate pat_center using saxs.frediel_search() function (discuss below)
 newpatt = radp.radp_norm_3d(ref_Iq=this_ref_Iq, data=pat, center=pat_center, mask=pmask)
+
 # generate solid cirle/sphere, 3d for example
 cir = radp.circle(data_shape=3, rad=20)
 ``` 
@@ -269,6 +273,7 @@ d1_small = copy.deepcopy(d1[center[0]-outer_cut:center[0]+outer_cut, center[1]-o
 d2_small = copy.deepcopy(d2[center[0]-outer_cut:center[0]+outer_cut, center[1]-outer_cut:center[1]+outer_cut, center[2]-outer_cut:center[2]+outer_cut])
 d1_small[center[0]-inner_cut:center[0]+inner_cut, center[1]-inner_cut:center[1]+inner_cut, center[2]-inner_cut:center[2]+inner_cut] = 0
 d2_small[center[0]-inner_cut:center[0]+inner_cut, center[1]-inner_cut:center[1]+inner_cut, center[2]-inner_cut:center[2]+inner_cut] = 0
+
 # now align model d2 to model d1
 _,ea,_ = rotate.align(d1_small, d2_small, grid_unit, nproc)
 newd2 = rotate.rot_ext(ea, 'zxz', d2)
@@ -281,4 +286,28 @@ After calculation, you can generate a hdf5 file and save the aligned model and o
 Further more, You can also estimate the rotation euler angle using **SASTBX.superpose**, as it is much faster than this program.
 
 ![align](https://user-images.githubusercontent.com/10257966/39138372-5ae10522-4752-11e8-88e9-bba80b82d9b7.jpg)
+
+**(4) saxs analysis**
+```python
+from spipy.analyse import saxs
+
+# calculate saxs from a set of patterns
+saxs_pat = saxs.cal_saxs(data=dataset)
+
+# search center of a scattering pattern, using frediel symmetry[1]
+cen = saxs.frediel_search(pattern=saxs_pat, estimated_center=(64,64), mask=mask)
+
+# calculate averaged intensity radial profile of this dataset (saxs profile)
+inten_prof = saxs.inten_profile_vfast(dataset=dataset, mask=mask, 581, 7.9, 64, 0.6)
+
+# Evaluate average particle size using saxs profile
+[estimated, radial_intensity] = saxs.particle_size(saxs=saxs_pat, estimated_center=cen, exparam='578,7.9,0.6',\
+	 high_filter_cut=0.5, power=0.7, mask=mask)
+```
+**[NOTICE]** 
+1. *saxs.frediel_search* function can be applied to **any scattering patterns**, not only saxs patterns
+2. *saxs.inten_profile_vfast* runs faster but less accurate, you can use saxs.inten_profile_vaccurate to calculate saxs profile too (but it's really slow)
+3. The output value *'estimated'* of *saxs.particle_size* is only valid when analyzing saxs patterns. **You can use *'radial_intensity'* to handle normal scattering patterns**. Actually the last "hill" of *'radial_intensity'* correspond to Dmax value of the particle.
+
+![saxs](https://user-images.githubusercontent.com/10257966/39140682-ec33ba92-4757-11e8-9716-bbde709d1890.jpg)
 
