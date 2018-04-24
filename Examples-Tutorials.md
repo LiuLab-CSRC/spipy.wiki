@@ -115,6 +115,10 @@ Then you can find a directory named "emc_01" is generated in present path. Insid
 
 ![merge](https://user-images.githubusercontent.com/10257966/39126057-adbedb30-4733-11e8-9ed2-4a16637c754a.png)
 
+Switch to project dir and run 'python autoplot.py' to see merging results:
+
+![exp](https://user-images.githubusercontent.com/10257966/39163263-531a3bba-47ac-11e8-933e-36bc61cc1f32.PNG)
+
 ---
 ### 5. phase retrieval
 ```python
