@@ -319,7 +319,7 @@ inten_prof = saxs.inten_profile_vfast(dataset=dataset, mask=mask, 581, 7.9, 64, 
 ```python
 from spipy.analyse import orientation
 
-# draw emc output orientation, 'orientation_xxx.bin'
+# draw probability distribution of emc output orientation, 'orientation_xxx.bin'
 # in-plane rotation not considered!
 ori_data = 'orientations_100.bin'
 orientation.draw_ori_Df(ori_bin=ori_data, q_level=10)
@@ -329,7 +329,7 @@ xyz_1, theta_phi_1 = orientation.Sphere_randp(algo='uniform', radius=50, num=100
 xyz_2, theta_phi_2 = orientation.Sphere_randp(algo='random', radius=50, num=1000)
 ```
 
-* Besides drawing emc output, you can also process quaternions and display them with other functions, like **orientation.proc_Hammer** and **orientation.draw_Hammer**
+* Besides drawing emc output, you can also process quaternions with weights and display them with other functions, like **orientation.proc_Hammer** and **orientation.draw_Hammer**
 * The returned xyz/theta-phi coordinates from *Sphere_randp* are **FLOAT**, and are more accurate than voxel based function *radp.shells_xd*
 
 Here we show the generated orientation distribution figure:
