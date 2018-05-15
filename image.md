@@ -199,6 +199,12 @@ You can split the original dataset into several parts and use multi-processors t
 + :void = writeccp4 (volume:numpy.3darray, save_file:str)
 
 + :numpy.3darray = pdb2density (pdb_file:str, resolution:float)
+
++ :void = cxi_parser (cxifile:str, out:str)
+
++ :void = xyz2pdb (xyz_array:numpy.2darray, atom_type:list, save_file:str)
+
+- :numpy.2darray = _readpdb (pdb_file:str)
 ```
 --
 * **readccp4 : read ccp4/mrc files and return information**, return a dict, {'volume':indensity matrix, 'header':header information}
@@ -213,3 +219,18 @@ You can split the original dataset into several parts and use multi-processors t
 * **pdb2density : read pdb file and transfer it to electron density map**, return the electron density map, a numpy 3D-array
 	* pdb_file : path of pdb file to read
 	* resolution : the resolution of density map, in angstrom
+
+--
+* **cxi_parser : print cxi/h5 inner path structures**, no return
+	* cxifile : str, cxi file path
+	* out : str, give 'std' for terminal print or give a file path to redirect to that file
+
+--
+* **xyz2pdb : write 3D xyz-coordinates to a pdb file**, no return
+	* xyz_array : numpy.2darray, shape=(Np,3), columns from the 1st to 3rd is x,y,z coordinates
+	* atom_type : list, which atoms would you like to write in the file. If there is only one item, then all atoms are the same; otherwise you should give a list containing the same number of atom types with the xyz_length. For example, you can either give ['C'] or ['C','H','H','O','H'] for a 5-atom pdb file. No matter upper or lower case.
+	* save_file : str, file path to save
+
+--
+* **_readpdb : read pdb files**, return a numpy.2darray with shape (Np,5). Columns from 1st to 5th are [atom-number, x, y, z, atom-mass]
+	* pdb_file : str, the path of pdb file to be read
