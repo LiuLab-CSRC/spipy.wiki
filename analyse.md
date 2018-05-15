@@ -75,13 +75,15 @@
 	* #mask : 0/1 binary pattern, shape=(Nx, Ny), 1 means masked area, 0 means useful area, default=None
 
 --
-* **particle_size : estimate particle size through saxs pattern**, this function uses self-correlation transformation method to estimate particle size
+* **particle_size : estimate particle size through saxs pattern**, this function uses self-correlation transformation method to estimate particle size. Output is a list, [ particle_size (float), auto_correlation_radial_profile (2darray) ]
 	* saxs : input saxs pattern, 2darray shape=(Nx,Ny)
 	* estimated_center : estimated center of saxs pattern, list or array (Cx,Cy)
 	* #exparam : experimental parameters, str, 'detector-sample distance(mm),lambda(A),pixel length(mm)', such as '578,7.9,0.3', default=None
 	* #high_filter_cut : float between (0,1), which determine the FWHM of high pass filter, larger value means smaller filter width, default=0.3
 	* #power : positive float 0~1, a power conducted on pattern to enhance the contribution of high q data, default=0.7
 	* #mask : 0/1 binary pattern, shape=(Nx, Ny), 1 means masked area, 0 means useful area, default=None
+	* **[NOTICE]** RECOMMOND to watch **auto-correlation radial profile** and find the locations of peaks, which are most trustable values of possible particle sizes. auto_correlation_radial_profile is a 2-d array, where the 1st colum is particle size in nm (if exparam is given) and 2nd colum is the auto-correlation value.
+	* **[NOTICE]** if your give exparam, the output particle_size is in nanometer; otherwise it is in pixels.
 
 ### (3) spipy.analyse.orientation
 
