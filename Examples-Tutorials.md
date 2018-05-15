@@ -22,6 +22,20 @@ io.writeccp4(volume=volume, save_file='1N0U1.ccp4')
 atoms = io._readpdb(pdb_file='$YOUR_PDB_FILE')
 ```
 
+**(4) write xyz coordinates into a pdb file**
+```python
+# write 3 atoms to a pdb file
+xyz_array = np.array([[0,0,0],[1,1,1],[-1,-1,1]])
+atom_type = ['C','O','O']
+io.xyz2pdb(xyz_array, atom_type, './carbon-dioxide.pdb')
+```
+
+**(5) parse cxi/h5 file and print out its structures to help you find your interested part**
+```python
+io.cxi_parser('cxilr2816-r0024-c00.cxi', out='std')
+```
+![cxiparser](https://user-images.githubusercontent.com/10257966/40057169-1b2f9d82-5880-11e8-996e-846fb2a6d9ef.png)
+
 ---
 ### 2. pre-process example
 ```python
