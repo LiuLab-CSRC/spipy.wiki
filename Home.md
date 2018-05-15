@@ -11,7 +11,7 @@
 	* criterion ----- metrics for SPI reconstruction
 	* rotate -------- matrix 3D rotation and fitting
 * [image](https://github.com/LiuLab-CSRC/spipy/wiki/image)
-	* radp ---------- radial profile tools and shell generation
+	* radp ---------- radial profile tools and spherical/circle shells/solid generation
 	* quat ---------- quaternion calculation
 	* classify ------ single particle diffraction classification
 	* preprocess ---- pretreatment tools for raw data
