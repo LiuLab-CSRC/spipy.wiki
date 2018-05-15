@@ -15,7 +15,7 @@
 	* quat ---------- quaternion calculation
 	* classify ------ single particle diffraction classification
 	* preprocess ---- pretreatment tools for raw data
-	* io ------------ read/write numpy array data from/to other data formats
+	* io ------------ read/write data from/to other different formats
 * [merge](https://github.com/LiuLab-CSRC/spipy/wiki/merge)
 	* emc ----------- orientation recovery and merging using EMC algorithm
 * [phase](https://github.com/LiuLab-CSRC/spipy/wiki/phase)
