@@ -52,7 +52,7 @@
 
 +:dict = single_process (pdb_file:str, param:dict, #euler_mode:str/'random', #euler_order:str/'zxz', #euler_range:numpy.2darray/None, #predefined:numpy.2darray/None, #save_dir:str/None)
 ```
-> * **parameters** : This function shares the same parameters with spipy.simulate.sim, but **two more**.
+> * **parameters** : This function contains all parameters that spipy.simulate.sim has, and **two more**.
 >	* "make\_data|scatter\_factor" : bool, whether consider scattering factors of different atoms. default is False
 >	* "make\_data|ram\_first" : bool, whether try to save memory while running. As this program is **very memory costing**, we recommend to enable this attribute, although it may lose some calculation speed when detector size is large. But **in most cases, it will save both memory and cpu time**. default is True.
 
