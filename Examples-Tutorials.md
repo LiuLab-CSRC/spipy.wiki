@@ -241,7 +241,7 @@ After it finishes, a hdf5 file named 'spipy_adu_simulation.h5' is generated and 
 
 ![sim_adu](https://user-images.githubusercontent.com/10257966/39130159-01234b70-473f-11e8-882b-a7193779f8a9.png)
 
-**NOTICE**: As we need exponential and dot calculation of very large complex matrix, the simulation is pretty slow. For this case, **a 6700 atoms protein with 128*128 detector, it costs 5s to generate a pattern**. You can disable 'make_data|scatter_factor' to save 25% of the time.
+**NOTICE**: As we need exponential and dot calculation of very large complex matrix, the simulation is pretty slow. For this case, **a 6700 atoms protein with 128*128 detector, it costs ~4s to generate a pattern (using Core i5 6th U) with <100MB RAM cost**. If you turn off 'make_data|ram_first' then about 5s per pattern and cost 2GB RAM. You can disable 'make_data|scatter_factor' to save 25% of the time.
 
 ---
 ### 7. Useful tools for analysis
