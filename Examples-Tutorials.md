@@ -188,7 +188,7 @@ phase3d.config(params = parameters)
 phase3d.run(num_proc=2,nohup=False,cluster=True)
 ```
 
-Similar to phase2d, a new directory named "mytest" (as we specify it in program!) is created, and run 'show_result.py' to show phasing results:
+Similar to phase2d, a new directory named "mytest" (as we specified in program!) is created, and run 'show_result.py' to show phasing results:
 
 ![intersection_030](https://user-images.githubusercontent.com/10257966/39127698-5b84a58e-4738-11e8-9f85-d4181e1cfabe.png)
 
