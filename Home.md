@@ -50,7 +50,7 @@ git clone https://github.com/LiuLab-CSRC/spipy.git
 # After putting the downloaded package to somewhere you want, then cd into the package and run
 ./make_all.sh
 ```
-**`[Notice]`** As macos/OSX do not support openMP for its built-in clang, you are required to specify another gcc compiler with MPI and opemMP installed
+**`[Notice]`** As macos/OSX do not support openMP for its built-in clang, you are required to specify another gcc compiler with MPI and openMP installed
 
 </br>
 
