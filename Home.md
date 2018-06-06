@@ -18,6 +18,7 @@
 	* io ------------ read/write data from/to other different formats
 * [merge](https://github.com/LiuLab-CSRC/spipy/wiki/merge)
 	* emc ----------- orientation recovery and merging using EMC algorithm
+	* utils --------- utility functions for merging, such as slices generation and merge, etc
 * [phase](https://github.com/LiuLab-CSRC/spipy/wiki/phase)
 	* phase2d ------- 2d phasing algorithms : difference map and error reduction
 	* phase3d ------- 3d phasing algorithms : difference map and error reduction
