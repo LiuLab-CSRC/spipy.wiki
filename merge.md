@@ -65,7 +65,7 @@
 
 ### (2) spipy.merge.utils
 
-*--> " Utility functions for DIY your merging programs "*
+*--> " Utility functions to help you DIY your merging programs "*
 
 ```text
 + :numpy.3darray = get_slice (model:numpy.3darray, quaternions:numpy.2darray, det_size:list or tuple, #det_center:list or tuple/None, #mask:numpy.2darray/None)
