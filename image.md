@@ -17,12 +17,12 @@
 ```
 
 --
-* **radial\_profile\_2d : return intensity radial profile of a 2d pattern**, shape=(Nr,), where Nr is the pixel length at the pattern corner
+* **radial\_profile\_2d : return intensity radial profile of a 2d pattern**, shape=(Nr,3), Nr is the pixel length at the pattern corner. The three columns are r(pixels), Iq and std-error.
 	* data : input pattern, shape=(Nx,Ny)
 	* center : zero frequency point of the pattern, unit=pixels
 
 --
-* **radial\_profile\_3d : return intensity radial profile of a 3d field**, shape=(Nr,), where Nr is the pixel length at the volume corner
+* **radial\_profile\_3d : return intensity radial profile of a 3d field**, shape=(Nr,3), Nr is the pixel length at the volume corner. The three columns are r(pixels), Iq and std-error.
 	* data : input pattern, shape=(Nx,Ny,Nz)
 	* center : zero frequency point of the scattering volume, unit=pixels
 
