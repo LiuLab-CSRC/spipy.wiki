@@ -62,3 +62,45 @@
 --
 * **use\_project : switch to a existing project**, NO return
 	* project_path : str, the path of project directory that you want to switch to
+
+### (2) spipy.merge.utils
+
+*--> " Utility functions for DIY your merging programs "*
+
+```text
++ :numpy.3darray = get_slice (model:numpy.3darray, quaternions:numpy.2darray, det_size:list or tuple, #det_center:list or tuple/None, #mask:numpy.2darray/None)
+
++ :void = merge_slice (model:numpy.3darray, quaternions:numpy.2darray, slices:numpy.3darray, #weights:numpy.3darray/None, #det_center:list or tuple/None, #mask:numpy.2darray/None)
+
++ :float = poisson_likelihood (W_j:numpy.1d or 2darray, K_k:numpy.1d or 2darray, #beta:float/1, #weight:float/None)
+
++ :numpy.1darray = maximization (K_ks:numpy.2darray, Prob_ks:numpy.1darray)
+```
+--
+* **get\_slice : Generate slices from a 3D model according to given quaternions (orientations)**, output slices, shape=(Nq, Npx, Npy) , Nq is the number of quaternions
+	* model : the model, a 3d numpy array
+	* quaternions : a set of quaternions, np.array([[w,qx,qy,qz],...]), shape=(Nq,4)
+	* det\_size : the size of generated patterns (in pixels), [Npx, Npy]
+	* #det\_center : the center of generated patterns (in pixels), default=None and the geometry center is used )
+	* #mask : pattern mask, 2d numpy array where 1 means masked area and 0 means useful area, default is None
+
+--
+* **merge\_slice : Merge sereval slices into a 3D model according to given quaternions (orientations)**, NO RETURN, input model is **modified directly**
+	* model : the model, a 3d numpy array
+	* quaternions : a set of quaternions, np.array([[w,qx,qy,qz],...]), shape=(Nq,4)
+	* slices : slices to merge into model, numpy array, shape=(N,Npx,Npy)
+	* #weights : initial interpolation weights for every pixel of input model, shape=model.shape, default is None and weights=numpy.ones(model.shape) is used
+	* #det\_center : the center of generated patterns (in pixels), default=None and the geometry center is used
+	* #mask : pattern mask, 2d numpy array where 1 means masked area and 0 means useful area, default is None
+
+--
+* **poisson\_likelihood : Calculate poisson likelihood between a model slice and an experiment pattern**, return float, R\_jk = weight * Product{W\_j^K\_k*exp(-W\_j)} ^ beta
+	* W\_j : model slice in orientation j, 2d pattern or flattened array, **do masking in advance**
+	* K\_k : kth experiment pattern, 2d pattern or flattened array, **do masking in advance**
+	* #beta : float, suggested values are from 1 to 50, default=1
+	* #weight : float, the weight of orientation j, when orientations are not strictly uniformly sampled, default is None
+
+--
+* **maximization : Calculate updated slice of orientation j after likelihood maximization**, return W\_j\_prime, the updated slice in orientation j (flattened), length = K\_ks.shape[1]
+	* K\_ks : **ALL** useful experiment patterns, numpy array, shape=(N,Np), where N is the number of patterns and Np is the number of useful pixels per pattern. **Reshape pattern to array or do masking in advance !**
+	* Prob\_ks : probabilities of **ALL** useful patterns (after normalizing in every orientation) in orientation j, shape=(N,)
