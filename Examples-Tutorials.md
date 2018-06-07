@@ -135,6 +135,9 @@ Switch to project dir and run 'python autoplot.py' to see merging results:
 
 **(2) Utility functions for merging**
 ```python
+from spipy.merge import utils as merge
+import numpy as np
+
 # cd to ./test_spipy/merge
 quats = np.loadtxt('quaternions_6.txt')
 model_0 = np.fromfile('../phase/3dvolume.bin').reshape((125,125,125))
@@ -150,8 +153,9 @@ merge.merge_slice(model=model_1, quaternions=quats[:2000,:4], slices=slices, wei
 R_jk = merge.poisson_likelihood(W_j=slices[i], K_k=pat, beta=5, weight=quats[i,4])
 ```
 
-The time cost for get_slice() is 3~5ms / slice, and for merge_slice is 5~9ms / slice in this case.
+The time cost for get_slice is 3\~5ms / slice, and for merge_slice is 5~9ms / slice in this case.
 
+![merge_utils](https://user-images.githubusercontent.com/10257966/41074140-2b910d1c-6a39-11e8-8849-d4743463c1f9.png)
 ---
 ### 5. phase retrieval
 ```python
