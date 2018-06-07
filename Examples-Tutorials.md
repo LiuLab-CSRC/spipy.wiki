@@ -133,6 +133,25 @@ Switch to project dir and run 'python autoplot.py' to see merging results:
 
 ![exp](https://user-images.githubusercontent.com/10257966/39163263-531a3bba-47ac-11e8-933e-36bc61cc1f32.PNG)
 
+**(2) Utility functions for merging**
+```python
+# cd to ./test_spipy/merge
+quats = np.loadtxt('quaternions_6.txt')
+model_0 = np.fromfile('../phase/3dvolume.bin').reshape((125,125,125))
+mask = np.zeros((81,81))
+mask[39:42,:] = 1
+# generate 2000 slices from model_0
+slices = merge.get_slice(model=model_0, quaternions=quats[:2000,:4], det_size=[81,81], det_center=None, mask=mask)
+# merge those 200 slices to a new model
+model_1 = np.zeros(model_0.shape)
+merge.merge_slice(model=model_1, quaternions=quats[:2000,:4], slices=slices, weights=None, det_center=None, mask=mask)
+# calculate poisson likelihood between slice and experiment pattern
+# pat is a experiment pattern with size=(81,81)
+R_jk = merge.poisson_likelihood(W_j=slices[i], K_k=pat, beta=5, weight=quats[i,4])
+```
+
+The time cost for get_slice() is 3~5ms / slice, and for merge_slice is 5~9ms / slice in this case.
+
 ---
 ### 5. phase retrieval
 ```python
