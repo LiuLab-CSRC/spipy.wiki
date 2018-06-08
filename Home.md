@@ -9,7 +9,7 @@
 	* orientation --- tools for 3D orientation ssampling, analysis and visualization
 	* SH_expan ------ (spherical) harmonics analysis
 	* criterion ----- metrics for SPI reconstruction
-	* rotate -------- matrix 3D rotation and fitting
+	* rotate -------- 3D matrix rotation and alignment
 * [image](https://github.com/LiuLab-CSRC/spipy/wiki/image)
 	* radp ---------- radial profile tools and spherical/circle shells/solid generation
 	* quat ---------- quaternion calculation
