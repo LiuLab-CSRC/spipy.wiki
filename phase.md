@@ -30,9 +30,9 @@
 >		* 'phasing\_parameters|support\_size' : set restriction to the number of pixels inside final support of shrinkwrap process, default=200 (pixels)
 >		* 'phasing\_parameters|beta' : beta value for RAAR algorithm, float from 0 to 1, default=0.8
 >	* **optional** (for most time you don't need to change them):
->		* 'input|subtract\_percentile' : subtract the ? th percentile value for all pixels, default=None
+>		* 'input|subtract\_percentile' : subtract the ?th percentile value of data for all pixels, float value from 0 to 100, default=None
 >		* 'input|spherical\_support' : radius of spherical support that added at the initiation, default=None
->		* 'input|init\_model' : filepath of initial REAL space model. Support .npy, .bin and .mat file formats. The size of init model should agree with 'input|shape' and 'input|padd\_2\_pow', default=None
+>		* 'input|init\_model' : filepath of initial REAL space model. Support .npy, .bin and .mat file formats. The size of init model should agree with 'input|shape' after 'input|padd\_2\_pow', default=None
 >		* 'phasing\_parameters|background' : evaluate background while phasing, default=True
 
 	
