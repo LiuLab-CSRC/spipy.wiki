@@ -1,3 +1,5 @@
+(Extension of Dragonfly software [here](https://github.com/duaneloh/Dragonfly))
+
 ### (1) spipy.merge.emc
 
 *--> " EMC merging algorithm implemetation "*
