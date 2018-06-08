@@ -1,3 +1,5 @@
+(Extension the original program from European-XFEL team [here](https://github.com/andyofmelbourne/3D-Phasing))
+
 > **Supported algorithms :**
 > * ER (error reduction) 
 > * DM (difference map)
