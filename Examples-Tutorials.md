@@ -304,6 +304,9 @@ Results are shown below:
 from spipy.analyse import rotate
 from spipy.analyse import criterion
 
+grid_unit = [0.3, 0.03, 0.01]
+proc = 11  # 2*pi/0.3~21, 0.3/0.03=10, 0.03/0.01=3
+
 outer_cut = 50
 inner_cut = 10
 d1 = np.fromfile(fix).reshape((125,125,125))
@@ -372,4 +375,3 @@ xyz_2, theta_phi_2 = orientation.Sphere_randp(algo='random', radius=50, num=1000
 Here we show the generated orientation distribution figure:
 
 ![ori](https://user-images.githubusercontent.com/10257966/39165176-a81e3162-47b5-11e8-8b75-f7c8f651cf2c.jpg)
-
