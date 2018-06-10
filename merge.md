@@ -19,7 +19,7 @@
 ```
 --
 * **config\_essential** : dict of important parameters
-	* **keys** : refer to [Examples](#example)
+	* **keys** : refer to [Examples](https://github.com/LiuLab-CSRC/spipy/wiki/Examples-Tutorials#4-merge)
 		* 'parameters|detd' : distance between sample and detector [unit : mm]
 		* 'parameters|lambda' : wave length of laser [unit : angstrom]
 		* 'parameters|detsize' : detector size in width/height [unit : pixel]
@@ -33,7 +33,7 @@
 		
 --
 * **config\_advanced** : dict of advanced parameters
-	* **keys** : refer to [Example](#example)
+	* **keys** : refer to [Example](https://github.com/LiuLab-CSRC/spipy/wiki/Examples-Tutorials#4-merge)
 		* 'parameters|ewald\_rad' : radius of ewald sphere, used to control oversampling rate
 		* 'make\_detector|in\_mask\_file' : path of mask file that operate on input patterns, masked pixels will not be used for both orientation recovery and merging. **Usually, most experiments need mask file**
 		* 'emc|sym_icosahedral' : bool (0/1), whether to force icosahedral symmetry in orientation recovery
@@ -49,7 +49,7 @@
 	
 --
 * **config : edit configure file**, NO return
-	* params : dict, parameters that you want to modified. refer to [example code](#example)
+	* params : dict, parameters that you want to modified. refer to [example code](https://github.com/LiuLab-CSRC/spipy/wiki/Examples-Tutorials#4-merge)
 
 --
 * **run : start emc**, NO return
