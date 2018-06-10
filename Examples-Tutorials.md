@@ -305,7 +305,7 @@ from spipy.analyse import rotate
 from spipy.analyse import criterion
 
 grid_unit = [0.3, 0.03, 0.01]
-proc = 11  # 2*pi/0.3~21, 0.3/0.03=10, 0.03/0.01=3
+nproc = 11  # 2*pi/0.3~21, 0.3/0.03=10, 0.03/0.01=3
 
 outer_cut = 50
 inner_cut = 10
