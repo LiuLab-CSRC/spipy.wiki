@@ -38,21 +38,50 @@ import spipy.image as spiimage
 ***
 ### 2. Install
 
-**> The package need Anaconda2 installed in advance**
+> The package need **Anaconda python2.7** version installed in advance. Download [here](https://www.anaconda.com/download/)
 
-**Download**
+**2.1 Download**
 
 ```shell
 git clone https://github.com/LiuLab-CSRC/spipy.git
 ```
 
-**Make file**
+**2.2 Make file**
 
 ```shell
 # After putting the downloaded package to somewhere you want, then cd into the package and run
 ./make_all.sh
 ```
-**`[Notice]`** As macos/OSX do not support openMP for its built-in clang, you are required to specify another gcc compiler with MPI and openMP installed (We **recommend gcc-7 both for Linux and Macos**)
+**`[Notice]`** 
+
+As macos/OSX do not support openMP for its built-in clang, you are required to specify another gcc compiler with MPI and openMP installed (**We recommend gcc-7**)
+
+**`[How to install openmpi on Linux or gcc-7/openmpi on Mac ?]`**
+
+```shell
+# install gcc-7 for Mac, recommend to use HomeBrew
+brew install gcc@7
+
+# build openmpi from source for both Linux and Mac
+wget https://www.open-mpi.org/software/ompi/v3.1/downloads/openmpi-3.1.0.tar.gz
+tar -xf openmpi-3.1.0.tar.gz
+cd openmpi-3.1.0
+./configure --prefix=/Your-Install-Path
+make
+make install
+# add installation path to your ~/.bashrc
+vim ~/.bashrc
+# export PATH="/Your-Install-path/bin:$PATH"
+# export LD_LIBRARY_PATH="/Your-Install_path/lib/:$LD_LIBRARY_PATH"
+
+# install gsl for both Linux and Mac
+# Mac
+brew install gsl
+# ubnutu
+apt-get install libgsl0-dev libgsl0-bin
+# Centos
+yum install gsl-devel
+```
 
 </br>
 
