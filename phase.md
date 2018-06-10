@@ -47,7 +47,7 @@
 
 --
 * **config : edit configure file**, NO return
-	* params : dict, parameters that you want to modified. refer to [example code](#example)
+	* params : dict, parameters that you want to modified. refer to [example code](https://github.com/LiuLab-CSRC/spipy/wiki/Examples-Tutorials#5-phase-retrieval)
 
 --
 * **run : start phasing**, NO return
@@ -93,7 +93,7 @@
 
 --
 * **config : edit configure file**, NO return
-	* params : dict, parameters that you want to modified. refer to [example code](#example)
+	* params : dict, parameters that you want to modified. refer to [example code](https://github.com/LiuLab-CSRC/spipy/wiki/Examples-Tutorials#5-phase-retrieval)
 
 --
 * **run : start phasing**, NO return
