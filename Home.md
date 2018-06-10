@@ -20,8 +20,8 @@
 	* emc ----------- orientation recovery and merging using EMC algorithm
 	* utils --------- utility functions for merging, such as slices generation and merge, etc
 * [phase](https://github.com/LiuLab-CSRC/spipy/wiki/phase)
-	* phase2d ------- 2d phasing algorithms : difference map and error reduction
-	* phase3d ------- 3d phasing algorithms : difference map and error reduction
+	* phase2d ------- 2d phasing algorithms : relaxed averaged alternating reflections, difference map and error reduction
+	* phase3d ------- 3d phasing algorithms : relaxed averaged alternating reflections, difference map and error reduction
 * [simulate](https://github.com/LiuLab-CSRC/spipy/wiki/simulate)
 	* sim ----------- simulate photon patterns from pdb files, by direct Fourier transformation of density map
 
