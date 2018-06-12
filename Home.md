@@ -48,6 +48,8 @@ git clone https://github.com/LiuLab-CSRC/spipy.git
 
 **2.2 Make file**
 
+*Skip this step if you don't want to use **spipy.image.classify.fTSNE_Spec** (function), **spipy.merge.emc** (module) and **spipy.simulation.sim** (module)*
+
 ```shell
 # After putting the downloaded package to somewhere you want, then cd into the package and run
 ./make_all.sh
@@ -82,6 +84,12 @@ apt-get install libgsl0-dev libgsl0-bin
 # Centos
 yum install gsl-devel
 ```
+
+**2.3 Make path**
+
+*If you have run ./make_all.sh, **skip** this step*
+
+copy or make soft link of this spipy directory into ~/anaconda2/lib/python2.7/site-packages/ 
 
 </br>
 
