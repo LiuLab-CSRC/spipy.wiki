@@ -75,6 +75,7 @@ make install
 vim ~/.bashrc
 # export PATH="/Your-Install-path/bin:$PATH"
 # export LD_LIBRARY_PATH="/Your-Install_path/lib/:$LD_LIBRARY_PATH"
+source ~/.bashrc
 
 # install gsl for both Linux and Mac
 # Mac
