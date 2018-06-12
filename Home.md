@@ -24,7 +24,7 @@
 	* phase3d ------- 3d phasing algorithms : relaxed averaged alternating reflections, difference map and error reduction
 * [simulate](https://github.com/LiuLab-CSRC/spipy/wiki/simulate)
 	* sim ----------- simulate photon patterns from pdb files, by direct Fourier transformation of density map
-	* sim_adu ------- simulate add patterns from pub files, by atom scattering simulation
+	* sim_adu ------- simulate add patterns from pdb files, by atom scattering simulation
 
 **Example** : 
 
