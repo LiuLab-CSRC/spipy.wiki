@@ -56,7 +56,7 @@ git clone https://github.com/LiuLab-CSRC/spipy.git
 ```
 **`[Notice]`** 
 
-As macos/OSX do not support openMP for its built-in clang, you are required to specify another gcc compiler with MPI and openMP installed (**We recommend gcc-7**)
+As macos/OSX do not support openMP for its built-in clang, you are required to specify another gcc compiler with MPI and openMP installed (**We recommend gcc-7 or higher**)
 
 **`[How to install openmpi on Linux or gcc-7/openmpi on Mac ?]`**
 
