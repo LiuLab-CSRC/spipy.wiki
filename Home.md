@@ -88,9 +88,17 @@ yum install gsl-devel
 
 **2.3 Make path**
 
-*If you have run ./make_all.sh, **skip** this step*
+> *If you have run ./make_all.sh, **skip** this step*
 
 copy or make soft link of this spipy directory into ~/anaconda2/lib/python2.7/site-packages/ 
+
+```shell
+ln -fs spipy ~/anaconda2/lib/python2.7/site-packages
+```
+
+**2.4 All dependencies for clean Python 2.7**
+
+`numpy` , `scipy` , `scikit-learn` , `matplotlib` , `h5py` , `numexpr`
 
 </br>
 
