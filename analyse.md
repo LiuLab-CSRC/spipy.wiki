@@ -98,9 +98,10 @@
 ```
 --
 * **Sphere_randp : return random/uniform distributed points on a pherical surface**, shape=[np.numpy(Np,3), np.numpy(Np,2)]
-	* algo : algorithm, string "random" or "uniform"
+	* algo : algorithm, string "random" or "uniform-1" or "uniform-2"
 	* radius : radius of the sphere, unit=pixels
 	* num : numbers of points you want to generate
+	* [NOTICE] "uniform-1" is standard Fibonacci spherical mapping, "uniform-2" is modified Fibonacci spherical mapping. There are slightly differences between them. "uniform-2" will be a little barycentric, and the output number of points is not exactly equal to input "num".
 
 --
 * **proc\_Hammer : transfer quaternions to Aitoff-Hammer projection coordinates**, return [ numpy.array( [ logitute[..], latitute[..], value[..] ] ), numpy.array( [ x[..], y[..], value[..] ] ) ]
