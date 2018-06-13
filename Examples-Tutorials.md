@@ -365,7 +365,7 @@ ori_data = 'orientations_100.bin'
 orientation.draw_ori_Df(ori_bin=ori_data, q_level=10)
 
 # generate uniform/random distributed orientations, which is similar to 'radp.shells_xd'
-xyz_1, theta_phi_1 = orientation.Sphere_randp(algo='uniform-1', radius=50, num=1000)
+xyz_1, theta_phi_1 = orientation.Sphere_randp(algo='uniform-2', radius=50, num=1000)
 xyz_2, theta_phi_2 = orientation.Sphere_randp(algo='random', radius=50, num=1000)
 ```
 
