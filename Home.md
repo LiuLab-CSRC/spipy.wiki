@@ -98,7 +98,7 @@ ln -fs spipy ~/anaconda2/lib/python2.7/site-packages
 
 **2.4 All dependencies for clean Python 2.7**
 
-`numpy` , `scipy` , `scikit-learn` , `matplotlib` , `h5py` , `numexpr` , `psutil` , 'mpi4py'
+`numpy` , `scipy` , `scikit-learn` , `matplotlib` , `h5py` , `numexpr` , `psutil` , `mpi4py`
 
 </br>
 
