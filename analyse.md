@@ -140,6 +140,10 @@
 + :numpy.1darray = fsc (F1:numpy.3darray, F2:numpy.3darray, rlist:list or array)
 
 + :numpy.1darray = r_split (F1:numpy.3darray, F2:numpy.3darray, rlist:list or array)
+
++ :numpy.1darray = Pearson_cc (exp_d:numpy.ndarray, ref_d:numpy.ndarray)
+
++ :numpy.1darray = PRTF (phased_reciprocal:numpy.3darray or 4darray, center:list or tuple, #mask:numpy.2darray or 3darray/None)
 ```
 --
 * **r\_factor : overall r-factor of two models**, return a float~[0,1]
