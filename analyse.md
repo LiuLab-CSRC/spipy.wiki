@@ -141,7 +141,7 @@
 
 + :numpy.1darray = r_split (F1:numpy.3darray, F2:numpy.3darray, rlist:list or array)
 
-+ :numpy.1darray = Pearson_cc (exp_d:numpy.ndarray, ref_d:numpy.ndarray)
++ :numpy.1darray = Pearson_cc (exp_d:numpy.ndarray, ref_d:numpy.ndarray, axis:int)
 
 + :numpy.1darray = PRTF (phased_reciprocal:numpy.3darray or 4darray, center:list or tuple, #mask:numpy.2darray or 3darray/None)
 ```
@@ -167,6 +167,18 @@
 	* F1 : the first voxel model
 	* F2 : the second voxel model
 	* rlist : radius list of shells
+
+--
+* **Pearson\_cc : Pearson correlation coefficient between two arrays**, output pearsoncc, a numpy array, dimension=N-1(N is the dimension of input array)
+	* exp\_d : the first (numpy) array, dimension=N
+	* ref\_d : the second (numpy) array, same dimension with exp\_d
+	* #axis : use which axis to calculate cc, default is -1 (the last dimension), if axis!=-1 then use all dimensions
+
+--
+* **PRTF : Phase Retrieval Transfer Function of phased dataset (2D/3D)**, return radial profile of PRTF matrix, shape=(Np,)
+	* phased\_reciprocal : the reciprocal dataset after N times' independent phasing, dtype=numpy.complex128, shape=(N,Npx,Npy) (2d data) or shape=(N,Npx,Npy,Npz) (3d data)
+	* center : the center of phased dataset (zero frequency)
+	* #mask : dataset mask, shape=(Npx,Npy) or shape=(Npx,Npy,Npz), **NOTE 1 means masked area**, default is None
 
 ### (6) spipy.analyse.rotate
 
