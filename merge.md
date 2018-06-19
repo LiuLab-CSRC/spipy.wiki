@@ -24,7 +24,7 @@
 		* 'parameters|lambda' : wave length of laser [unit : angstrom]
 		* 'parameters|detsize' : detector size in width/height [unit : pixel]
 		* 'parameters|pixsize' : pixel size of detector [unit : mm]
-		* 'parameters|stoprad' : radius of a circle region at the center of pattern that will not be used in orientation recovery, but will be merged to final scattering volume [unit : pixel]
+		* 'parameters|stoprad' : radius of a circle region at the center of pattern that will not be used in orientation recovery, but will be merged to final scattering volume [unit : pixel].**This option only works when 'make\_detector|in\_mask\_file'=None**
 		* 'parameters|polarization' : correction due to incident beam polarization, value from 'x', 'y' or 'none'
 		* 'emc|num_div' : level that used to generate quaternions, also known as n, where M<sub>rot</sub>=10(n+5n<sup>3</sup>)
 		* 'emc|need\_scaling' : whether need to scale patterns' intensities
@@ -35,7 +35,7 @@
 * **config\_advanced** : dict of advanced parameters
 	* **keys** : refer to [Example](https://github.com/LiuLab-CSRC/spipy/wiki/Examples-Tutorials#4-merge)
 		* 'parameters|ewald\_rad' : radius of ewald sphere, used to control oversampling rate
-		* 'make\_detector|in\_mask\_file' : path of mask file that operate on input patterns, masked pixels will not be used for both orientation recovery and merging. **Usually, most experiments need mask file**. In your mask file, **0** marks unmasked area, **1** marks areas that will not be used for both orientation recovery and merging, **2** marks areas that will not be used for orientation recovery but will used in merging.
+		* 'make\_detector|in\_mask\_file' : path of mask file that operate on input patterns. Usually, most experiments need mask file. In your mask file, **0 marks unmasked area, 1 marks areas that will not be used for both orientation recovery and merging, 2 marks areas that will not be used for orientation recovery but will used in merging.**
 		* 'emc|sym_icosahedral' : bool (0/1), whether to force icosahedral symmetry in orientation recovery
 		* 'emc|selection' : 'even', 'odd' and 'None', where 'even' / 'odd' means only patterns whose index is even / odd will be used. 'None' means all patterns will be used
 		* 'emc|start\_model\_file' : path of file that store initiate model which will be used at the start of emc program
