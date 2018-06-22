@@ -34,7 +34,7 @@
 --
 * **config\_advanced** : dict of advanced parameters
 	* **keys** : refer to [Example](https://github.com/LiuLab-CSRC/spipy/wiki/Examples-Tutorials#4-merge)
-		* 'parameters|ewald\_rad' : radius of ewald sphere, used to control oversampling rate
+		* 'parameters|ewald\_rad' : Radius of curvature of the Ewald sphere in voxels, used to control oversampling rate in reciprocal space. [here](https://github.com/duaneloh/Dragonfly/wiki/Configuration-parameters-for-experimental-data)
 		* 'make\_detector|in\_mask\_file' : path of mask file that operate on input patterns. Usually, most experiments need mask file. In your mask file, **0 marks unmasked area, 1 marks areas that will not be used for both orientation recovery and merging, 2 marks areas that will not be used for orientation recovery but will used in merging.**
 		* 'emc|sym_icosahedral' : bool (0/1), whether to force icosahedral symmetry in orientation recovery
 		* 'emc|selection' : 'even', 'odd' and 'None', where 'even' / 'odd' means only patterns whose index is even / odd will be used. 'None' means all patterns will be used
