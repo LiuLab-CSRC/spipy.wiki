@@ -77,6 +77,8 @@
 + :float = poisson_likelihood (W_j:numpy.1d or 2darray, K_k:numpy.1d or 2darray, #beta:float/1, #weight:float/None)
 
 + :numpy.1darray = maximization (K_ks:numpy.2darray, Prob_ks:numpy.1darray)
+
++ :numpy.2darray = get_quaternion (Num_level:int)
 ```
 --
 * **get\_slice : Generate slices from a 3D model according to given quaternions (orientations)**, output slices, shape=(Nq, Npx, Npy) , Nq is the number of quaternions
@@ -96,7 +98,7 @@
 	* #mask : pattern mask, 2d numpy array where 1 means masked area and 0 means useful area, default is None
 
 --
-* **poisson\_likelihood : Calculate poisson likelihood between a model slice and an experiment pattern**, return float, R\_jk = weight * Product{W\_j^K\_k*exp(-W\_j)} ^ beta
+* **poisson\_likelihood : Calculate poisson likelihood between a model slice and an experiment pattern**, return float, R\_jk = weight * ( Product{ W\_j<sup>K\_k</sup>exp(-W\_j) } )<sup>beta</sup>
 	* W\_j : model slice in orientation j, 2d pattern or flattened array, **do masking in advance**
 	* K\_k : kth experiment pattern, 2d pattern or flattened array, **do masking in advance**
 	* #beta : float, suggested values are from 1 to 50, default=1
@@ -106,3 +108,7 @@
 * **maximization : Calculate updated slice of orientation j after likelihood maximization**, return W\_j\_prime, the updated slice in orientation j (flattened), length = K\_ks.shape[1]
 	* K\_ks : **ALL** useful experiment patterns, numpy array, shape=(N,Np), where N is the number of patterns and Np is the number of useful pixels per pattern. **Reshape pattern to array or do masking in advance !**
 	* Prob\_ks : probabilities of **ALL** useful patterns (after normalizing in every orientation) in orientation j, shape=(N,)
+
+--
+* **get\_quaternion : Calculate quaternions which are uniformly distributed in orientation space (sampling weights are 1)**, return quaternions, shape=(2*Num\_level<sup>3</sup>,4)
+	* Num_level : controls the number of output quaternions ( 2*Num\_level<sup>3</sup> )
