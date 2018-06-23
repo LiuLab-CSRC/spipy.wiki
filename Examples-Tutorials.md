@@ -139,7 +139,7 @@ from spipy.merge import utils as merge
 import numpy as np
 
 # cd to ./test_spipy/merge
-quats = np.loadtxt('quaternions_6.txt')
+quats = merge.get_quaternion(Num_level=20)[np.random.choice(16000,2000,replace=False)]
 model_0 = np.fromfile('../phase/3dvolume.bin').reshape((125,125,125))
 mask = np.zeros((81,81))
 mask[39:42,:] = 1
@@ -150,12 +150,13 @@ model_1 = np.zeros(model_0.shape)
 merge.merge_slice(model=model_1, quaternions=quats[:2000,:4], slices=slices, weights=None, det_center=None, mask=mask)
 # calculate poisson likelihood between slice and experiment pattern
 # pat is a experiment pattern with size=(81,81)
-R_jk = merge.poisson_likelihood(W_j=slices[i], K_k=pat, beta=5, weight=quats[i,4])
+R_jk = merge.poisson_likelihood(W_j=slices[i], K_k=pat, beta=5, weight=None)
 ```
 
 The time cost for get_slice is 3\~5ms / slice, and for merge_slice is 5~9ms / slice in this case.
 
 ![merge_utils](https://user-images.githubusercontent.com/10257966/41074140-2b910d1c-6a39-11e8-8849-d4743463c1f9.png)
+![likelihood](https://user-images.githubusercontent.com/10257966/41805278-69d342fa-76d9-11e8-983c-b6794bb6c8ac.png)
 ---
 ### 5. phase retrieval
 ```python
