@@ -99,7 +99,7 @@ copy or make soft link of this spipy directory into ~/anaconda2/lib/python2.7/si
 ln -fs spipy ~/anaconda2/lib/python2.7/site-packages
 ```
 
-**2.4 All dependencies for clean Python 2.7**
+**2.4 All dependencies for miniconda2 (clean Python 2.7)**
 
 `numpy` , `scipy` , `scikit-learn` , `matplotlib` , `h5py` , `numexpr` , `psutil` , `mpi4py`
 
