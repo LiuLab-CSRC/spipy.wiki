@@ -99,7 +99,7 @@
 
 --
 * **poisson\_likelihood : Calculate poisson likelihood between a model slice and an experiment pattern**, return float, R\_jk = weight * ( Product{ W\_j<sup>K\_k</sup>exp(-W\_j) } )<sup>beta</sup>
-	* W\_j : model slice in orientation j, 2d pattern or flattened array, **do masking in advance**
+	* W\_j : model slice in orientation j, 2d pattern or flattened array, **do masking in advance** (set masked area to 0 or just give flattened array without masked points)
 	* K\_k : kth experiment pattern, 2d pattern or flattened array, **do masking in advance**
 	* #beta : float, suggested values are from 1 to 50, default=1
 	* #weight : float, the weight of orientation j, when orientations are not strictly uniformly sampled, default is None
