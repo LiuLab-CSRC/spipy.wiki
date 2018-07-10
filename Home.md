@@ -67,7 +67,7 @@ As macos/OSX do not support openMP for its built-in clang, you are required to s
 # install gcc-7 for Mac, recommend to use HomeBrew
 brew install gcc@7
 
-# build openmpi from source for both Linux and Mac
+# build openmpi from source for both Linux and Mac (You can also use HomeBrew in Mac)
 wget https://www.open-mpi.org/software/ompi/v3.1/downloads/openmpi-3.1.0.tar.gz
 tar -xf openmpi-3.1.0.tar.gz
 cd openmpi-3.1.0
