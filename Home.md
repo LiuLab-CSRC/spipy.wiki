@@ -123,6 +123,8 @@ ln -fs spipy ~/anaconda2/lib/python2.7/site-packages
 
 ```shell
 cd ./test_spipy/image
+# read file
 open test_classify.py
+# run file
 python test_classify.py   #some scripts need command line parameters
 ```
