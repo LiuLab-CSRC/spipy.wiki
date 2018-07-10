@@ -74,7 +74,7 @@ cd openmpi-3.1.0
 ./configure --prefix=/Your-Install-Path
 make
 make install
-# add installation path to your ~/.bashrc
+# add installation path to your ~/.bashrc (or ~/.bash_profile)
 vim ~/.bashrc
 # export PATH="/Your-Install-path/bin:$PATH"
 # export LD_LIBRARY_PATH="/Your-Install_path/lib/:$LD_LIBRARY_PATH"
