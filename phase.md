@@ -27,7 +27,7 @@
 >		* 'input|outer\_mask' : pixels whose radius>outer\_mask are set to zero, default=64
 >		* 'input|outer\_outer\_mask' : pixels whose radius are between outer\_mask and outer\_outer\_mask are allowed to float, default=None
 >		* 'input|mask_edges' : a switch, whether allow pixels between outer\_mask and outer\_outer\_mask to float, default=True
->		* 'phasing|repeats' : how many times of independent phasing, default=40
+>		* 'phasing|repeats' : how many times of independent phasing **for every process**, default=40
 >		* 'phasing|iters' : schedual iterations for 1 phasing loop, default='100RAAR 200DM 200ERA' which means '100 times relaxed averaged alternating reflections algorithm -> 200 times different map algorithm -> 300 times error reduction algorithm'
 >		* 'phasing\_parameters|support\_size' : set restriction to the number of pixels inside final support of shrinkwrap process, default=200 (pixels)
 >		* 'phasing\_parameters|beta' : beta value for RAAR algorithm, float from 0 to 1, default=0.8
