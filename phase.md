@@ -14,7 +14,7 @@
 
 + :void = config (params:dict)
 
-+ :void = run (#num_proc:int/1, #nohup:bool/False)
++ :void = run (#num_proc:int/1, #nohup:bool/False, #cluster:bool/False)
 
 + :void = use_project (project_path:str)
 ```
@@ -51,7 +51,9 @@
 
 --
 * **run : start phasing**, NO return
-	* no_hup : whether run in background, default=False
+	* #num_proc : number of processes, default=1
+	* #nohup : whether run in background, default=False
+	* #cluster : bool, whether you will submit jobs using job scheduling system, if True, the function will only generate a command file at your work path without submitting it; if False, the program will run directly. default=False
 
 --
 * **show\_result : show pahsing result**, calling 'show\_result.py' in your work_dir, NO return
@@ -99,7 +101,7 @@
 * **run : start phasing**, NO return
 	* #num_proc : this function maps multi-processes automatically, so you need to figure out how many processes to run in parallel, default=1
 	* #nohup : whether run in background, default=False
-	* #cluster : bool, whether you will submit jobs using job scheduling system, if True, the function will only generate a command file at your work path without submitting it, and ignore nohup value; if False, the program will run directly. default=True
+	* #cluster : bool, whether you will submit jobs using job scheduling system, if True, the function will only generate a command file at your work path without submitting it; if False, the program will run directly. default=True
 
 --
 * **show\_result : show pahsing result**, calling 'show\_result.py' in your work_dir, NO return
