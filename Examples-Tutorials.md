@@ -170,11 +170,13 @@ from spipy.phase import phase3d
 # Again, you don't need to list all parameters in your program,
 # just change parameters whose default values are not proper to your problem,
 # or copy this codes to your program directly
+
+# we repeat 10*2=20 times
 params_essential = {'input|shape' : '123,123', 'input|padd_to_pow2' : True, \
 		'input|inner_mask' : 6, 'input|outer_mask' : 64, \
 		'input|outer_outer_mask' : None, 'input|mask_edges' : True, \
-		'phasing|repeats' : 20, 'phasing|iters' : '100RAAR 200DM 200ERA', \
-		'phasing_parameters|support_size' : 200, 'phasing_parameters|beta' : 0.8}
+		'phasing|repeats' : 10, 'phasing|iters' : '100RAAR 200DM 200ERA', \
+		'phasing_parameters|support_size' : 100, 'phasing_parameters|beta' : 0.8}
 params_optional = {'input|subtract_percentile' : None, 'input|spherical_support' : None, \
 		'phasing_parameters|background' : 'True', 'input|init_model' : None}
 
@@ -182,10 +184,12 @@ params_optional = {'input|subtract_percentile' : None, 'input|spherical_support'
 phase2d.new_project(data_mask_path=['pattern.bin','pat_mask.npy'], path='./', name=None)
 parameters = dict(params_essential, **params_optional)
 phase2d.config(params = parameters)
-phase2d.run(nohup=True)   # run in the background, change nohup=False if you want it to print log in terminal
+phase2d.run(num_proc=2,nohup=True,cluster=False)   # run in the background, change nohup=False if you want it to print log in terminal
 ```
 
-Then you will find a new directory named "phase2d_1" is created in local path, and inside it 'phase.log' file records real-time log of this phasing procedure.
+Then you will find a new directory named "phase2d_1" is created in local path, and inside it 'phase.log' file records real-time log of this phasing procedure. 
+
+Here in "params", the 'phasing|repeat' is the repeat time of **every process** (not total repeat time).
 
 After finishing, a 'output.h5' file will be generated. Run:
 ```shell
@@ -201,7 +205,7 @@ to see phasing results (in the fifth PRTF_rav figure, as we do not supply experi
 params_essential = {'input|shape' : '125,125,125', 'input|padd_to_pow2' : True, \
 		'input|inner_mask' : 4, 'input|outer_mask' : 55, \
 		'input|outer_outer_mask' : 64, 'input|mask_edges' : True, \
-		'phasing|repeats' : 20, 'phasing|iters' : '100RAAR 200DM 200ERA', \
+		'phasing|repeats' : 10, 'phasing|iters' : '100RAAR 200DM 200ERA', \
 		'phasing_parameters|voxel_number' : 2000, 'phasing_parameters|beta' : 0.8}
 params_optional = {'input|subtract_percentile' : None, 'input|spherical_support' : None, \
 		'phasing_parameters|background' : 'True', 'input|init_model' : None}
@@ -209,10 +213,14 @@ params_optional = {'input|subtract_percentile' : None, 'input|spherical_support'
 phase3d.new_project(data_path='3dvolume.bin', mask_path=None, path='./', name='mytest')
 parameters = dict(params_essential, **params_optional)
 phase3d.config(params = parameters)
-phase3d.run(num_proc=2,nohup=False,cluster=True)
+phase3d.run(num_proc=2, nohup=False, cluster=True)
 ```
 
-Similar to phase2d, a new directory named "mytest" (as we specified in program!) is created. Here we set 'cluster=True' which means you have to submit jobs to your cluster by your self (a 'submit_job.sh' is created as template). Finally, run 'show_result.py' to show phasing results:
+Similar to phase2d, a new directory named "mytest" (as we specified in program!) is created. Here we set 'cluster=True' which means you have to submit jobs to your cluster by your self (a 'submit_job.sh' is created as template). 
+
+Here in "params", the 'phasing|repeat' is the repeat time of **every process** (not total repeat time).
+
+Finally, run 'python show_result.py output.h5' to show phasing results:
 
 ![intersection_030](https://user-images.githubusercontent.com/10257966/39127698-5b84a58e-4738-11e8-9f85-d4181e1cfabe.png)
 
@@ -240,7 +248,7 @@ After finishing, a new directory named "simu_test" (as we specified) is created 
 
 ![simulation](https://user-images.githubusercontent.com/10257966/39128796-4cf8eae0-473b-11e8-9ae9-cda7699d0ca7.png)
 
-The program uses FFT algorithm to calculate Fourier transform, and we can get 100 simulated pattern within 30 seconds. **We recommend to use this function as it is calculation-cost friendly**.
+The program uses FFT algorithm to calculate Fourier transform, and we can get 100 simulated pattern within 30 seconds.
 
 **(2) simulate adu patterns by calculating atom scattering**
 ```python
@@ -256,16 +264,20 @@ euler_range = np.array([[0,np.pi/2.0],[0,np.pi/2.0],[0,np.pi/2.0]])
 # use single process
 sim_adu.single_process(pdb_file=pdb, param=config_param, \
 		euler_mode='helix', euler_order='zxz', euler_range=euler_range, predefined=None, save_dir='./')
+
 # use 2 processes (Note: n processes usually cost 1.5n~2n cpu cores as there are thread parallel inside)
+# run "mpirun -n 2 python my_file_name.py" in terminal
 sim_adu.multi_process(save_dir='./', pdb_file=pdb, param=config_param, \
-		euler_mode='random', euler_order='zxz', euler_range=euler_range, predefined=None, njobs=2)
+		euler_mode='random', euler_order='zxz', euler_range=euler_range, predefined=None)
 ```
 
-After it finishes, a hdf5 file named 'spipy_adu_simulation.h5' is generated and all information about the simulation are inside it. Here show some simulation results:
+After it finishes, a hdf5 file named 'spipy_adu_simulation_xxx.h5' is generated ('xxx' is the local time while generating the file) and all information about the simulation are inside it. Here show some simulation results:
 
 ![sim_adu](https://user-images.githubusercontent.com/10257966/39130159-01234b70-473f-11e8-882b-a7193779f8a9.png)
 
-**NOTICE**: As we need exponential and dot calculation of very large complex matrix, the simulation is pretty slow. For this case, **a 6700 atoms protein with 128*128 detector, it costs ~4s to generate a pattern (using Core i5 6th U) with <100MB RAM cost**. If you turn off 'make_data|ram_first' then about 5s per pattern and cost 2GB RAM. You can disable 'make_data|scatter_factor' to save 25% of the time.
+**NOTICE**: As we need exponential and dot calculation of very large complex matrix, the simulation is pretty slow. For this case, a 6700 atoms protein with 128*128 detector, it costs ~4s to generate a pattern (using Core i5 6th U) with <100MB RAM cost. However, **the time is proportional to detector pixel number**. If you turn off 'make_data|ram_first' then about 5s per pattern and cost 2GB RAM. 
+
+You can disable 'make_data|scatter_factor' to save 25% of the time.
 
 ---
 ### 7. Useful tools for analysis
