@@ -58,7 +58,7 @@
 >	* "make\_data|ram\_first" : bool, whether try to save memory while running. As this program is **very memory costing**, we recommend to enable this attribute, although it may lose some calculation speed when detector size is large. But **in most cases, it will save both memory and cpu time**. default is True.
 
 --
-* **multi\_process : simulation in parallel**, use a powerful computer ;)
+* **multi\_process : simulation in parallel. [NOTICE]: Use 'mpirun -n [num_proc] python [your_script_name]' to start simulation**
 	* save\_dir : path to save simulation result, a directory path
 	* pdb\_file : path of your input pdb file
 	* param : simulation parameters, the same with 'spipy.simulate.sim' module
@@ -66,7 +66,6 @@
 	* euler\_order : rotation order, such as 'zxz' or 'zyz'..., default='zxz'
 	* euler\_range : the range of euler angles to rotate object, numpy.array([ [alpha\_min,alpha\_max], [beta\_min,beta\_max], [gamma\_min,gamma\_max] ]), shape=(3,2)), default=None
 	* predefined : if euler\_mode is 'predefined', then you have to specify all euler angles used for object rotation, shape=(Ne,3), default=None
-	* njobs : number of jobs, int, default=2
 
 * **single_process : simulation entrance function, using a single process**, return simulated dataset, a dict containing all information and result of the simulation, **only if you set 'save\_dir=None'**
 	* pdb\_file : path of your input pdb file
@@ -75,4 +74,4 @@
 	* euler\_order : rotation order, such as 'zxz' or 'zyz'..., default='zxz'
 	* euler\_range : the range of euler angles to rotate object, numpy.array([ [alpha\_min,alpha\_max], [beta\_min,beta\_max], [gamma\_min,gamma\_max] ]), shape=(3,2)), default=None
 	* predefined : if euler\_mode is 'predefined', then you have to specify all euler angles used for object rotation, shape=(Ne,3), default=None
-	* save\_dir : path to save simulation result, a directory path, default=None and the result will be returned
+	* save\_dir : path to save simulation result, a directory path, default is None and then result will be returned
