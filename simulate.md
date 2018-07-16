@@ -58,7 +58,7 @@
 >	* "make\_data|ram\_first" : bool, whether try to save memory while running. As this program is **very memory costing**, we recommend to enable this attribute, although it may lose some calculation speed when detector size is large. But **in most cases, it will save both memory and cpu time**. default is True.
 
 --
-* **multi\_process : simulation in parallel. [NOTICE]: Use 'mpirun -n [num_proc] python [your_script_name]' to start simulation**
+* **multi\_process : simulation in parallel. [NOTICE]: Use '~/anaconda2/bin/mpirun -n [num_proc] python [your_script_name]' to start simulation**
 	* save\_dir : path to save simulation result, a directory path
 	* pdb\_file : path of your input pdb file
 	* param : simulation parameters, the same with 'spipy.simulate.sim' module
