@@ -3,7 +3,7 @@
 ```text
 + :numpy.1darray = cal_q (detd:float, lamda:float, det_r:int, pixsize:int)
 
-+ :numpy.1darray = cal_q (detd:float, lamda:float, pixsize:int, det_size:list, #center:list/None)
++ :numpy.ndarray = cal_q_pat (detd:float, lamda:float, pixsize:int, det_size:list, #center:list/None)
 
 + :numpy.1darray = cal_r (qlist:numpy.1darray, detd:float, lamda:float, det_r:int, pixsize:int)
 
