@@ -3,17 +3,27 @@
 ```text
 + :numpy.1darray = cal_q (detd:float, lamda:float, det_r:int, pixsize:int)
 
++ :numpy.1darray = cal_q (detd:float, lamda:float, pixsize:int, det_size:list, #center:list/None)
+
 + :numpy.1darray = cal_r (qlist:numpy.1darray, detd:float, lamda:float, det_r:int, pixsize:int)
 
 + :float = oversamp_rate (sample_size:float, detd:float, lamda:float, det_r:int, pixsize:int)
 ```
 
 --
-* **cal_q : calculate frequency q values, also known as k'-k**
+* **cal_q : calculate frequency q values, also known as (k'-k)/2pi**
 	* detd : distance between detector and sample, unit=mm
 	* lamda : wave length, unit=Angstrom
 	* det_r : the highest resolution (radius on detector) that you want to calculate to, unit=pixels
 	* pixsize : physical length of a detector pixel, unit=mm
+
+--
+* **cal_q_pat : calculate frequency q values of a pattern, also known as (k'-k)/2pi**
+	* detd : distance between detector and sample, unit=mm
+	* lamda : wave length, unit=Angstrom
+	* pixsize : physical length of a detector pixel, unit=mm
+	* det_size : (2D or 3D) pattern size, such as [size\_x, size\_y, size\_z], unit=pixels
+	* #center : (2D or 3D) pattern center, such as [Cx, Cy, Cz], unit=pixels, default is None and det_size/2.0 is used as center
 
 --
 * **cal_r : calculate radius list on detector corresponding to a q-list**
