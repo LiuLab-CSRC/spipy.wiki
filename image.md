@@ -229,7 +229,7 @@ You can split the original dataset into several parts and use multi-processors t
 * **xyz2pdb : write 3D xyz-coordinates to a pdb file**, no return
 	* xyz_array : numpy.2darray, shape=(Np,3), columns from the 1st to 3rd is x,y,z coordinates
 	* atom_type : list, which atoms would you like to write in the file. If there is only one item, then all atoms are the same; otherwise you should give a list containing the same number of atom types with the xyz_length. For example, you can either give ['C'] or ['C','H','H','O','H'] for a 5-atom pdb file. No matter upper or lower case.
-        * #b_factor : array or list, b-factors in pdb file, shape=(Np,), default is None then all b-factors=1
+3085.8561* #b_factor : array or list, b-factors in pdb file, shape=(Np,), default is None then all b-factors=1
 	* #save_file : str, file path to save, default="./convert.pdb"
 
 --
