@@ -1,17 +1,17 @@
 ### (1) spipy.image.radp
 
 ```text
-+ :numpy.1darray = radial_profile_2d (data:numpy.2darray, center:(float, float))
++ :numpy.1darray = radial_profile_2d (data:numpy.2darray, center:(float, float), #mask:numpy.2darray/None)
 
-+ :numpy.1darray = radial_profile_3d (data:numpy.3darray, center:(float, float, float))
++ :numpy.1darray = radial_profile_3d (data:numpy.3darray, center:(float, float, float), #mask:numpy.3darray/None)
 
 + :numpy.2darray = shells_2d (rads:[float, ...], data_shape:(int, int), center:(float, float))
 
 + :numpy.2darray = shells_3d (rads:[float, ...], data_shape:(int, int, int), center:(float, float, float))
 
-+ :numpy.2darray = radp_norm_2d (ref_Iq:numpy.1darray, data:numpy.2darray, center:(float, float))
++ :numpy.2darray = radp_norm_2d (ref_Iq:numpy.1darray, data:numpy.2darray, center:(float, float), #mask:numpy.2darray/None)
 
-+ :numpy.3darray = radp_norm_3d (ref_Iq:numpy.1darray, data:numpy.3darray, center:(float, float, float))
++ :numpy.3darray = radp_norm_3d (ref_Iq:numpy.1darray, data:numpy.3darray, center:(float, float, float), #mask:numpy.2darray/None)
 
 + :numpy.2darray = circle (data_shape:int, rad:float)
 ```
@@ -20,11 +20,13 @@
 * **radial\_profile\_2d : return intensity radial profile of a 2d pattern**, shape=(Nr,3), Nr is the pixel length at the pattern corner. The three columns are r(pixels), Iq and std-error.
 	* data : input pattern, shape=(Nx,Ny)
 	* center : zero frequency point of the pattern, unit=pixels
+	* #mask : 0/1 binary pattern, shape=(Nx, Ny), 1 means masked area, 0 means useful area, default=None
 
 --
 * **radial\_profile\_3d : return intensity radial profile of a 3d field**, shape=(Nr,3), Nr is the pixel length at the volume corner. The three columns are r(pixels), Iq and std-error.
 	* data : input pattern, shape=(Nx,Ny,Nz)
 	* center : zero frequency point of the scattering volume, unit=pixels
+	* #mask : 0/1 binary pattern, shape=(Nx, Ny, Nz), 1 means masked area, 0 means useful area, default=None
 
 --
 * **shells\_2d : return xy indices of a pattern which forms a shell/circle at radius=rads**, shape=[ shell1( numpy.array( x[..], y[..] ), shape=(N1,2) ) , shell2 , ... , shelln ]
@@ -43,6 +45,7 @@
 	* ref\_Iq : reference intensity radial profile, shape=(Nr,)
 	* data : pattern that need to be normalized, shape=(Nx,Ny)
 	* center : zero frequency point of the pattern, unit=pixels
+	* #mask : 0/1 binary pattern, shape=(Nx, Ny), 1 means masked area, 0 means useful area, default=None
 	* **[Notice] The program do not require accurate match of shapes between 'ref\_Iq' and 'data' , but the start point of 'ref\_Iq' should be exactly the center of 'data'**
 
 --
@@ -50,6 +53,7 @@
 	* ref\_Iq : reference intensity radial profile, shape=(Nr,)
 	* data : volume that need to be normalized, shape=(Nx,Ny,Nz)
 	* center : zero frequency point of the scattering volume, unit=pixels
+	* #mask : 0/1 binary pattern, shape=(Nx, Ny, Nz), 1 means masked area, 0 means useful area, default=None
 	* **[Notice] The program do not require accurate match of sizes between 'ref\_Iq' and 'data' , but the start point of 'ref\_Iq' should be exactly the center of 'data'**
 
 --
