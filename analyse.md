@@ -11,14 +11,14 @@
 ```
 
 --
-* **cal_q : calculate frequency q values, also known as (k'-k)/2pi**
+* **cal_q : calculate frequency q values, also known as (k'-k)/2pi**, nm<sup>-1</sup>
 	* detd : distance between detector and sample, unit=mm
 	* lamda : wave length, unit=Angstrom
 	* det_r : the highest resolution (radius on detector) that you want to calculate to, unit=pixels
 	* pixsize : physical length of a detector pixel, unit=mm
 
 --
-* **cal_q_pat : calculate frequency q values of a pattern, also known as (k'-k)/2pi**
+* **cal_q_pat : calculate frequency q values of a pattern, also known as (k'-k)/2pi**, nm<sup>-1</sup>
 	* detd : distance between detector and sample, unit=mm
 	* lamda : wave length, unit=Angstrom
 	* pixsize : physical length of a detector pixel, unit=mm
