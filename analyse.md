@@ -41,7 +41,7 @@
 ```text
 + :(numpy.ndarray, ...) = grid (input_patt:numpy.ndarray)
 
-+ :numpy.1darray = frediel_search (pattern:numpy.2darray, estimated_center:(int, int), #mask:numpy.2darray/None)
++ :numpy.1darray = frediel_search (pattern:numpy.2darray, estimated_center:(int, int), #mask:numpy.2darray/None, #small_r:int/None, #large_r:int/None)
 
 + :numpy.1darray = inten_profile_vaccurate (dataset:numpy.3darray, mask:numpy.2darray, *exp_param:[...])
 
@@ -63,6 +63,8 @@
 	* pattern : input pattern. Check there is no nan or inf values.
 	* estimated_center : an estimated center, (Cx',Cy'), the max deviation between estimated and real center should be **less than 20 pixels**
 	* #mask : 0/1 binary pattern, shape=(Nx, Ny), 1 means masked area, 0 means useful area, default=None
+	* #small_r : int, radius of search area of center allocation candidates, in pixels, default=dynamic
+	* #large_r : int, radius of area for sampling frediel twin points, in pixels, default=dynamic
 
 --
 * **inten\_profile\_vaccurate : return the averaged intensity radial profile.** shape=(2,Nq), the first colum is q value while the second one is radial intensities. **This function processes every image so it is more accurate, but PRETTY SLOW**
