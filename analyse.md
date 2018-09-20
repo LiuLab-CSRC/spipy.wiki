@@ -27,7 +27,7 @@
 
 --
 * **cal_r : calculate radius list on detector corresponding to a q-list**
-	* qlist : input q list, numpy.ndarray, shape=(Nq,)
+	* qlist : input q list, numpy.ndarray, shape=(Nq,), unit is nm<sup>-1</sup>
 
 --
 * **oversamp_rate : calculate oversampling rate**
