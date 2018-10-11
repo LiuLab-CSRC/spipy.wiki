@@ -110,7 +110,7 @@
 	* method : fitting method, str, chosen from 'q0' (use the first Iq minimum position to estimate diameter) and 'lsq' (fit theoretical Iq curve to given patterns and estimate diameter), default = 'q0'
 	* #mask : 0/1 binary pattern, shape=(Nx, Ny), 1 means masked area, 0 means useful area, default=None
 	* #center : center of diffraction patterns, list/array, default = None and the program will search center automatically for every pattern
-	* verbose : bool, whether to display progress bar, default = True
+	* #verbose : bool, whether to display progress bar, default = True
 
 ### (3) spipy.analyse.orientation
 
