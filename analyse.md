@@ -49,7 +49,7 @@
 
 + :numpy.2darray = cal_saxs (data:numpy.3darray)
 
-+ :[numpy.2darray, numpy.2darray] = centering (pat:numpy.2darray, estimated_center:list or array, #mask:numpy.2darray/None)
++ :[numpy.2darray, numpy.2darray] = centering (pat:numpy.2darray, estimated_center:list or array, #mask:numpy.2darray/None, #small_r:int/None, #large_r:int/None)
 
 + :[float, numpy.1darray] = particle_size (saxs:numpy.2darray, estimated_center:list or array, #exparam:str/None, #high_filter_cut:float/0.3, #power:float/0.7, #mask:numpy.2darray/None)
 ```
@@ -85,6 +85,8 @@
 	* pat : input pattern, shape=(Nx,Ny)
 	* estimated_center : the estimated center of original pattern, see its requirements in **frediel_search** function
 	* #mask : 0/1 binary pattern, shape=(Nx, Ny), 1 means masked area, 0 means useful area, default=None
+	* #small_r : see 'frediel_search', default=None
+	* #large_r : see 'frediel_search', default=None
 
 --
 * **particle_size : estimate particle size through saxs pattern**, this function uses self-correlation transformation method to estimate particle size. Output is a list, [ particle_size (float), auto_correlation_radial_profile (2darray) ]
