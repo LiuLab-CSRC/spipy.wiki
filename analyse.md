@@ -41,7 +41,7 @@
 ```text
 + :(numpy.ndarray, ...) = grid (input_patt:numpy.ndarray)
 
-+ :numpy.1darray = frediel_search (pattern:numpy.2darray, estimated_center:(int, int), #mask:numpy.2darray/None, #small_r:int/None, #large_r:int/None)
++ :numpy.1darray = friedel_search (pattern:numpy.2darray, estimated_center:(int, int), #mask:numpy.2darray/None, #small_r:int/None, #large_r:int/None)
 
 + :numpy.1darray = inten_profile_vaccurate (dataset:numpy.3darray, mask:numpy.2darray, *exp_param:[...])
 
@@ -52,6 +52,8 @@
 + :[numpy.2darray, numpy.2darray] = centering (pat:numpy.2darray, estimated_center:list or array, #mask:numpy.2darray/None, #small_r:int/None, #large_r:int/None)
 
 + :[float, numpy.1darray] = particle_size (saxs:numpy.2darray, estimated_center:list or array, #exparam:str/None, #high_filter_cut:float/0.3, #power:float/0.7, #mask:numpy.2darray/None)
+
++ :numpy.1darray = particle_size_sp (dataset:numpy.3darray, exparam:list or array, fitarea:list or array, badsearchr:int, method:str, #mask:numpy.2darray, #center:list or array, #verbose:bool)
 ```
 
 --
@@ -98,6 +100,17 @@
 	* #mask : 0/1 binary pattern, shape=(Nx, Ny), 1 means masked area, 0 means useful area, default=None
 	* **[NOTICE]** RECOMMOND to watch **auto-correlation radial profile** and find the locations of peaks, which are most trustable values of possible particle sizes. auto_correlation_radial_profile is a 2-d array, where the 1st colum is particle size in nm (if exparam is given) and 2nd colum is the auto-correlation value.
 	* **[NOTICE]** if your give exparam, the output particle_size is in nanometer; otherwise it is in pixels.
+
+--
+* **particle_size_sp : fit the diameter of spherical-like samples by using Iq curve of their SPI patterns**, return diameters (numpy.1darray)
+	* dataset : patterns, numpy array, shape=(Nd, x, y)
+	* exparam : the set-up parameters of experiment, a list [detector-distance(mm), lambda(A), pixel-length(mm)]
+	* fitarea : a list [nr, nR], define an ROI where the radius is between nr and nR, and use it to do the fitting
+	* badsearchr : int, if there are more than 10 peaks within **badsearchr** (in fit area), the pattern will be dropped, unit=pixel
+	* method : fitting method, str, chosen from 'q0' (use the first Iq minimum position to estimate diameter) and 'lsq' (fit theoretical Iq curve to given patterns and estimate diameter), default = 'q0'
+	* #mask : 0/1 binary pattern, shape=(Nx, Ny), 1 means masked area, 0 means useful area, default=None
+	* #center : center of diffraction patterns, list/array, default = None and the program will search center automatically for every pattern
+	* verbose : bool, whether to display progress bar, default = True
 
 ### (3) spipy.analyse.orientation
 
