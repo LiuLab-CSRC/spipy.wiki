@@ -63,8 +63,8 @@
 	* pattern : input pattern. Check there is no nan or inf values.
 	* estimated_center : an estimated center, (Cx',Cy'), the max deviation between estimated and real center should be **less than 2*small_r**
 	* #mask : 0/1 binary pattern, shape=(Nx, Ny), 1 means masked area, 0 means useful area, default=None
-	* #small_r : int, radius of search area of center allocation candidates, in pixels, default=dynamic
-	* #large_r : int, radius of area for sampling frediel twin points, in pixels, default=dynamic
+	* #small_r : int, radius of search area of center allocation candidates, in pixels, default=None and the program will choose a value dynamically (but <20)
+	* #large_r : int, radius of area for sampling frediel twin points, in pixels, default=None and the program will choose large_r=(pattern.shape/4)
 
 --
 * **inten\_profile\_vaccurate : return the averaged intensity radial profile.** shape=(2,Nq), the first colum is q value while the second one is radial intensities. **This function processes every image so it is more accurate, but PRETTY SLOW**
