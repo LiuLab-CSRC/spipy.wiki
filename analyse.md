@@ -61,7 +61,7 @@
 --
 * **frediel_search : return the center point (zero frequency) of a pattern,** numpy.array([Cx,Cy])
 	* pattern : input pattern. Check there is no nan or inf values.
-	* estimated_center : an estimated center, (Cx',Cy'), the max deviation between estimated and real center should be **less than 20 pixels**
+	* estimated_center : an estimated center, (Cx',Cy'), the max deviation between estimated and real center should be **less than 2*small_r**
 	* #mask : 0/1 binary pattern, shape=(Nx, Ny), 1 means masked area, 0 means useful area, default=None
 	* #small_r : int, radius of search area of center allocation candidates, in pixels, default=dynamic
 	* #large_r : int, radius of area for sampling frediel twin points, in pixels, default=dynamic
