@@ -51,7 +51,7 @@ git clone https://github.com/LiuLab-CSRC/spipy.git
 
 **2.2 Make file**
 
-*Skip this step if you don't want to use **spipy.image.classify.fTSNE_Spec** (function), **spipy.merge.emc** (module) and **spipy.simulation.sim** (module)*, and install mrcfile and mpi4py using pip
+*Skip this step if you don't want to use **spipy.image.classify.fTSNE_Spec** (function), **spipy.merge.emc** (module) and **spipy.simulation.sim** (module)*, but you **need to** install mrcfile and mpi4py using pip by youself
 
 ```shell
 # After putting the downloaded package to somewhere you want, then cd into the package and run
