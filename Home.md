@@ -96,6 +96,7 @@ yum install gsl-devel
 copy or make soft link of this spipy directory into ~/anaconda2/lib/python2.7/site-packages/ 
 
 ```shell
+cd spipy
 ln -fs spipy ~/anaconda2/lib/python2.7/site-packages
 ```
 
