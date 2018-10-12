@@ -1,7 +1,7 @@
 <p align="center">
 <img src="https://user-images.githubusercontent.com/10257966/41422507-9f118738-702b-11e8-82c9-892b3eba7245.png">
 </p>
-<p align="center"><b>spipy</b> : Python tools for Single Particle Imaging analysis and reconstruction</p>
+<p align="center"><b>spipy</b> : Python tools for XFEL Single-Particle-Imaging analysis and reconstruction</p>
 
 ***
 ### 1. Architecture
