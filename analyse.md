@@ -91,7 +91,7 @@
 	* #large_r : see 'friedel_search', default=None
 
 --
-* **particle_size : estimate particle size through saxs pattern**, this function uses self-correlation transformation method to estimate particle size. Output is a list, [ particle_size (float), auto_correlation_radial_profile (2darray) ]
+* **particle_size : estimate particle size through saxs pattern**, this function uses self-correlation transformation method to estimate particle size. Output is a list, [ particle_size (float), auto_correlation_radial_profile (shape=(Np,2)) ]
 	* saxs : input saxs pattern, 2darray shape=(Nx,Ny)
 	* estimated_center : estimated center of saxs pattern, list or array (Cx,Cy)
 	* #exparam : experimental parameters, str, 'detector-sample distance(mm),lambda(A),pixel length(mm)', such as '578,7.9,0.3', default=None
