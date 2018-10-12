@@ -68,12 +68,13 @@ newdata = preprocess.fix_artifact_auto(dataset=data, estimated_center=np.array(d
 
 ![fix_art_auto_](https://user-images.githubusercontent.com/10257966/39118768-b4701a50-471c-11e8-82b3-3a5d1f31d0a0.png)
 
-**(4) particle size estimation (only support spherical-like shape particles)
+**(4) particle size estimation (only support spherical-like shape particles)**
 ```python
 # you can use "lsq" or "q0" method
 D = saxs.particle_size_sp(dataset=dataset, exparam=[581,7.5,0.55], fitarea=[10,40], badsearchr=60, method="lsq", mask=mask, center=cen, verbose=True)
 ```
 
+![particle-size](https://user-images.githubusercontent.com/10257966/46853460-b7129300-ce30-11e8-9fbd-e7430becf1c0.png)
 
 ---
 ### 3. classification example
