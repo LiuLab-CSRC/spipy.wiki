@@ -96,7 +96,7 @@ d_comp, predict = classify.cluster_fTSNE(data, mask=mask, low_filter=0.3, no_dim
 
 ![t-sne](https://user-images.githubusercontent.com/10257966/39125395-638ee57a-4731-11e8-9d85-3f502b592d04.png)
 
-In most cases, t-SNE embedding is more stable than the other three, and the accuracy is about 80~100%
+In most cases, the stability of t-SNE embedding is strongly affected by its parameters, and the accuracy varies from 60~100%. Also, you should be noticed that 'use_pca' do not guarantee to have better results.
 
 ---
 ### 4. merge
