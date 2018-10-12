@@ -61,7 +61,7 @@
 	* input_patt : input pattern or volume. If it is a pattern, then returned value consists two 2d-arrays, one is the x coordinates of every pixels, and the other is y coordinates. If input is a scattering volume, then returned value consists 3 3d-arrays.
 
 --
-* **frediel_search : return the center point (zero frequency) of a pattern,** numpy.array([Cx,Cy])
+* **friedel_search : return the center point (zero frequency) of a pattern,** numpy.array([Cx,Cy])
 	* pattern : input pattern. Check there is no nan or inf values.
 	* estimated_center : an estimated center, (Cx',Cy'), the max deviation between estimated and real center should be **less than 2*small_r**
 	* #mask : 0/1 binary pattern, shape=(Nx, Ny), 1 means masked area, 0 means useful area, default=None
@@ -85,10 +85,10 @@
 --
 * **centering : shift the input pattern to its center**, output pattern is **a part of** original one. The output is a list [newpat : a numpy.2darray with shape=(Nx',Ny'), newmask : output mask with shape=(Nx'Ny')]
 	* pat : input pattern, shape=(Nx,Ny)
-	* estimated_center : the estimated center of original pattern, see its requirements in **frediel_search** function
+	* estimated_center : the estimated center of original pattern, see its requirements in **friedel_search** function
 	* #mask : 0/1 binary pattern, shape=(Nx, Ny), 1 means masked area, 0 means useful area, default=None
-	* #small_r : see 'frediel_search', default=None
-	* #large_r : see 'frediel_search', default=None
+	* #small_r : see 'friedel_search', default=None
+	* #large_r : see 'friedel_search', default=None
 
 --
 * **particle_size : estimate particle size through saxs pattern**, this function uses self-correlation transformation method to estimate particle size. Output is a list, [ particle_size (float), auto_correlation_radial_profile (2darray) ]
