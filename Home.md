@@ -26,8 +26,8 @@
 	* phase2d ------- 2d phasing algorithms : relaxed averaged alternating reflections, difference map and error reduction
 	* phase3d ------- 3d phasing algorithms : relaxed averaged alternating reflections, difference map and error reduction
 * [simulate](https://github.com/LiuLab-CSRC/spipy/wiki/simulate)
-	* sim ----------- simulate photon patterns from pdb files, by direct Fourier transformation of density map
-	* sim_adu ------- simulate intensity patterns from pdb files, by atom scattering simulation
+	* sim ----------- simulate diffraction photon patterns from pdb files, by direct Fourier transformation of density map
+	* sim_adu ------- simulate diffraction intensity patterns from pdb files, by atom scattering simulation
 
 **Example** : 
 
