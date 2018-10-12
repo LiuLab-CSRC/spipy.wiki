@@ -102,7 +102,7 @@
 	* **[NOTICE]** if your give exparam, the output particle_size is in nanometer; otherwise it is in pixels.
 
 --
-* **particle_size_sp : fit the diameter of spherical-like samples by using Iq curve of their SPI patterns**, return diameters (numpy.1darray)
+* **particle_size_sp : fit the diameter of spherical-like samples by using Iq curve of their SPI patterns**, return diameters, shape=(Nd,)
 	* dataset : patterns, numpy array, shape=(Nd, x, y)
 	* exparam : the set-up parameters of experiment, a list [detector-distance(mm), lambda(A), pixel-length(mm)]
 	* fitarea : a list [nr, nR], define an ROI where the radius is between nr and nR, and use it to do the fitting
