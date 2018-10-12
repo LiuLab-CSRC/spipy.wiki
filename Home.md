@@ -59,7 +59,7 @@ git clone https://github.com/LiuLab-CSRC/spipy.git
 ```
 **`[Notice]`** 
 
-As macos/OSX do not support openMP for its built-in clang, you are required to specify another gcc compiler with MPI and openMP installed (**We recommend gcc-7 or higher**). And mpicc/mpirun in Anaconda **has problems** with this program.
+As macos/OSX do not support openMP for its built-in clang, you are required to specify another gcc compiler with MPI and openMP installed (**We recommend gcc-7 or higher**). Besides, 'mpicc' in Anaconda **can not be used** to compile this program, you need to install independent openmpi (version >= 2.0.0) in your computer.
 
 **`[How to install openmpi on Linux or gcc-7/openmpi on Mac ?]`**
 
