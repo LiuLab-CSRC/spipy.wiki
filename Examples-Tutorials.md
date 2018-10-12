@@ -73,8 +73,9 @@ newdata = preprocess.fix_artifact_auto(dataset=data, estimated_center=np.array(d
 # you can use "lsq" or "q0" method
 D = saxs.particle_size_sp(dataset=dataset, exparam=[581,7.5,0.55], fitarea=[10,40], badsearchr=60, method="lsq", mask=mask, center=cen, verbose=True)
 ```
+**[Explain]**: the returned diameters may be <=0 (see figure below), which means those corresponding patterns can not be correctly estimated
 
-![particle-size](https://user-images.githubusercontent.com/10257966/46853460-b7129300-ce30-11e8-9fbd-e7430becf1c0.png)
+![particel-size-sp](https://user-images.githubusercontent.com/10257966/46853569-1d97b100-ce31-11e8-8cd7-f574154c9b4f.png)
 
 ---
 ### 3. classification example
