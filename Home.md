@@ -51,7 +51,8 @@ git clone https://github.com/LiuLab-CSRC/spipy.git
 
 **2.2 Make file**
 
-**`[NOTICE]`**
+**`[Firstly]`**
+
 To fully compile this program, MPI and openmp are required. But, if you don't need to use **spipy.merge.emc** (module) and **spipy.simulation.sim** (module), you can **skip the compiling** of these two parts and use other functions of this package:
 
 ```shell
@@ -66,7 +67,7 @@ Fully compiling:
 ./make_all.sh
 ```
 
-**`[Notice]`** 
+**`[Then you should know]`** 
 
 As macos/OSX do not support openMP for its built-in clang, you are required to specify another gcc compiler with MPI and openMP installed (**We recommend gcc-7 or higher**). Besides, if you are using Linux, notice that 'mpicc' in Anaconda **can not be used** to compile this program, you need to install independent openmpi (version > 2.0.0) in your computer.
 
@@ -98,7 +99,7 @@ apt-get install libgsl0-dev libgsl0-bin
 yum install gsl-devel
 ```
 
-**2.3 Appendix**
+**2.3 Appendix Info**
 
 All dependencies for miniconda2 (clean Python 2.7)
 
