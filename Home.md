@@ -51,15 +51,24 @@ git clone https://github.com/LiuLab-CSRC/spipy.git
 
 **2.2 Make file**
 
-*Skip this step if you don't want to use **spipy.image.classify.fTSNE_Spec** (function), **spipy.merge.emc** (module) and **spipy.simulation.sim** (module)*, but you **need to** install mrcfile (pip install mrcfile), openmpi (conda -c install mpi4py openmpi) and mpi4py (pip install mpi4py) by youself
+**`[NOTICE]`**
+To fully compile this program, MPI and openmp are required. But, if you don't need to use **spipy.merge.emc** (module) and **spipy.simulation.sim** (module), you can **skip the compiling** of these two parts and use other functions of this package:
+
+```shell
+# After putting the downloaded package to somewhere you want, then cd into the package and run
+./make_all.sh -x
+```
+
+Fully compiling:
 
 ```shell
 # After putting the downloaded package to somewhere you want, then cd into the package and run
 ./make_all.sh
 ```
+
 **`[Notice]`** 
 
-As macos/OSX do not support openMP for its built-in clang, you are required to specify another gcc compiler with MPI and openMP installed (**We recommend gcc-7 or higher**). Besides, if you are using Linux, notice that 'mpicc' in Anaconda **can not be used** to compile this program, you need to install independent openmpi (version >= 2.0.0) in your computer.
+As macos/OSX do not support openMP for its built-in clang, you are required to specify another gcc compiler with MPI and openMP installed (**We recommend gcc-7 or higher**). Besides, if you are using Linux, notice that 'mpicc' in Anaconda **can not be used** to compile this program, you need to install independent openmpi (version > 2.0.0) in your computer.
 
 **`[How to install openmpi on Linux or gcc-7/openmpi on Mac ?]`**
 
@@ -89,18 +98,9 @@ apt-get install libgsl0-dev libgsl0-bin
 yum install gsl-devel
 ```
 
-**2.3 Make path**
+**2.3 Appendix**
 
-> *If you have run ./make_all.sh, **skip** this step*
-
-copy or make soft link of this spipy directory into ~/anaconda2/lib/python2.7/site-packages/ 
-
-```shell
-cd spipy
-ln -fs spipy ~/anaconda2/lib/python2.7/site-packages
-```
-
-**2.4 All dependencies for miniconda2 (clean Python 2.7)**
+All dependencies for miniconda2 (clean Python 2.7)
 
 `numpy` , `scipy` , `scikit-learn` , `matplotlib` , `h5py` , `numexpr` , `psutil` , `mpi4py`
 
