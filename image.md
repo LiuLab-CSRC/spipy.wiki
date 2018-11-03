@@ -197,7 +197,11 @@ You can split the original dataset into several parts and use multi-processors t
 
 --
 * **hit_find_pearson : hit finding based on pearson cc score between pattern and background**, low score means hit. Return label : 0/1 numpy.array, the same order with input dataset and 1 means a hit
-
+	* dataset : raw patterns for intput, numpy.ndarray, shape=(Nd,Nx,Ny)
+	* background : dark pattern for calibration, numpy.ndarray, shape=(Nx,Ny)
+	* #radii\_range : radii of annular area used for hit-finding, list/array, [center_x, center_y, inner\_r, outer\_r], unit=pixel, default=None. (You could give center_x,center_y=None and it will search for pattern center automatically)
+	* #mask : mask area of patterns, 0/1 numpy.ndarray where 1 means masked, shape=(Nx,Ny), default=None
+	* #max_cc : max cc for patterns to be identified as hits, -1~1 float, lower means more strict, default=0.5
 
 ### (5) spipy.image.io
 
