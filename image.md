@@ -190,10 +190,14 @@ You can split the original dataset into several parts and use multi-processors t
 * **hit_find : hit finding based on chi-square score**, high score means hit. Return label : 0/1 numpy.array, the same order with input dataset and 1 means it is a hit.
 	* dataset : raw patterns for intput, numpy.ndarray, shape=(Nd,Nx,Ny)
 	* background : dark pattern for calibration, numpy.ndarray, shape=(Nx,Ny)
-	* radii\_range : radii of annular area used for hit-finding, list/array, [inner\_r, outer\_r], unit=pixel
+	* #radii\_range : radii of annular area used for hit-finding, list/array, [center_x, center_y, inner\_r, outer\_r], unit=pixel, default=None. (You could give center_x,center_y=None and it will search for pattern center automatically)
 	* #mask : mask area of patterns, 0/1 numpy.ndarray where 1 means masked, shape=(Nx,Ny), default=None
 	* #cut\_off : chi-square cut-off, positve int/float, default=None and a mix-gaussian analysis is used for clustering. Usually a number > 10 is good.
 	* **[NOTICE]** : if use cut\_off=None, it's better for input dataset to contain over 100 patterns
+
+--
+* **hit_find_pearson : hit finding based on pearson cc score between pattern and background**, low score means hit. Return label : 0/1 numpy.array, the same order with input dataset and 1 means a hit
+
 
 ### (5) spipy.image.io
 
