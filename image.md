@@ -139,7 +139,7 @@ You can split the original dataset into several parts and use multi-processors t
 	* dataset : raw dataset, int/float, shape=(Nd, Nx, Ny)
 	* #low\_filter : float 0~1, the percent of area at the center part of fft intensity pattern that is used for clustering, default=0.3
 	* #no\_dims : number of components left after decomposition, default=2
-	* #perplexity : perlexity value to evaluate P(i|j) in t-SNE, POSITIVE,  default=50
+	* #perplexity : perlexity value to evaluate P(i|j) in t-SNE, POSITIVE, and usually has positive correlation with dataset amount, no need to be higher than 50，default=50
 	* #use\_pca : whether to use PCA to generate initiate features, default=True
 	* #initial\_dims : output dimensions of inititate PCA, POSITIVE, ignored if use_pca=False, default=50
 	* #max\_iter : max times of iterations, default=1000, suggested >500
