@@ -44,7 +44,11 @@ from spipy.image import preprocess
 
 **(1) hit find**
 ```python
-hits = preprocess.hit_find(dataset=data, background=background, radii_range=[10, 100], mask=mask, cut_off=10)
+data = ...
+background = ...
+mask = ...
+center = [center_x, center_y]
+hits = preprocess.hit_find(dataset=data, background=background, radii_range=[center_x, center_y, 10, 100], mask=mask, cut_off=10)
 ```
 
 **(2) fix artifact and transfer adu to photon counts**
