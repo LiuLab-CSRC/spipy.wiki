@@ -60,7 +60,7 @@
 --
 * **multi\_process : simulation in parallel.**
 
-* *[NOTICE]: Use '~/anaconda2/bin/mpirun -n [num_proc] python [your_script_name]' to start simulation*
+* *[NOTICE]: Use mpi **which you used to compile spipy** to start simulation*
 
 	* save\_dir : path to save simulation result, a directory path
 	* pdb\_file : path of your input pdb file
