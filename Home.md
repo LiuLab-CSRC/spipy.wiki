@@ -69,7 +69,7 @@ Fully compiling:
 
 **`[Then you should know]`** 
 
-As macos/OSX do not support openMP for its built-in clang, you are required to specify another gcc compiler with MPI and openMP installed (**We recommend gcc-7 or higher**). Besides, if you are using Linux, notice that 'mpicc' in Anaconda **can not be used** to compile this program, you need to install independent openmpi (version > 2.0.0) in your computer.
+As macos/OSX do not support openMP for its built-in clang, you are required to specify another gcc compiler with MPI and openMP installed (**We recommend gcc-7 or higher**). Besides, if you are using Linux, notice that mpicc version in Anaconda maybe **lower than 2.0.0** and **can not be used** to compile this program, you need to install independent openmpi (version >= 2.0.0) in your computer.
 
 **`[How to install openmpi on Linux or gcc-7/openmpi on Mac ?]`**
 
