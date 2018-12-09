@@ -271,7 +271,8 @@ config_param = {'parameters|detd' : 200, 'parameters|lambda' : 2.5, \
 	'parameters|detsize' : 128, 'parameters|pixsize' : 0.3, \
 	'parameters|stoprad' : 6, 'parameters|polarization' : 'x', \
 	'make_data|num_data' : 10, 'make_data|fluence' : 1e14, \
-	'make_data|scatter_factor' : True, 'make_data|ram_first' : True}
+	'make_data|scatter_factor' : True, 'make_data|ram_first' : True, \
+	'make_data|poisson' : False}
 euler_range = np.array([[0,np.pi/2.0],[0,np.pi/2.0],[0,np.pi/2.0]])
 
 # use single process
