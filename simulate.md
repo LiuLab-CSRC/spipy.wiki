@@ -9,7 +9,7 @@
 +:dict = single_process (pdb_file:str, param:dict, #euler_mode:str/'random', #euler_order:str/'zxz', #euler_range:numpy.2darray/None, #predefined:numpy.2darray/None, #save_dir:str/None, #verbose:bool/True)
 ```
 
-> * **parameters** : This function contains all parameters that spipy.simulate.sim has, and **three more**. You can refer to [Example](https://github.com/LiuLab-CSRC/spipy/wiki/Examples-Tutorials#6-simulation)
+> * **parameters** : This function contains all parameters that [spipy.simulate.sim](https://github.com/LiuLab-CSRC/spipy/wiki/simulate#2-spipysimulatesim) has, and **three more**. You can refer to [Example](https://github.com/LiuLab-CSRC/spipy/wiki/Examples-Tutorials#6-simulation)
 >	* "make\_data|scatter\_factor" : bool, whether consider scattering factors of different atoms. default is False
 >	* "make\_data|ram\_first" : bool, whether try to save memory while running. As this program is **very memory costing**, we recommend to enable this attribute, although it may lose some calculation speed when detector size is large. But **in most cases, it will save both memory and cpu time**. default is True.
 >	* "make_data|poisson" : bool, wether add poisson noise on the final patterns, default is False
