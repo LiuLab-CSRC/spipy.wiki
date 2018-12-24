@@ -27,7 +27,7 @@ atoms = io._readpdb(pdb_file='$YOUR_PDB_FILE')
 # write 3 atoms to a pdb file
 xyz_array = np.array([[0,0,0],[1,1,1],[-1,-1,1]])
 atom_type = ['C','O','O']
-io.xyz2pdb(xyz_array, atom_type, './carbon-dioxide.pdb')
+io.xyz2pdb(xyz_array, atom_type, None, './carbon-dioxide.pdb')
 ```
 
 **(5) parse cxi/h5 file and print out its structures to help you find your interested part**
