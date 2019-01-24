@@ -1,5 +1,5 @@
 ### (1) spipy.simulate.sim_adu
-> Simulation by atom scattering calculation, and return adu patterns. SLOWER but ACCURATE & FLEXIBLE
+> Simulation by atom scattering calculation, and return adu/photon patterns. SLOWER but ACCURATE & FLEXIBLE
 
 > The program takes 3~4 seconds to generate a pattern, please be patient and we are working on the acceleration strategies
 
