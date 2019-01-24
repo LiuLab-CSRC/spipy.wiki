@@ -1,7 +1,7 @@
 ### (1) spipy.simulate.sim_adu
 > Simulation by atom scattering calculation, and return adu/photon patterns. SLOWER but ACCURATE & FLEXIBLE
 
-> The program takes 3~4 seconds to generate a pattern, please be patient and we are working on the acceleration strategies
+> The program takes 3~4 seconds to generate a pattern, MPI parallel is highly recommended.
 
 ```text
 +:void = multi_process (save_dir:str, pdb_file:str, param:dict, #euler_mode:str/'random', #euler_order:str/'zxz', #euler_range:numpy.2darray/None, #predefined:numpy.2darray/None, #njobs:int/2, #verbose:bool/True)
