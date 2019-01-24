@@ -7,27 +7,27 @@
 ### 1. Architecture
 
 * [analyse](https://github.com/LiuLab-CSRC/spipy/wiki/analyse)
-	* q ------------- tools for pixel transmission between reciprocal space and real space
-	* saxs ---------- tools for generating and analyzing averaged intensity profile (SAXS)
-	* orientation --- tools for 3D orientation ssampling, analysis and visualization
-	* SH_expan ------ (spherical) harmonics analysis
-	* criterion ----- metrics for SPI reconstruction
-	* rotate -------- 3D matrix rotation and alignment
+	* [q](https://github.com/LiuLab-CSRC/spipy/wiki/analyse#1-spipyanalyseq) ------------- tools for pixel transmission between reciprocal space and real space
+	* [saxs](https://github.com/LiuLab-CSRC/spipy/wiki/analyse#2-spipyanalysesaxs) ---------- tools for generating and analyzing averaged intensity profile (SAXS)
+	* [orientation](https://github.com/LiuLab-CSRC/spipy/wiki/analyse#3-spipyanalyseorientation) --- tools for 3D orientation ssampling, analysis and visualization
+	* [SH_expan](https://github.com/LiuLab-CSRC/spipy/wiki/analyse#4-spipyanalysesh_expan) ------ (spherical) harmonics analysis
+	* [criterion](https://github.com/LiuLab-CSRC/spipy/wiki/analyse#5-spipyanalysecriterion) ----- metrics for SPI reconstruction
+	* [rotate](https://github.com/LiuLab-CSRC/spipy/wiki/analyse#6-spipyanalyserotate) -------- 3D matrix rotation and alignment
 * [image](https://github.com/LiuLab-CSRC/spipy/wiki/image)
-	* radp ---------- radial profile tools and spherical/circle shells/solid generation
-	* quat ---------- quaternion calculation
-	* classify ------ single particle diffraction classification
-	* preprocess ---- pretreatment tools for raw data
-	* io ------------ read/write data from/to different formats
+	* [radp](https://github.com/LiuLab-CSRC/spipy/wiki/image#1-spipyimageradp) ---------- radial profile tools and spherical/circle shells/solid generation
+	* [quat](https://github.com/LiuLab-CSRC/spipy/wiki/image#2-spipyimagequat) ---------- quaternion calculation
+	* [classify](https://github.com/LiuLab-CSRC/spipy/wiki/image#3-spipyimageclassify) ------ single particle diffraction classification
+	* [preprocess](https://github.com/LiuLab-CSRC/spipy/wiki/image#4-spipyimagepreprocess) ---- pretreatment tools for raw data
+	* [io](https://github.com/LiuLab-CSRC/spipy/wiki/image#5-spipyimageio) ------------ read/write data from/to different formats
 * [merge](https://github.com/LiuLab-CSRC/spipy/wiki/merge)
-	* emc ----------- orientation recovery and merging using EMC algorithm
-	* utils --------- utility functions for merging, such as slices generation and merge, etc
+	* [emc](https://github.com/LiuLab-CSRC/spipy/wiki/merge#1-spipymergeemc) ----------- orientation recovery and merging using EMC algorithm
+	* [utils](https://github.com/LiuLab-CSRC/spipy/wiki/merge#2-spipymergeutils) --------- utility functions for merging, such as slices generation and merge, etc
 * [phase](https://github.com/LiuLab-CSRC/spipy/wiki/phase)
-	* phase2d ------- 2d phasing algorithms : relaxed averaged alternating reflections, difference map and error reduction
-	* phase3d ------- 3d phasing algorithms : relaxed averaged alternating reflections, difference map and error reduction
+	* [phase2d](https://github.com/LiuLab-CSRC/spipy/wiki/phase#1-spipyphasephase2d) ------- 2d phasing algorithms : relaxed averaged alternating reflections, difference map and error reduction
+	* [phase3d](https://github.com/LiuLab-CSRC/spipy/wiki/phase#2-spipyphasephase3d) ------- 3d phasing algorithms : relaxed averaged alternating reflections, difference map and error reduction
 * [simulate](https://github.com/LiuLab-CSRC/spipy/wiki/simulate)
-	* sim ----------- simulate diffraction photon patterns from pdb files, by direct Fourier transformation of density map
-	* sim_adu ------- simulate diffraction intensity patterns from pdb files, by atom scattering simulation
+	* [sim](https://github.com/LiuLab-CSRC/spipy/wiki/simulate#1-spipysimulatesim_adu) ----------- simulate diffraction photon patterns from pdb files, by direct Fourier transformation of density map
+	* [sim_adu](https://github.com/LiuLab-CSRC/spipy/wiki/simulate#2-spipysimulatesim) ------- simulate diffraction intensity patterns from pdb files, by atom scattering simulation
 
 **Example** : 
 
