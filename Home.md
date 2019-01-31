@@ -74,29 +74,35 @@ As macos/OSX do not support openMP for its built-in clang, you are required to s
 **`[How to install openmpi on Linux or gcc-7/openmpi on Mac ?]`**
 
 ```shell
-# install gcc-7 for Mac, recommend to use HomeBrew
-brew install gcc@7
+1. install gcc-7 (only for Mac)
+# Recommend to use HomeBrew
+>> brew install gcc@7
 
-# build openmpi from source for both Linux and Mac (You can also use HomeBrew in Mac)
-wget https://www.open-mpi.org/software/ompi/v3.1/downloads/openmpi-3.1.0.tar.gz
-tar -xf openmpi-3.1.0.tar.gz
-cd openmpi-3.1.0
-./configure --prefix=/Your-Install-Path
-make
-make install
+2. install openmpi
+# build openmpi from source for both Linux and Mac
+>> wget https://www.open-mpi.org/software/ompi/v3.1/downloads/openmpi-3.1.0.tar.gz
+>> tar -xf openmpi-3.1.0.tar.gz
+>> cd openmpi-3.1.0
+>> ./configure --prefix=/Your-Install-Path
+>> make
+>> make install
 # add installation path to your ~/.bashrc (or ~/.bash_profile)
-vim ~/.bashrc
+>> vim ~/.bashrc
 # export PATH="/Your-Install-path/bin:$PATH"
 # export LD_LIBRARY_PATH="/Your-Install_path/lib/:$LD_LIBRARY_PATH"
-source ~/.bashrc
+>> source ~/.bashrc
 
+# Or install openmpi in **Mac** using Homebrew
+>> brew install open-mpi
+
+3. install gsl
 # install gsl for both Linux and Mac
 # Mac
-brew install gsl
+>> brew install gsl
 # ubnutu
-apt-get install libgsl0-dev libgsl0-bin
+>> apt-get install libgsl0-dev libgsl0-bin
 # Centos
-yum install gsl-devel
+>> yum install gsl-devel
 ```
 
 **2.3 Appendix Info**
