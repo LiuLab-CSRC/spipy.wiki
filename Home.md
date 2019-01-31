@@ -53,18 +53,19 @@ git clone https://github.com/LiuLab-CSRC/spipy.git
 
 **`[Firstly]`**
 
-To compile **EMC module** of the program, MPI and openmp are required. But, if you don't need to use **spipy.merge.emc** (module) and **spipy.simulation.sim** (module), you can **skip the compiling** of these two parts and use other functions of this package:
-
-```shell
-# After putting the downloaded package to somewhere you want, then 'cd' into the 'spipy' directory and run
-./make_all.sh -x
-```
-
+To compile **EMC module** of the program, MPI and openmp are required. 
 Fully compiling:
 
 ```shell
 # After putting the downloaded package to somewhere you want, then 'cd' into the 'spipy' directory and run
 ./make_all.sh
+```
+
+But, if you don't need to use **spipy.merge.emc** (module) and **spipy.simulation.sim** (module), you can **skip the compiling** of these two parts and use other functions of this package:
+
+```shell
+# After putting the downloaded package to somewhere you want, then 'cd' into the 'spipy' directory and run
+./make_all.sh -x
 ```
 
 **`[Then you should know]`** 
