@@ -37,7 +37,7 @@
 		* 'parameters|ewald\_rad' : Radius of curvature of the Ewald sphere in voxels, used to control oversampling rate in reciprocal space. [here](https://github.com/duaneloh/Dragonfly/wiki/Configuration-parameters-for-experimental-data)
 		* 'make\_detector|in\_mask\_file' : path of mask file that operate on input patterns. Usually, most experiments need mask file. In your mask file, **0 marks unmasked area, 1 marks areas that will not be used for both orientation recovery and merging, 2 marks areas that will not be used for orientation recovery but will used in merging.**
 		* 'emc|sym_icosahedral' : bool (0/1), whether to force icosahedral symmetry in orientation recovery
-		* 'emc|selection' : 'even', 'odd' and 'None', where 'even' / 'odd' means only patterns whose index is even / odd will be used. 'None' means all patterns will be used
+		* 'emc|selection' : 'even_only', 'odd_only' and 'None', where 'even' / 'odd' means only patterns whose index is even / odd will be used. 'None' means all patterns will be used
 		* 'emc|start\_model\_file' : path of file that store initiate model which will be used at the start of emc program
 
 --
