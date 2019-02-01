@@ -117,7 +117,7 @@ If you are using Linux, notice that mpicc version in Anaconda maybe **lower than
 
 **2.3 Appendix Info**
 
-All dependencies for miniconda2 (clean Python 2.7)
+All dependencies for clean Python 2.7
 
 `numpy` , `scipy` , `scikit-learn` , `matplotlib` , `h5py` , `numexpr` , `psutil` , `mpi4py` , `mrcfile`
 
