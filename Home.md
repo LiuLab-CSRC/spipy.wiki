@@ -54,56 +54,65 @@ git clone https://github.com/LiuLab-CSRC/spipy.git
 **`[Firstly]`**
 
 To compile **EMC module** of the program, MPI and openmp are required. 
-Fully compiling:
+Fully compiling is only support on **LINUX** machine:
 
 ```shell
-# After putting the downloaded package to somewhere you want, then 'cd' into the 'spipy' directory and run
+# Only for LINUX
+# After putting the downloaded package to somewhere you want, 'cd' into the 'spipy' directory and run
 ./make_all.sh
 ```
 
-But, if you don't need to use **spipy.merge.emc** (module) and **spipy.simulation.sim** (module), you can **skip the compiling** of these two parts and use other functions of this package:
+But, if you don't need to use **spipy.merge.emc** (module) and **spipy.simulation.sim** (module), you can **skip the compiling** of these two parts and use other functions of this package, which is the only choice for **MacOS**:
 
 ```shell
-# After putting the downloaded package to somewhere you want, then 'cd' into the 'spipy' directory and run
+# For both LINUX and MacOS
+# After putting the downloaded package to somewhere you want, 'cd' into the 'spipy' directory and run
 ./make_all.sh -x
 ```
 
-**`[Then you should know]`** 
+**`[You should know]`** 
 
-As macos/OSX do not support openMP for its built-in clang, you are required to specify another gcc compiler with MPI and openMP installed (**We recommend gcc-7 or higher**). Besides, if you are using Linux, notice that mpicc version in Anaconda maybe **lower than 2.0.0** and **can not be used** to compile this program, you need to install independent openmpi (version >= 2.0.0) in your computer.
+<!-- As macos/OSX do not support openMP for its built-in clang, you are required to specify another gcc compiler with MPI and openMP installed (**We recommend gcc-7 or higher**). -->
 
-**`[How to install openmpi on Linux or gcc-7/openmpi on Mac ?]`**
+If you are using Linux, notice that mpicc version in Anaconda maybe **lower than 2.0.0** and **can not be used** to compile this program, you need to install independent openmpi (version >= 2.0.0) in your computer.
 
-```shell
+<!-- **`[How to install openmpi on Linux or gcc-7/openmpi on Mac ?]`** -->
+**`[How to install openmpi on Linux ?]`**
+
+<!-- ```shell
 1. install gcc-7 (only for Mac)
 # Recommend to use HomeBrew
->> brew install gcc@7
+>> brew install gcc@7 
+2. install openmpi
+# Or install openmpi in **Mac** using Homebrew
+>> brew install open-mpi
+3. install gsl
+# Mac
+>> brew install gsl
+-->
+
+```shell
+1. Check gcc
+# You can install new version gcc or just use the default one in LINUX kernel
+>> gcc --version
 
 2. install openmpi
-# build openmpi from source for both Linux and Mac
+# build openmpi from source
 >> wget https://www.open-mpi.org/software/ompi/v3.1/downloads/openmpi-3.1.0.tar.gz
->> tar -xf openmpi-3.1.0.tar.gz
->> cd openmpi-3.1.0
->> ./configure --prefix=/Your-Install-Path
->> make
->> make install
+# then follow the installation instructions in openmpi document
+>> ...
 # add installation path to your ~/.bashrc (or ~/.bash_profile)
 >> vim ~/.bashrc
 # export PATH="/Your-Install-path/bin:$PATH"
 # export LD_LIBRARY_PATH="/Your-Install_path/lib/:$LD_LIBRARY_PATH"
 >> source ~/.bashrc
 
-# Or install openmpi in **Mac** using Homebrew
->> brew install open-mpi
-
 3. install gsl
-# install gsl for both Linux and Mac
-# Mac
->> brew install gsl
 # ubnutu
 >> apt-get install libgsl0-dev libgsl0-bin
 # Centos
 >> yum install gsl-devel
+# other ...
 ```
 
 **2.3 Appendix Info**
@@ -133,7 +142,7 @@ All dependencies for miniconda2 (clean Python 2.7)
 ```shell
 cd ./test_spipy/image
 # read file
-open test_classify.py
+vim test_classify.py
 # run file
 python test_classify.py   #some scripts need command line parameters
 ```
