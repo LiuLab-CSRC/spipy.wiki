@@ -146,3 +146,12 @@ vim test_classify.py
 # run file
 python test_classify.py   #some scripts need command line parameters
 ```
+
+**Other basic information can be found in 'info' module, for example:**
+
+```shell
+>> import spipy
+>> spipy.info.VERSION
+# if the package is compiled with openmpi, then there will be
+>> spipy.info.EMC_MPI
+```
