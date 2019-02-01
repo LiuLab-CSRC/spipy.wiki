@@ -53,7 +53,7 @@ git clone https://github.com/LiuLab-CSRC/spipy.git
 
 **`[Firstly]`**
 
-To compile **EMC module** of the program, MPI and openmp are required. 
+To compile **EMC module** of the program, MPI, openmp and gsl are required. 
 Fully compiling is only support on **LINUX** machine:
 
 ```shell
@@ -77,7 +77,7 @@ But, if you don't need to use **spipy.merge.emc** (module) and **spipy.simulatio
 If you are using Linux, notice that mpicc version in Anaconda maybe **lower than 2.0.0** and **can not be used** to compile this program, you need to install independent openmpi (version >= 2.0.0) in your computer.
 
 <!-- **`[How to install openmpi on Linux or gcc-7/openmpi on Mac ?]`** -->
-**`[How to install openmpi on Linux ?]`**
+**`[How to install dependencies on Linux ?]`**
 
 <!-- ```shell
 1. install gcc-7 (only for Mac)
