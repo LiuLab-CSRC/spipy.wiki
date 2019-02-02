@@ -194,7 +194,7 @@ You can split the original dataset into several parts and use multi-processors t
 	* background : dark pattern for calibration, numpy.ndarray, shape=(Nx,Ny)
 	* #radii\_range : radii of annular area used for hit-finding, list/array, [center_x, center_y, inner\_r, outer\_r], unit=pixel, default=None. (You could give center_x,center_y=None and it will search for pattern center automatically)
 	* #mask : mask area of patterns, 0/1 numpy.ndarray where 1 means masked, shape=(Nx,Ny), default=None
-	* #cut\_off : chi-square cut-off, positve int/float, default=None and a mix-gaussian analysis is used for clustering. Usually a number > 10 is good.
+	* #cut\_off : chi-square cut-off, positve int/float, default=None and a mix-gaussian analysis is used for clustering. Usually a number >= 10 is good.
 	* **[NOTICE]** : if use cut\_off=None, it's better for input dataset to contain over 100 patterns
 
 --
