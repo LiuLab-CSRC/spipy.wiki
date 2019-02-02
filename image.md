@@ -159,7 +159,9 @@ You can split the original dataset into several parts and use multi-processors t
 
 + :float or [float, numpy.3darray] = adu2photon (dataset:numpy.3darray, #photon_percent:float/0.9, #nproc:int/2, #transfer:bool/True, #force_poisson:bool/False)
 
-+ :numpy.1darray = hit_find (dataset:numpy.3darray, background:numpy.2darray, radii_range:[float,float], #mask:numpy.2darray/None, #cut_off:float/None)
++ :numpy.1darray = hit_find (dataset:numpy.3darray, background:numpy.2darray, radii_range:list, #mask:numpy.2darray/None, #cut_off:float/None)
+
++ :numpy.1darray = hit_find_pearson (dataset:numpy.3darray, background:numpy.2darray, radii_range:list, #mask:numpy.2darray/None, #max_cc:float/0.5)
 ```
 --
 * **fix\_artifact : reduces artifacts of dataset (adu values), patterns in the dataset should share the same artifacts**, to save RAM, your input dataset is **modified directly and return**
