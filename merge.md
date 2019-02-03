@@ -35,7 +35,7 @@
 * **config\_advanced** : dict of advanced parameters
 	* **keys** : refer to [Example](https://github.com/LiuLab-CSRC/spipy/wiki/Examples-Tutorials#4-merge)
 		* 'parameters|ewald\_rad' : Radius of curvature of the Ewald sphere in voxels, used to control oversampling rate in reciprocal space. [here](https://github.com/duaneloh/Dragonfly/wiki/Configuration-parameters-for-experimental-data)
-		* 'make\_detector|in\_mask\_file' : path of mask file (**a numpy file**, .npy) that operate on input patterns. Usually, most experiments need mask file. In your mask file, **0 marks unmasked area, 2 marks areas that will not be used for both orientation recovery and merging, 1 marks areas that will not be used for orientation recovery but will used in merging.** Default is None.
+		* 'make\_detector|in\_mask\_file' : path of mask file (**a numpy/binary file**, .npy, .byt, .bin) that operate on input patterns. Usually, most experiments need mask file. In your mask file, **0 marks unmasked area, 2 marks areas that will not be used for both orientation recovery and merging, 1 marks areas that will not be used for orientation recovery but will used in merging.** Default is None.
 		* 'emc|sym_icosahedral' : bool (0/1), whether to force icosahedral symmetry in orientation recovery
 		* 'emc|selection' : 'even_only', 'odd_only' and 'None', where 'even' / 'odd' means only patterns whose index is even / odd will be used. 'None' means all patterns will be used
 		* 'emc|start\_model\_file' : path of file that store initiate model which will be used at the start of emc program. The format should be '.bin' binary file for C 'fopen' to read.
