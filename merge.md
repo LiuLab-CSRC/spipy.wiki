@@ -13,7 +13,7 @@
 
 + :void = config (params:dict)
 
-+ :void = run (num_proc:int, num_thread:int, iters:int, #nohup:bool/False, #resume:bool/False, #cluster:bool/True)
++ :void or str = run (num_proc:int, num_thread:int, iters:int, #nohup:bool/False, #resume:bool/False, #cluster:bool/True)
 
 + :void = use_project (project_path:str)
 ```
@@ -52,7 +52,7 @@
 	* params : dict, parameters that you want to modified. refer to [example code](https://github.com/LiuLab-CSRC/spipy/wiki/Examples-Tutorials#4-merge)
 
 --
-* **run : start emc**, NO return
+* **run : start emc**, return command string if cluster == True
 	* num_proc : int, how many processes to run in parallel
 	* num_thread : int, how many threads in each process
 	* iters : int, how many reconstruction iterations
