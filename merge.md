@@ -42,7 +42,7 @@
 
 --
 * **new\_project : create a new project at your given path**, NO return
-	* data_path : path of your dataset file, MUST be *HDF5* file, and the data type must be 'int32' or 'int64'
+	* data_path : path of your dataset file, MUST be **HDF5** file, and the data type must be **'int32'** or **'int64'**
 	* inh5 : path of patterns inside h5 file, patterns should be stored in a numpy.ndarray, shape=(Nd,Nx,Ny)
 	* #path : create work directory at your give path, set None to use current dir, default=None
 	* #name : give a name to your project, set None to let program choose one for you, default=None
