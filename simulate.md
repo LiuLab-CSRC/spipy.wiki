@@ -56,7 +56,7 @@
 >	* "parameters|stoprad" : radius of a circle region at the center of pattern that to be masked out [unit : pixel]
 >	* "parameters|polarization" : correction due to incident beam polarization, value from 'x', 'y' or 'none'
 >	* "make\_data|num\_data" : how many patterns do you want to generate
->	* "make\_data|fluence" : laser fluence [unit : photons/pulse], usually 1e10 ~ 1e14 is reasonable for most situations
+>	* "make\_data|fluence" : laser fluence [unit : photons/pulse], usually 1.0e11 ~ 1.0e15 is reasonable for most situations
 
 --
 * **work\_dir** : directory you project locates
@@ -64,10 +64,10 @@
 --
 * **config\_default** : default configuration parameters, a dict:
 ```
-         {'parameters|detd' : 200, 'parameters|lambda' : 2.5,
+         {'parameters|detd' : 200.0, 'parameters|lambda' : 2.5,
          'parameters|detsize' : 128, 'parameters|pixsize' : 0.3,
          'parameters|stoprad' : 0, 'parameters|polarization' : 'x',
-         'make_data|num_data' : 100, 'make_data|fluence' : 1e14}
+         'make_data|num_data' : 100, 'make_data|fluence' : 1.0e14}
 ```
 --
 * **generate\_config\_files : configure simulation parameters, make project dir and copy neccessary files to your work_dir**, NO return
