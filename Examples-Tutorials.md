@@ -247,10 +247,10 @@ from spipy.simulation import sim_adu
 **(1) simulate (photon count) patterns by Fourier transform**
 ```python
 # all parameters, change what you need
-config_default = {'parameters|detd' : 150, 'parameters|lambda' : 2.5, \
+config_default = {'parameters|detd' : 150.0, 'parameters|lambda' : 2.5, \
                   'parameters|detsize' : 128, 'parameters|pixsize' : 0.3, \
                   'parameters|stoprad' : 5, 'parameters|polarization' : 'x', \
-                  'make_data|num_data' : 100, 'make_data|fluence' : 1e14}
+                  'make_data|num_data' : 100, 'make_data|fluence' : 1.0e14}
 
 # create project and start simulation !
 sim.generate_config_files(pdb_file='./1N0U1.pdb', workpath=None, name='simu_test', params=config_default)
@@ -267,10 +267,10 @@ The program uses FFT algorithm to calculate Fourier transform, and we can get 10
 ```python
 # parameters
 pdb="./1N0U1.pdb"
-config_param = {'parameters|detd' : 200, 'parameters|lambda' : 2.5, \
+config_param = {'parameters|detd' : 200.0, 'parameters|lambda' : 2.5, \
 	'parameters|detsize' : 128, 'parameters|pixsize' : 0.3, \
 	'parameters|stoprad' : 6, 'parameters|polarization' : 'x', \
-	'make_data|num_data' : 10, 'make_data|fluence' : 1e14, \
+	'make_data|num_data' : 10, 'make_data|fluence' : 1.0e14, \
 	'make_data|scatter_factor' : True, 'make_data|ram_first' : True, \
 	'make_data|poisson' : False}
 euler_range = np.array([[0,np.pi/2.0],[0,np.pi/2.0],[0,np.pi/2.0]])
