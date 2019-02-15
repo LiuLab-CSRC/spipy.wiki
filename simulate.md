@@ -46,7 +46,7 @@
 
 + :void = generate_config_files (pbd_file:str, #workdir:str/None, #params:dict/{})
 
-+ :void = run_simulation()
++ :void = run_simulation(#skip_check:bool/False)
 ```
 > * **parameters** : refer to [Example](https://github.com/LiuLab-CSRC/spipy/wiki/Examples-Tutorials#6-simulation)
 >	* "parameters|detd" : float, distance between sample and detector [unit : mm]
@@ -78,5 +78,5 @@
 
 --
 * **run\_simulation : start simulation after configuing**, NO return
-	* NO input
+	* #skip_check : skip checking files' overwriting and unusual oversampling, default = False
 
