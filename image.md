@@ -124,7 +124,7 @@
 --
 * **cluster\_fSpec ： single-nonsingle hits clustering using linear/non-linear decomposition and spectural clustering**, return [ data_decomp{ numpy.array, shape=(Nd, ncomponent) }, label{ numpy.array, shape=(Nd, ) }], where 'data\_decomp' is the data after decomposition and 'label' is predicted label of clustering methods.
 	* dataset : raw dataset, int/float, shape=(Nd, Nx, Ny)
-	* mask : mask file, a binary (0/1) 2d numpy array where 1 means masked area, shape=(Nx, Ny)
+	* #mask : mask file, a binary (0/1) 2d numpy array where 1 means masked area, shape=(Nx, Ny)
 	* #low\_filter : float 0~1, the percent of area at the center part of fft intensity pattern that is used for clustering, default=0.3
 	* #decomposition : decoposition method, choosen from 'LLE' (Locally Linear Embedding), 'SVD' (Truncated Singular Value Decomposition) and 'SpecEM' (Spectral Embedding), default='SVD'
 	* #ncomponent : number of components left after decomposition, default=2
@@ -138,7 +138,7 @@ You can split the original dataset into several parts and use multi-processors t
 --
 * **cluster\_fTSNE : single-nonsingle hits clustering using t-SNE decomposition and KNN clustering**, return [ data_decomp{ numpy.array, shape=(Nd, ncomponent) }, label{ numpy.array, shape=(Nd, ) }], where 'data\_decomp' is the data after decomposition and 'label' is predicted label of clustering methods.
 	* dataset : raw dataset, int/float, shape=(Nd, Nx, Ny)
-	* mask : mask file, a binary (0/1) 2d numpy array where 1 means masked area, shape=(Nx, Ny)
+	* #mask : mask file, a binary (0/1) 2d numpy array where 1 means masked area, shape=(Nx, Ny)
 	* #low\_filter : float 0~1, the percent of area at the center part of fft intensity pattern that is used for clustering, default=0.3
 	* #no\_dims : number of components left after decomposition, default=2
 	* #perplexity : perlexity value to evaluate P(i|j) in t-SNE, POSITIVE, and usually has positive correlation with dataset amount, no need to be higher than 50，default=50
