@@ -119,7 +119,7 @@
 ```text
 + :[numpy.2darray, numpy.1darray] = cluster_fSpec (dataset:numpy.3darray, #mask:numpy.2darray/None, #low_filter:float/0.3, #decomposition:str/'SVD', #ncomponent:int/2, #nneighbors:int/10, #LLEmethod:str/'Standard', #clustering:int/2, #njobs:int/1)
 
-+ :[numpy.2darray, numpy.1darray] = cluster_fTSNE (dataset:numpy.3darray, #mask:numpy.2darray/None, #low_filter:float/0.3, #no_dims:int/2, #perplexity:int/50, #use_pca:bool/True, #initial_dims:int/50, #max_iter:int/500, #theta:float:0.5, #randseed:int/-1, #verbose:bool/False, #clustering:int/2)
++ :[numpy.2darray, numpy.1darray] = cluster_fTSNE (dataset:numpy.3darray, #mask:numpy.2darray/None, #low_filter:float/0.3, #no_dims:int/2, #perplexity:int/50, #use_pca:bool/True, #initial_dims:int/50, #max_iter:int/500, #theta:float:0.5, #randseed:int/-1, #clustering:int/2, #njobs:int/1, #verbose:bool/False)
 ```
 --
 * **cluster\_fSpec ： single-nonsingle hits clustering using linear/non-linear decomposition and spectural clustering**, return [ data_decomp{ numpy.array, shape=(Nd, ncomponent) }, label{ numpy.array, shape=(Nd, ) }], where 'data\_decomp' is the data after decomposition and 'label' is predicted label of clustering methods.
@@ -147,8 +147,9 @@ You can split the original dataset into several parts and use multi-processors t
 	* #max\_iter : max times of iterations, default=1000, suggested >500
 	* #theta : the speed vs accuracy trade-off parameter, theta=1 means highest speed with lowest accuracy, default=0.5
 	* #randseed : 1) if it is >=0, then use it as initiate value's generating seed; 2) else <0 then use current time as random seed, default=-1
-	* #verbose : print details while running ? default=True
+	* #njobs : int, number of threads in parallel, default=1
 	* #clustering : int, whether to do clustering (<0 or >0) and how many classes (value of this param) to have, default=2
+	* #verbose : print details while running ? default=True
 	* **[NOTICE] The input dataset is not recommended to contain more than 5k patterns, but it's also neccessary to have more than 500 ones.
 You can split the original dataset into several parts and use multi-processors to deal with them.**
 
