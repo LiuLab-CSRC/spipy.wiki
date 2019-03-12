@@ -30,7 +30,7 @@ atom_type = ['C','O','O']
 io.xyz2pdb(xyz_array, atom_type, None, './carbon-dioxide.pdb')
 ```
 
-**(5) parse cxi/h5 file and print out its structures to help you find your interested part**
+**(5) parse cxi/h5 file and print out its structures to help you find your interested part**, actually it is the same with `h5dump -N xxx.h5`
 ```python
 io.cxi_parser('cxilr2816-r0024-c00.cxi', out='std')
 ```
