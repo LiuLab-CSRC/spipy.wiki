@@ -222,6 +222,8 @@ You can split the original dataset into several parts and use multi-processors t
 + :void = xyz2pdb (xyz_array:numpy.2darray, atom_type:array or list, #b_factor:array or list/None, #save_file:str)
 
 - :numpy.2darray = _readpdb (pdb_file:str)
+
++ :list = readpdb_full (pdb_file:str)
 ```
 --
 * **readccp4 : read ccp4/mrc files and return information**, return a dict, {'volume':indensity matrix, 'header':header information}
@@ -252,4 +254,8 @@ You can split the original dataset into several parts and use multi-processors t
 
 --
 * **_readpdb : read pdb files**, return a numpy.2darray with shape (Np,5). Columns from 1st to 5th are [atom-number, x, y, z, atom-mass]
+	* pdb_file : str, the path of pdb file to be read
+
+--
+* **readpdb_full : read pdb files and return full infomation**, return a list [atom_1, atom_2, ...], where atom_?=[atom-index,atom-name,atom-mass,x,y,z,resi-index,resi-name]
 	* pdb_file : str, the path of pdb file to be read
