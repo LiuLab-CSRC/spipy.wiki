@@ -257,5 +257,5 @@ You can split the original dataset into several parts and use multi-processors t
 	* pdb_file : str, the path of pdb file to be read
 
 --
-* **readpdb_full : read pdb files and return full infomation**, return a list [atom_1, atom_2, ...], where atom_?=[atom-index,atom-name,atom-mass,x,y,z,resi-index,resi-name]
+* **readpdb_full : read pdb files and return full infomation**, return a dict {res-index:[res-name,{atom-name:[atom-index,atom-mass,x,y,z,occupancy,b-factor]}]}
 	* pdb_file : str, the path of pdb file to be read
