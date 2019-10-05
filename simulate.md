@@ -58,7 +58,7 @@
 >	* `"parameters|stoprad"` : int, radius of a circle region at the center of pattern that to be masked out [unit : pixel]
 >	* `"parameters|polarization"` : correction due to incident beam polarization, value from 'x', 'y' or 'none'
 >	* `"make_data|num_data"` : how many patterns do you want to generate
->	* `"make_data|fluence"` : laser fluence [unit : photons/pulse], usually 1.0e11 ~ 1.0e15 is reasonable for most situations
+>	* `"make_data|fluence"` : laser fluence [unit : photons/pulse], usually 1.0e13 ~ 1.0e16 is reasonable for most situations
 
 --
 * **work\_dir** : directory you project locates
