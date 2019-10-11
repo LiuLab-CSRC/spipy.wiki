@@ -203,7 +203,7 @@
 	* _`axis`_ : use which axis to calculate cc, default is -1 (the last dimension), if axis!=-1 then use all dimensions
 
 --
-* **PRTF : Phase Retrieval Transfer Function of phased dataset (2D/3D)**, return radial profile of PRTF matrix, shape=(Np,)
+* **PRTF : Phase Retrieval Transfer Function of phased dataset (2D/3D)**, return radial profile of PRTF matrix, shape=(Np,3), three columns are (r, Iq, std-err)
 	* `phased_reciprocal` : the reciprocal dataset after N times' independent phasing, dtype=numpy.complex128, shape=(N,Npx,Npy) (2d data) or shape=(N,Npx,Npy,Npz) (3d data)
 	* `center` : the center of phased dataset (zero frequency)
 	* _`mask`_ : dataset mask, shape=(Npx,Npy) or shape=(Npx,Npy,Npz), **NOTE 1 means masked area**, default is None
